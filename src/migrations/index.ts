@@ -19,6 +19,7 @@ import * as migration_20261115_113857_news_automation from './20261115_113857_ne
 import * as migration_20261115_160912_news_images from './20261115_160912_news_images';
 import * as migration_20261126_212358_panel_departments from './20261126_212358_panel_departments';
 import * as migration_20261126_220937_panel_org_chart from './20261126_220937_panel_org_chart';
+import * as migration_20261202_145601_audit_log from './20261202_145601_audit_log';
 
 export const migrations = [
   {
@@ -124,6 +125,11 @@ export const migrations = [
   {
     up: migration_20261126_220937_panel_org_chart.up,
     down: migration_20261126_220937_panel_org_chart.down,
-    name: '20261126_220937_panel_org_chart'
+    name: '20261126_220937_panel_org_chart',
+  },
+  {
+    up: migration_20261202_145601_audit_log.up,
+    down: migration_20261202_145601_audit_log.down,
+    name: '20261202_145601_audit_log'
   },
 ];

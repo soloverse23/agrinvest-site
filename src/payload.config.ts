@@ -9,6 +9,7 @@ import { fileURLToPath } from 'url'
 import sharp from 'sharp'
 
 import { ActiveIngredients } from './collections/ActiveIngredients'
+import { AuditLog } from './collections/AuditLog'
 import { Bases } from './collections/Bases'
 import { Brands } from './collections/Brands'
 import { BuyPrices } from './collections/BuyPrices'
@@ -55,6 +56,7 @@ import { toolsGroup } from './fields/tools'
 import { defaultLocale } from './i18n/config'
 import { jobTasks } from './lib/jobs/tasks'
 import { vercelBlob } from './lib/storage/blob'
+import { withAudit, withAuditGlobal } from './lib/audit/record'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -99,6 +101,8 @@ export default buildConfig({
       // The sidebar in work categories per department; Payload's own list is hidden (custom.scss).
       beforeNavLinks: ['@/components/admin/panel/PanelNav#PanelNav'],
       views: {
+        // The admin's activity log: sign-ins and who changed what (`AuditView`).
+        journal: { Component: '@/components/admin/panel/AuditView#AuditView', path: '/jurnal' },
         // One screen per department: the page finder and its own sections (Phase 9).
         dashboard: { Component: '@/components/admin/panel/PanelDashboard#PanelDashboard' },
       },
@@ -142,7 +146,9 @@ export default buildConfig({
     Media,
     Documents,
     Users,
-  ],
+    AuditLog,
+    // Every staff change is written to the activity log (`src/lib/audit/record.ts`).
+  ].map(withAudit),
   // Background tasks, started by the cron route (`src/app/api/cron/[task]/route.ts`).
   jobs: {
     tasks: jobTasks,
@@ -153,7 +159,9 @@ export default buildConfig({
       admin: { ...defaultJobsCollection.admin, hidden: hiddenUnlessAdmin, group: toolsGroup },
     }),
   },
-  globals: [Figures, Navigation, Footer, SeoDefaults, LeadRouting, ShopHome, NewsSettings],
+  globals: [Figures, Navigation, Footer, SeoDefaults, LeadRouting, ShopHome, NewsSettings].map(
+    withAuditGlobal,
+  ),
   editor: lexicalEditor({
     features: ({ defaultFeatures }) => [...defaultFeatures, EXPERIMENTAL_TableFeature()],
   }),

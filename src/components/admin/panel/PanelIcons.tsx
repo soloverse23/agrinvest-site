@@ -97,6 +97,13 @@ export const GearIcon = icon(
     <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" />
   </>,
 )
+export const ClockIcon = icon(
+  'ClockIcon',
+  <>
+    <circle cx="12" cy="12" r="8.5" />
+    <path d="M12 7.5V12l3 2" />
+  </>,
+)
 export const SearchIcon = icon(
   'SearchIcon',
   <>
@@ -129,6 +136,7 @@ const icons: Record<string, (props: IconProps) => React.ReactNode> = {
   help: HelpIcon,
   search: SearchIcon,
   gear: GearIcon,
+  clock: ClockIcon,
 }
 
 /** The icon for a key of `sectionIcon`, or a plain page. */

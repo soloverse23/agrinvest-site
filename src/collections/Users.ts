@@ -2,6 +2,7 @@ import type { Access, CollectionBeforeChangeHook, CollectionConfig } from 'paylo
 
 import { isAdminField, userRoles } from '@/access'
 import { adminOnly, adminRequest, hiddenUnlessAdmin, roleLabels } from '@/access/departments'
+import { auditFailedLogin, auditLogin, auditLogout } from '@/lib/audit/record'
 
 /** The first account on an empty site is the admin, or nobody could ever hand out a role. */
 const firstUserIsAdmin: CollectionBeforeChangeHook = async ({ data, operation, req }) => {
@@ -35,7 +36,13 @@ export const Users: CollectionConfig = {
     loginWithUsername: { allowEmailLogin: true, requireEmail: false, requireUsername: false },
   },
   access: { read: adminOrSelf, create: adminOnly, update: adminOrSelf, delete: adminOnly },
-  hooks: { beforeChange: [firstUserIsAdmin] },
+  hooks: {
+    beforeChange: [firstUserIsAdmin],
+    // Sign-ins, sign-outs and failed attempts go to the activity log (admin only).
+    afterLogin: [auditLogin],
+    afterLogout: [auditLogout],
+    afterError: [auditFailedLogin],
+  },
   fields: [
     // Email and username added by auth
     { name: 'name', type: 'text', label: { ro: 'Nume', en: 'Name' } },

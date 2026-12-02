@@ -19,6 +19,8 @@ const text = {
   home: { ro: 'Acasă', en: 'Home' },
   guide: { ro: 'Ghidul panoului', en: 'Panel guide' },
   technical: { ro: 'Tehnic (administrator)', en: 'Technical (admin)' },
+  oversight: { ro: 'Administrare', en: 'Administration' },
+  journal: { ro: 'Jurnal activitate', en: 'Activity log' },
 }
 
 /**
@@ -67,6 +69,15 @@ export function PanelNav({ payload, user, i18n }: Props) {
   }
 
   if (isAdmin) {
+    // Who signed in and who changed what (`AuditView`).
+    // First, so the admin finds it without scrolling past every department.
+    groups.unshift({
+      key: 'oversight',
+      label: text.oversight[lang],
+      items: [
+        { slug: 'jurnal', label: text.journal[lang], href: `${adminRoute}/jurnal`, icon: 'clock' },
+      ],
+    })
     const hiddenFor = (hidden: unknown) =>
       typeof hidden === 'function' ? Boolean(hidden({ user })) : Boolean(hidden)
     const rest = [

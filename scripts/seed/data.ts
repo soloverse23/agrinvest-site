@@ -116,8 +116,9 @@ export const figures: FigureSeed[] = [
   {
     key: 'S1',
     label: { ro: 'Silozuri și depozite de cereale', en: 'Silos and grain warehouses' },
-    value: { ro: '17', en: '17' },
-    number: 17,
+    // 17 until 2026-12-11, when Valea Nucarilor was removed.
+    value: { ro: '16', en: '16' },
+    number: 16,
     source: 'silozuri, trading-cereale, despre-noi',
   },
   {
@@ -341,7 +342,6 @@ export const bases = [
   ['Stolnici', 8500],
   ['Strejnicu', 8000],
   ['Traian', 6500],
-  ['Valea Nucarilor', 2000],
   ['Vedea', 17500],
 ] as const
 
@@ -554,6 +554,13 @@ export const people = [
     phone: '0741 201 056',
   },
   {
+    key: 'grain',
+    name: 'Cristina Sipos',
+    role: { ro: 'Coordonator Dep. Achiziții Cereale', en: 'Grain Purchasing Coordinator' },
+    phone: '+40 786 335 647',
+    email: 'sipos.cristina@agrinvest.ro',
+  },
+  {
     key: 'agronomist',
     name: 'Dan N. Săvoiu',
     role: { ro: 'Inginer agronom', en: 'Agronomist' },
@@ -572,7 +579,13 @@ export const people = [
 ] as const
 
 /** Lead type → person key. Everything else goes to the commercial office. */
-export const routes = { finantare: 'ifn', logistica: 'logistics', general: 'office' } as const
+export const routes = {
+  'vanzare-cereale': 'grain',
+  depozitare: 'grain',
+  finantare: 'ifn',
+  logistica: 'logistics',
+  general: 'office',
+} as const
 
 export const sameAs = [
   'https://www.facebook.com/agrinvestromania',

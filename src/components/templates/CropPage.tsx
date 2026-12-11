@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { ArrowRightIcon } from '@ds/icons/icons'
+import { FactTable } from '@ds/patterns/FactTable'
 import { FinanceLinks } from '@ds/patterns/Finance'
 import { CropBadge } from '@ds/patterns/parts'
 import { KeyFacts, SectionHeading } from '@ds/patterns/Sections'
@@ -136,6 +137,22 @@ export async function CropPage({ locale, slug }: { locale: Locale; slug: string 
       value: `${formatNumber(q.hectolitre, locale)} kg/hl`,
     },
   ].filter(Boolean) as { label: string; value: string }[]
+  // The full quality table: base moisture and foreign matter, then the crop's other parameters.
+  const percent = (v: number) => `${formatNumber(v, locale)} %`
+  const qualityRows = [
+    q?.moisture != null && { key: 'moisture', label: u.moistureRow, value: percent(q.moisture) },
+    q?.impurities != null && {
+      key: 'impurities',
+      label: u.impuritiesRow,
+      value: percent(q.impurities),
+    },
+    ...(q?.parameters ?? []).map((p, i) => ({
+      key: p.id ?? String(i),
+      label: p.name,
+      value: p.base || '—',
+      source: p.limit || undefined,
+    })),
+  ].filter((r) => !!r)
   const faq = schemaFaq(crop.faq, figures)
   // Leads store the locale-relative path (without /en), like CMS pages.
   const leadPath = `${sections.crops[locale]}/${crop.slug}`
@@ -198,6 +215,17 @@ export async function CropPage({ locale, slug }: { locale: Locale; slug: string 
             }}
           />
         </section>
+        {qualityRows.length > 0 && (
+          <section id="calitate" className="mx-auto w-full max-w-page px-4 md:px-8">
+            <SectionHeading kicker={u.qualityKicker} title={u.quality} className="mb-8" />
+            <FactTable
+              caption={`${u.quality}: ${crop.name}`}
+              labels={{ label: u.qualityParam, value: u.qualityBase, source: u.qualityLimit }}
+              rows={qualityRows}
+            />
+            {q?.notes && <p className="mt-4 max-w-prose text-small text-muted">{q.notes}</p>}
+          </section>
+        )}
         <LeadFormBlock
           block={{
             leadType: 'vanzare-cereale',

@@ -177,16 +177,22 @@ const faq: { q: L; a: L }[] = [
 const tips: Record<DepartmentRole, L[]> = {
   cereale: [
     {
-      ro: 'Un preț nou: „Adaugă”, alege cultura și baza, scrie prețul și data, apoi „Publicat”.',
-      en: 'A new price: create one, choose crop and base, type price and date, then “Published”.',
-    },
-    {
-      ro: 'Prețul vechi nu se șterge: cel mai nou rând publicat e cel de pe site.',
-      en: 'Old prices are not deleted: the newest published row is the one on the site.',
-    },
-    {
       ro: 'La „Cereri” vezi doar cererile de vânzare și depozitare: sună, apoi schimbă starea.',
       en: 'Under “Leads” you see only selling and storage requests: call, then change the status.',
+    },
+    {
+      ro: 'La „Culturi” sunt cele cinci culturi cumpărate, în ordinea recoltei: orz, grâu, rapiță, floarea-soarelui, porumb.',
+      en: 'Under “Crops” are the five crops Agrinvest buys, in harvest order: barley, wheat, rapeseed, sunflower, maize.',
+    },
+  ],
+  silozuri: [
+    {
+      ro: 'La fiecare bază completezi capacitatea, capacitatea de uscare/condiționare, linia CF și contactul.',
+      en: 'For each base fill in the capacity, the drying/conditioning capacity, the rail siding and the contact.',
+    },
+    {
+      ro: 'Paginile tale sunt Depozitare și Uscare: le găsești după linkul de pe site.',
+      en: 'Your pages are Storage and Drying: find them by their link on the site.',
     },
   ],
   comercial: [

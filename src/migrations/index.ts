@@ -20,6 +20,9 @@ import * as migration_20261115_160912_news_images from './20261115_160912_news_i
 import * as migration_20261126_212358_panel_departments from './20261126_212358_panel_departments';
 import * as migration_20261126_220937_panel_org_chart from './20261126_220937_panel_org_chart';
 import * as migration_20261202_145601_audit_log from './20261202_145601_audit_log';
+import * as migration_20261211_115142_silos_department from './20261211_115142_silos_department';
+import * as migration_20261211_121120_crop_quality from './20261211_121120_crop_quality';
+import * as migration_20261211_121121_client_data from './20261211_121121_client_data';
 
 export const migrations = [
   {
@@ -130,6 +133,21 @@ export const migrations = [
   {
     up: migration_20261202_145601_audit_log.up,
     down: migration_20261202_145601_audit_log.down,
-    name: '20261202_145601_audit_log'
+    name: '20261202_145601_audit_log',
+  },
+  {
+    up: migration_20261211_115142_silos_department.up,
+    down: migration_20261211_115142_silos_department.down,
+    name: '20261211_115142_silos_department',
+  },
+  {
+    up: migration_20261211_121120_crop_quality.up,
+    down: migration_20261211_121120_crop_quality.down,
+    name: '20261211_121120_crop_quality'
+  },
+  {
+    up: migration_20261211_121121_client_data.up,
+    down: migration_20261211_121121_client_data.down,
+    name: '20261211_121121_client_data',
   },
 ];

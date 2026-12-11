@@ -10,6 +10,8 @@ import { resolve } from 'node:path'
 import config from '@payload-config'
 import { getPayload, type Payload, type Where } from 'payload'
 
+import { harvestRank } from '@/lib/crops'
+import { applyGrainQuality } from '@/lib/grain-quality'
 import { slugify } from '@/lib/slugify'
 import { homeSeo } from '../site/home'
 import { contentFor, cropContent, cropFaq, type Ctx } from './content'
@@ -136,6 +138,7 @@ async function seedLocations(payload: Payload) {
       {
         key: crop.key,
         isGrain: true,
+        harvestOrder: harvestRank(crop.key) + 1,
         name: crop.name.ro,
         slug: crop.slug.ro,
         intro: cropContent[crop.key].intro,
@@ -454,6 +457,7 @@ if (process.env.SEED_ONLY_IF_EMPTY === 'true') {
 
 await seedFigures(payload)
 await seedLocations(payload)
+await applyGrainQuality(payload)
 await seedShop(payload)
 await importProducts(payload)
 await applyEnrichment(payload)

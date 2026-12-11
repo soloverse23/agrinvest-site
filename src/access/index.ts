@@ -21,6 +21,7 @@ export const anyone: Access = () => true
 export const userRoles = [
   'admin',
   'cereale',
+  'silozuri',
   'comercial',
   'ifn',
   'logistica',

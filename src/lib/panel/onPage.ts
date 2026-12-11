@@ -1,10 +1,4 @@
-import {
-  financeRoutes,
-  priceRoutes,
-  sections as routes,
-  shopRoutes,
-  type Section,
-} from '@/i18n/routes'
+import { financeRoutes, sections as routes, shopRoutes, type Section } from '@/i18n/routes'
 import type { Locale } from '@/i18n/config'
 
 /**
@@ -19,9 +13,6 @@ export type PageTarget =
 
 const reservedFinance = (word: string, locale: Locale) =>
   Object.values(financeRoutes).some((r) => r[locale] === word)
-
-const reservedPrice = (word: string, locale: Locale) =>
-  Object.values(priceRoutes).some((r) => r[locale] === word)
 
 /** The section a locale-relative path starts with, and the rest of its segments. */
 function split(path: string, locale: Locale): { section: Section | null; rest: string[] } {
@@ -80,10 +71,10 @@ export function targetsFor(locale: Locale, path: string): PageTarget[] {
     case 'authors':
       return a ? [doc('people', a)] : []
     case 'crops':
-      return a ? [doc('crops', a), { kind: 'list', collection: 'buy-prices' }] : []
+      return a ? [doc('crops', a)] : []
     case 'prices':
-      if (a && reservedPrice(a, locale)) return []
-      return [{ kind: 'list', collection: 'buy-prices' }]
+      // Grain buy prices are the admin's while Agrinvest quotes none (2026-12-11).
+      return []
     case 'diesel':
       return [{ kind: 'list', collection: 'diesel-prices' }]
     default:

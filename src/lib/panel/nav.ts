@@ -10,15 +10,13 @@ export type NavGroup = { label: Label; items: readonly string[] }
  */
 export const panelNav: Record<DepartmentRole, readonly NavGroup[]> = {
   cereale: [
-    {
-      label: { ro: 'De rezolvat', en: 'To handle' },
-      items: ['buy-prices', 'leads'],
-    },
-    {
-      label: { ro: 'Paginile de cereale', en: 'Grain pages' },
-      items: ['pages', 'bases', 'crops'],
-    },
+    { label: { ro: 'De rezolvat', en: 'To handle' }, items: ['leads'] },
+    { label: { ro: 'Paginile de cereale', en: 'Grain pages' }, items: ['pages', 'crops'] },
     { label: { ro: 'Fișiere', en: 'Files' }, items: ['media'] },
+  ],
+  silozuri: [
+    { label: { ro: 'Bazele', en: 'Bases' }, items: ['bases'] },
+    { label: { ro: 'Pagini și imagini', en: 'Pages and images' }, items: ['pages', 'media'] },
   ],
   comercial: [
     { label: { ro: 'De rezolvat', en: 'To handle' }, items: ['orders', 'leads'] },

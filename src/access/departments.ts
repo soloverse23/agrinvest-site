@@ -17,10 +17,18 @@ export const departments = {
   cereale: {
     label: { ro: 'Cereale', en: 'Grain' },
     hint: {
-      ro: 'Prețurile de achiziție, cererile de vânzare și depozitare, paginile de cereale și bazele.',
-      en: 'Grain buy prices, selling and storage requests, the grain pages and the bases.',
+      ro: 'Cererile de vânzare și depozitare, pagina de cereale și cele cinci culturi.',
+      en: 'Selling and storage requests, the grain page and the five crops.',
     },
-    sections: ['buy-prices', 'leads', 'pages', 'bases', 'crops', 'media'],
+    sections: ['leads', 'pages', 'crops', 'media'],
+  },
+  silozuri: {
+    label: { ro: 'Silozuri', en: 'Silos' },
+    hint: {
+      ro: 'Bazele (capacitate, uscare, linie CF, contact) și paginile Depozitare și Uscare.',
+      en: 'The bases (capacity, drying, rail siding, contact) and the Storage and Drying pages.',
+    },
+    sections: ['bases', 'pages', 'media'],
   },
   comercial: {
     label: { ro: 'Comercial (magazin)', en: 'Commercial (shop)' },
@@ -115,9 +123,11 @@ export const rowRules: Record<string, RowRule> = {
   },
 }
 
-/** Sections where a department may also add new documents (a newer price replaces the old). */
+/**
+ * Sections where a department may also add new documents (a newer price replaces the old).
+ * Grain buy prices have no department since 2026-12-11: Agrinvest quotes no prices for now.
+ */
 const creatable: Partial<Record<string, readonly DepartmentRole[]>> = {
-  'buy-prices': ['cereale'],
   'diesel-prices': ['motorina'],
   media: departmentRoles,
 }

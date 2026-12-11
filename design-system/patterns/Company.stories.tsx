@@ -15,7 +15,7 @@ const Page = ({ children }: { children: React.ReactNode }) => (
   <div className="mx-auto max-w-page px-4 py-8 md:px-8">{children}</div>
 )
 
-/** The 17 seeded bases (positions as entered in Payload). */
+/** The 16 seeded bases (positions as entered in Payload). */
 const sample: [string, string, number, number, number | null, string[]][] = [
   ['Stolnici', 'AG', 24.8181, 44.9284, 8500, ['reception', 'storage']],
   ['Știubei', 'AG', 24.8224, 44.7896, 5000, ['reception', 'storage']],
@@ -30,7 +30,6 @@ const sample: [string, string, number, number, number | null, string[]][] = [
   ['Fulga', 'PH', 25.9754, 44.8684, 13000, ['reception', 'storage']],
   ['Strejnicu', 'PH', 26.12, 44.9413, 8000, ['reception', 'storage']],
   ['Bărăitaru', 'PH', 26.1196, 44.9467, 6000, ['reception', 'storage']],
-  ['Valea Nucarilor', 'TL', 28.7495, 45.2491, 2000, ['reception', 'storage']],
   ['Slobozia Mândră', 'TR', 25.4299, 43.9727, 8000, ['reception', 'storage']],
   ['Balaci', 'TR', 25.2724, 44.0354, 10000, ['reception', 'drying', 'cleaning', 'storage']],
   ['Crețești', 'VS', 27.6738, 46.7062, 20000, ['reception', 'storage']],
@@ -38,7 +37,9 @@ const sample: [string, string, number, number, number | null, string[]][] = [
 const bases: MapBase[] = sample.map(([name, county, lng, lat, capacity, services], i) => {
   const [x, y] = project(lng, lat)
   const slug = name.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, '-')
-  return { id: String(i), slug, name, county, capacity, services, x, y }
+  // Pogoanele shows the drying and rail line of the county box (sample values, not real ones).
+  const extra = name === 'Pogoanele' ? { drying: 1200, rail: true } : {}
+  return { id: String(i), slug, name, county, capacity, services, ...extra, x, y }
 })
 const [ox, oy] = project(26.12, 44.49)
 /** The head office in Voluntari (Ilfov), shown with București as one region. */

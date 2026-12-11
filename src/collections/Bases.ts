@@ -19,8 +19,9 @@ export const Bases: CollectionConfig = {
   admin: {
     hidden: hiddenUnlessOwner('bases'),
     useAsTitle: 'name',
-    defaultColumns: ['name', 'county', 'capacity', '_status'],
+    defaultColumns: ['name', 'county', 'capacity', 'dryingCapacity', 'rail', '_status'],
   },
+  defaultSort: 'name',
   access: {
     read: publishedOrStaff,
     create: creators('bases'),
@@ -45,20 +46,59 @@ export const Bases: CollectionConfig = {
       name: 'name',
       type: 'text',
       required: true,
-      admin: { description: 'With diacritics: Crețești.' },
+      label: { ro: 'Nume', en: 'Name' },
+      admin: { description: { ro: 'Cu diacritice: Crețești.', en: 'With diacritics: Crețești.' } },
     },
-    { name: 'intro', type: 'textarea', localized: true },
+    {
+      name: 'intro',
+      type: 'textarea',
+      localized: true,
+      label: { ro: 'Prezentare scurtă', en: 'Short intro' },
+    },
     {
       type: 'tabs',
       tabs: [
         {
-          label: 'Capacity and services',
+          label: { ro: 'Capacitate și servicii', en: 'Capacity and services' },
           fields: [
             {
               type: 'row',
               fields: [
-                { name: 'capacity', type: 'number', min: 0, admin: { description: 'Tonnes.' } },
-                factStatus('capacityStatus'),
+                {
+                  name: 'capacity',
+                  type: 'number',
+                  min: 0,
+                  label: { ro: 'Capacitate de depozitare (t)', en: 'Storage capacity (t)' },
+                  admin: { description: { ro: 'Tone.', en: 'Tonnes.' } },
+                },
+                factStatus('capacityStatus', { label: { ro: 'Verificare', en: 'Check' } }),
+              ],
+            },
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'dryingCapacity',
+                  type: 'number',
+                  min: 0,
+                  label: { ro: 'Uscare/condiționare (t/24 h)', en: 'Drying/conditioning (t/24 h)' },
+                  admin: {
+                    description: {
+                      ro: 'Tone pe 24 de ore. Gol: fără uscător sau încă necunoscut.',
+                      en: 'Tonnes per 24 hours. Empty: no dryer or not known yet.',
+                    },
+                  },
+                },
+                {
+                  name: 'rail',
+                  type: 'checkbox',
+                  defaultValue: false,
+                  label: {
+                    ro: 'Linie CF (încărcare în vagoane)',
+                    en: 'Rail siding (wagon loading)',
+                  },
+                  admin: { style: { alignSelf: 'center' } },
+                },
               ],
             },
             {
@@ -68,6 +108,7 @@ export const Bases: CollectionConfig = {
                   name: 'services',
                   type: 'select',
                   hasMany: true,
+                  label: { ro: 'Servicii', en: 'Services' },
                   options: [
                     { value: 'reception', label: { ro: 'Recepție', en: 'Reception' } },
                     { value: 'drying', label: { ro: 'Uscare', en: 'Drying' } },
@@ -76,47 +117,73 @@ export const Bases: CollectionConfig = {
                     { value: 'storage', label: { ro: 'Depozitare', en: 'Storage' } },
                   ],
                 },
-                factStatus('servicesStatus'),
+                factStatus('servicesStatus', { label: { ro: 'Verificare', en: 'Check' } }),
               ],
             },
           ],
         },
         {
-          label: 'Location and contact',
+          label: { ro: 'Locație și contact', en: 'Location and contact' },
           fields: [
             {
               type: 'row',
               fields: [
-                { name: 'county', type: 'relationship', relationTo: 'counties' },
-                factStatus('locationStatus'),
+                {
+                  name: 'county',
+                  type: 'relationship',
+                  relationTo: 'counties',
+                  label: { ro: 'Județ', en: 'County' },
+                },
+                factStatus('locationStatus', { label: { ro: 'Verificare', en: 'Check' } }),
               ],
             },
             {
               name: 'address',
               type: 'group',
+              label: { ro: 'Adresă', en: 'Address' },
               fields: [
                 {
                   type: 'row',
                   fields: [
-                    { name: 'street', type: 'text' },
-                    { name: 'locality', type: 'text' },
-                    { name: 'postalCode', type: 'text' },
+                    { name: 'street', type: 'text', label: { ro: 'Stradă', en: 'Street' } },
+                    { name: 'locality', type: 'text', label: { ro: 'Localitate', en: 'Locality' } },
+                    {
+                      name: 'postalCode',
+                      type: 'text',
+                      label: { ro: 'Cod poștal', en: 'Postal code' },
+                    },
                   ],
                 },
               ],
             },
-            coordinates('geo'),
+            {
+              ...coordinates('geo'),
+              label: { ro: 'Coordonate', en: 'Coordinates' },
+              admin: {
+                description: { ro: 'Punctul bazei pe hartă.', en: 'The base’s dot on the map.' },
+              },
+            },
             {
               type: 'row',
               fields: [
-                { name: 'phone', type: 'text' },
-                { name: 'contact', type: 'relationship', relationTo: 'people' },
-                factStatus('contactStatus'),
+                { name: 'phone', type: 'text', label: { ro: 'Telefon', en: 'Phone' } },
+                {
+                  name: 'contact',
+                  type: 'relationship',
+                  relationTo: 'people',
+                  label: { ro: 'Persoană de contact', en: 'Contact person' },
+                },
+                factStatus('contactStatus', { label: { ro: 'Verificare', en: 'Check' } }),
               ],
             },
             {
               name: 'hours',
               type: 'array',
+              label: { ro: 'Program', en: 'Opening hours' },
+              labels: {
+                singular: { ro: 'Interval', en: 'Slot' },
+                plural: { ro: 'Intervale', en: 'Slots' },
+              },
               fields: [
                 {
                   type: 'row',
@@ -126,18 +193,29 @@ export const Bases: CollectionConfig = {
                       type: 'select',
                       hasMany: true,
                       required: true,
-                      options: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'],
+                      label: { ro: 'Zile', en: 'Days' },
+                      options: [
+                        { value: 'Mo', label: { ro: 'Luni', en: 'Monday' } },
+                        { value: 'Tu', label: { ro: 'Marți', en: 'Tuesday' } },
+                        { value: 'We', label: { ro: 'Miercuri', en: 'Wednesday' } },
+                        { value: 'Th', label: { ro: 'Joi', en: 'Thursday' } },
+                        { value: 'Fr', label: { ro: 'Vineri', en: 'Friday' } },
+                        { value: 'Sa', label: { ro: 'Sâmbătă', en: 'Saturday' } },
+                        { value: 'Su', label: { ro: 'Duminică', en: 'Sunday' } },
+                      ],
                     },
                     {
                       name: 'opens',
                       type: 'text',
                       required: true,
+                      label: { ro: 'Deschis de la', en: 'Opens' },
                       admin: { placeholder: '08:00' },
                     },
                     {
                       name: 'closes',
                       type: 'text',
                       required: true,
+                      label: { ro: 'Până la', en: 'Closes' },
                       admin: { placeholder: '17:00' },
                     },
                   ],
@@ -147,10 +225,18 @@ export const Bases: CollectionConfig = {
           ],
         },
         {
-          label: 'Media',
-          fields: [{ name: 'photos', type: 'upload', relationTo: 'media', hasMany: true }],
+          label: { ro: 'Fotografii', en: 'Photos' },
+          fields: [
+            {
+              name: 'photos',
+              type: 'upload',
+              relationTo: 'media',
+              hasMany: true,
+              label: { ro: 'Fotografii', en: 'Photos' },
+            },
+          ],
         },
-        { label: 'FAQ', fields: [faq] },
+        { label: { ro: 'Întrebări', en: 'FAQ' }, fields: [faq] },
         { label: 'SEO', fields: [seo] },
       ],
     },

@@ -277,7 +277,7 @@ export interface Page {
       }[]
     | null;
   /**
-   * Title 30–60 characters, description 70–160 (checked by check:seo).
+   * Title 30–60 characters, description 70–160 (checked by check:seo). Empty: the title and summary are used.
    */
   seo?: {
     title?: string | null;
@@ -297,7 +297,7 @@ export interface Page {
   /**
    * The department that edits this page. Empty: the admin only.
    */
-  department?: ('cereale' | 'comercial' | 'ifn' | 'logistica' | 'motorina' | 'continut') | null;
+  department?: ('cereale' | 'silozuri' | 'comercial' | 'ifn' | 'logistica' | 'motorina' | 'continut') | null;
   isHome?: boolean | null;
   parent?: (number | null) | Page;
   /**
@@ -725,23 +725,29 @@ export interface Crop {
    * Turns on the grain page, the sitemap entry and the lead form option.
    */
   isGrain?: boolean | null;
+  /**
+   * Order in lists and pickers: 1 barley, 2 wheat, 3 rapeseed, 4 sunflower, 5 maize.
+   */
+  harvestOrder?: number | null;
   intro?: string | null;
   /**
-   * Reception standards (STAS). To confirm with Agrinvest.
+   * Agrinvest’s quality parameters for buying. Base moisture and foreign matter are also the net price calculator’s values.
    */
   quality?: {
-    /**
-     * Max. %
-     */
     moisture?: number | null;
-    /**
-     * Max. %
-     */
     impurities?: number | null;
-    /**
-     * Min. kg/hl
-     */
     hectolitre?: number | null;
+    /**
+     * One row each: base hectolitre mass, protein, oil, broken grains, aflatoxins…
+     */
+    parameters?:
+      | {
+          name: string;
+          base?: string | null;
+          limit?: string | null;
+          id?: string | null;
+        }[]
+      | null;
     notes?: string | null;
   };
   /**
@@ -756,7 +762,7 @@ export interface Crop {
       }[]
     | null;
   /**
-   * Title 30–60 characters, description 70–160 (checked by check:seo).
+   * Title 30–60 characters, description 70–160 (checked by check:seo). Empty: the title and summary are used.
    */
   seo?: {
     title?: string | null;
@@ -777,7 +783,7 @@ export interface Crop {
      */
     indexable?: boolean | null;
     /**
-     * Title 30–60 characters, description 70–160 (checked by check:seo).
+     * Title 30–60 characters, description 70–160 (checked by check:seo). Empty: the title and summary are used.
      */
     seo?: {
       title?: string | null;
@@ -935,6 +941,11 @@ export interface Base {
    */
   capacity?: number | null;
   capacityStatus: 'to-confirm' | 'conflict' | 'confirmed';
+  /**
+   * Tonnes per 24 hours. Empty: no dryer or not known yet.
+   */
+  dryingCapacity?: number | null;
+  rail?: boolean | null;
   services?: ('reception' | 'drying' | 'cleaning' | 'weighing' | 'storage')[] | null;
   servicesStatus: 'to-confirm' | 'conflict' | 'confirmed';
   county?: (number | null) | County;
@@ -944,6 +955,9 @@ export interface Base {
     locality?: string | null;
     postalCode?: string | null;
   };
+  /**
+   * The base’s dot on the map.
+   */
   geo?: {
     lat?: number | null;
     lng?: number | null;
@@ -968,7 +982,7 @@ export interface Base {
       }[]
     | null;
   /**
-   * Title 30–60 characters, description 70–160 (checked by check:seo).
+   * Title 30–60 characters, description 70–160 (checked by check:seo). Empty: the title and summary are used.
    */
   seo?: {
     title?: string | null;
@@ -1180,7 +1194,7 @@ export interface Product {
     | null;
   related?: (number | Product)[] | null;
   /**
-   * Title 30–60 characters, description 70–160 (checked by check:seo).
+   * Title 30–60 characters, description 70–160 (checked by check:seo). Empty: the title and summary are used.
    */
   seo?: {
     title?: string | null;
@@ -1251,7 +1265,7 @@ export interface Category {
    */
   indexable?: boolean | null;
   /**
-   * Title 30–60 characters, description 70–160 (checked by check:seo).
+   * Title 30–60 characters, description 70–160 (checked by check:seo). Empty: the title and summary are used.
    */
   seo?: {
     title?: string | null;
@@ -1325,7 +1339,7 @@ export interface Brand {
    */
   indexable?: boolean | null;
   /**
-   * Title 30–60 characters, description 70–160 (checked by check:seo).
+   * Title 30–60 characters, description 70–160 (checked by check:seo). Empty: the title and summary are used.
    */
   seo?: {
     title?: string | null;
@@ -1402,7 +1416,7 @@ export interface ActiveIngredient {
    */
   indexable?: boolean | null;
   /**
-   * Title 30–60 characters, description 70–160 (checked by check:seo).
+   * Title 30–60 characters, description 70–160 (checked by check:seo). Empty: the title and summary are used.
    */
   seo?: {
     title?: string | null;
@@ -1746,7 +1760,7 @@ export interface FinanceProduct {
       }[]
     | null;
   /**
-   * Title 30–60 characters, description 70–160 (checked by check:seo).
+   * Title 30–60 characters, description 70–160 (checked by check:seo). Empty: the title and summary are used.
    */
   seo?: {
     title?: string | null;
@@ -1865,7 +1879,7 @@ export interface Guide {
       }[]
     | null;
   /**
-   * Title 30–60 characters, description 70–160 (checked by check:seo).
+   * Title 30–60 characters, description 70–160 (checked by check:seo). Empty: the title and summary are used.
    */
   seo?: {
     title?: string | null;
@@ -1989,7 +2003,7 @@ export interface FinanceQuestion {
       }[]
     | null;
   /**
-   * Title 30–60 characters, description 70–160 (checked by check:seo).
+   * Title 30–60 characters, description 70–160 (checked by check:seo). Empty: the title and summary are used.
    */
   seo?: {
     title?: string | null;
@@ -2459,7 +2473,7 @@ export interface Lead {
     utmCampaign?: string | null;
   };
   /**
-   * Internal notes.
+   * For colleagues only.
    */
   notes?: string | null;
   updatedAt: string;
@@ -2475,7 +2489,7 @@ export interface User {
   /**
    * Each department sees only its own sections and pages. The general admin sees everything; credit applications only Finance (IFN).
    */
-  roles?: ('admin' | 'cereale' | 'comercial' | 'ifn' | 'logistica' | 'motorina' | 'continut')[] | null;
+  roles?: ('admin' | 'cereale' | 'silozuri' | 'comercial' | 'ifn' | 'logistica' | 'motorina' | 'continut')[] | null;
   updatedAt: string;
   createdAt: string;
   email?: string | null;
@@ -3232,6 +3246,8 @@ export interface BasesSelect<T extends boolean = true> {
   intro?: T;
   capacity?: T;
   capacityStatus?: T;
+  dryingCapacity?: T;
+  rail?: T;
   services?: T;
   servicesStatus?: T;
   county?: T;
@@ -3308,6 +3324,7 @@ export interface CropsSelect<T extends boolean = true> {
   name?: T;
   key?: T;
   isGrain?: T;
+  harvestOrder?: T;
   intro?: T;
   quality?:
     | T
@@ -3315,6 +3332,14 @@ export interface CropsSelect<T extends boolean = true> {
         moisture?: T;
         impurities?: T;
         hectolitre?: T;
+        parameters?:
+          | T
+          | {
+              name?: T;
+              base?: T;
+              limit?: T;
+              id?: T;
+            };
         notes?: T;
       };
   gddBase?: T;

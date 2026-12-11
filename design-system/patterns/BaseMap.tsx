@@ -26,6 +26,10 @@ export type MapBase = {
   county: string | null
   capacity: number | null
   services: string[]
+  /** Drying/conditioning capacity, tonnes per 24 hours; shown in the county box when known. */
+  drying?: number | null
+  /** A rail siding for loading wagons. */
+  rail?: boolean
   /** Map units (`project()` of the base's coordinates). */
   x: number
   y: number
@@ -61,6 +65,9 @@ const copy = {
     sea: 'Marea Neagră',
     region: 'București – Ilfov',
     office: 'Sediul administrativ',
+    drying: 'uscare',
+    perDay: '/zi',
+    rail: 'linie CF',
   },
   en: {
     label: 'Map of the Agrinvest bases',
@@ -68,6 +75,9 @@ const copy = {
     sea: 'Black Sea',
     region: 'Bucharest – Ilfov',
     office: 'Administrative office',
+    drying: 'drying',
+    perDay: '/day',
+    rail: 'rail siding',
   },
 }
 
@@ -502,15 +512,28 @@ export function BaseMap({ locale, bases, note, office, className }: BaseMapProps
               </div>
             )}
             <ul className={cx('grid gap-1.5', list.length > 0 && 'mt-2')}>
-              {list.map((b) => (
-                <li key={b.id} className="flex items-center gap-2">
-                  <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-accent" />
-                  <span className="grow font-medium text-ink">{b.name}</span>
-                  <span className="text-caption text-muted tabular-nums">
-                    {capacity(b.capacity)}
-                  </span>
-                </li>
-              ))}
+              {list.map((b) => {
+                const extra = [
+                  b.drying ? `${t.drying} ${formatQuantity(b.drying, 't', locale)}${t.perDay}` : '',
+                  b.rail ? t.rail : '',
+                ].filter(Boolean)
+                return (
+                  <li key={b.id}>
+                    <div className="flex items-center gap-2">
+                      <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-accent" />
+                      <span className="grow font-medium text-ink">{b.name}</span>
+                      <span className="text-caption text-muted tabular-nums">
+                        {capacity(b.capacity)}
+                      </span>
+                    </div>
+                    {extra.length > 0 && (
+                      <p className="pl-4 text-caption text-muted tabular-nums">
+                        {extra.join(' · ')}
+                      </p>
+                    )}
+                  </li>
+                )
+              })}
             </ul>
             {note && list.length > 0 && <div className="mt-2.5 text-caption">{note}</div>}
           </div>

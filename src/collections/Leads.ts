@@ -74,6 +74,7 @@ export const Leads: CollectionConfig = {
           name: 'type',
           type: 'select',
           required: true,
+          label: { ro: 'Tip', en: 'Type' },
           options: leadTypeOptions,
           // The type decides the department that handles the request, so only the admin changes it.
           access: { update: isAdminField },
@@ -83,40 +84,57 @@ export const Leads: CollectionConfig = {
           type: 'select',
           required: true,
           defaultValue: 'new',
+          label: { ro: 'Stare', en: 'Status' },
           options: [
             { value: 'new', label: { ro: 'Nouă', en: 'New' } },
             { value: 'contacted', label: { ro: 'Contactat', en: 'Contacted' } },
             { value: 'closed', label: { ro: 'Închisă', en: 'Closed' } },
           ],
         },
-        { name: 'assignedTo', type: 'relationship', relationTo: 'people' },
+        {
+          name: 'assignedTo',
+          type: 'relationship',
+          relationTo: 'people',
+          label: { ro: 'Responsabil', en: 'Assigned to' },
+        },
       ],
     },
     {
       type: 'row',
       fields: [
         // Required per type by `contactRules`: a quick request may have only one contact.
-        { name: 'name', type: 'text' },
-        { name: 'phone', type: 'text' },
-        { name: 'email', type: 'email' },
+        { name: 'name', type: 'text', label: { ro: 'Nume', en: 'Name' } },
+        { name: 'phone', type: 'text', label: { ro: 'Telefon', en: 'Phone' } },
+        { name: 'email', type: 'email', label: { ro: 'Email', en: 'Email' } },
       ],
     },
     {
       type: 'row',
       fields: [
-        { name: 'company', type: 'text' },
+        { name: 'company', type: 'text', label: { ro: 'Firmă', en: 'Company' } },
         { name: 'cui', type: 'text', label: 'CUI' },
       ],
     },
     {
       type: 'row',
       fields: [
-        { name: 'county', type: 'relationship', relationTo: 'counties' },
-        { name: 'base', type: 'relationship', relationTo: 'bases' },
+        {
+          name: 'county',
+          type: 'relationship',
+          relationTo: 'counties',
+          label: { ro: 'Județ', en: 'County' },
+        },
+        {
+          name: 'base',
+          type: 'relationship',
+          relationTo: 'bases',
+          label: { ro: 'Bază', en: 'Base' },
+        },
         {
           name: 'crop',
           type: 'relationship',
           relationTo: 'crops',
+          label: { ro: 'Cultură', en: 'Crop' },
           filterOptions: { isGrain: { equals: true } },
         },
       ],
@@ -127,7 +145,15 @@ export const Leads: CollectionConfig = {
       relationTo: 'products',
       hasMany: true,
       label: { ro: 'Produse', en: 'Products' },
-      admin: { description: 'The product or cart a quote request came from.' },
+      admin: {
+        description: {
+          ro: 'Produsul sau coșul din care a venit cererea de ofertă.',
+          en: 'The product or cart a quote request came from.',
+        },
+        // Only shop requests come from a product: grain, diesel or transport requests never do.
+        condition: (data) =>
+          Boolean(data?.product?.length) || ['inputuri', 'quick', 'general'].includes(data?.type),
+      },
     },
     {
       type: 'row',
@@ -137,11 +163,18 @@ export const Leads: CollectionConfig = {
           name: 'quantity',
           type: 'number',
           min: 0,
-          admin: { description: 'Diesel: litres. Quick request: packs.' },
+          label: { ro: 'Cantitate', en: 'Quantity' },
+          admin: {
+            description: {
+              ro: 'Motorină: litri. Cerere rapidă: ambalaje.',
+              en: 'Diesel: litres. Quick request: packs.',
+            },
+          },
         },
         {
           name: 'deliveryDate',
           type: 'date',
+          label: { ro: 'Data livrării', en: 'Delivery date' },
           admin: {
             condition: (data) => data?.type === 'motorina',
             date: { pickerAppearance: 'dayOnly' },
@@ -163,22 +196,37 @@ export const Leads: CollectionConfig = {
           type: 'number',
           min: 0,
           label: { ro: 'Suprafață (ha)', en: 'Area (ha)' },
-          admin: { description: 'From the dose calculator, when the visitor used it.' },
+          admin: {
+            description: {
+              ro: 'Din calculatorul de doze, dacă vizitatorul l-a folosit.',
+              en: 'From the dose calculator, when the visitor used it.',
+            },
+          },
         },
       ],
     },
-    { name: 'message', type: 'textarea' },
+    { name: 'message', type: 'textarea', label: { ro: 'Mesaj', en: 'Message' } },
     {
       name: 'meta',
       type: 'group',
+      label: { ro: 'De unde a venit cererea', en: 'Where the request came from' },
       admin: { readOnly: true },
       fields: [
         {
           type: 'row',
           fields: [
-            { name: 'locale', type: 'select', options: [...locales] },
-            { name: 'sourcePath', type: 'text' },
-            { name: 'consentVersion', type: 'text' },
+            {
+              name: 'locale',
+              type: 'select',
+              options: [...locales],
+              label: { ro: 'Limba', en: 'Language' },
+            },
+            { name: 'sourcePath', type: 'text', label: { ro: 'Pagina', en: 'Page' } },
+            {
+              name: 'consentVersion',
+              type: 'text',
+              label: { ro: 'Versiunea acordului', en: 'Consent version' },
+            },
           ],
         },
         {
@@ -191,6 +239,11 @@ export const Leads: CollectionConfig = {
         },
       ],
     },
-    { name: 'notes', type: 'textarea', admin: { description: 'Internal notes.' } },
+    {
+      name: 'notes',
+      type: 'textarea',
+      label: { ro: 'Notițe interne', en: 'Internal notes' },
+      admin: { description: { ro: 'Doar pentru colegi.', en: 'For colleagues only.' } },
+    },
   ],
 }

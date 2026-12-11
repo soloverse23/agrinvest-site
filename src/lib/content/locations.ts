@@ -47,8 +47,10 @@ export const listCrops = unstable_cache(
     })
     return byHarvest(docs)
   },
-  // A new key: Vercel's data cache outlives deploys and holds the list in its old order.
-  ['crops:list:harvest'],
+  // The deploy's commit in the key, as for the bases: migrations and deploy scripts write crops
+  // outside Next (e.g. the quality parameters of 2026-12-11), and Vercel's data cache outlives
+  // deploys.
+  ['crops:list:harvest', process.env.VERCEL_GIT_COMMIT_SHA ?? ''],
   { tags: [tags.crops] },
 )
 

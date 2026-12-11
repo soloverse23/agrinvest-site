@@ -1,33 +1,4 @@
 {
-  "cereale": {
-    "title": "Cereale",
-    "chapters": [
-      {
-        "at": 4,
-        "label": "Secțiunile tale"
-      },
-      {
-        "at": 10,
-        "label": "Prețul zilei"
-      },
-      {
-        "at": 18,
-        "label": "Îl pui pe site"
-      },
-      {
-        "at": 27,
-        "label": "Un preț nou"
-      },
-      {
-        "at": 33,
-        "label": "Cererile fermierilor"
-      },
-      {
-        "at": 50,
-        "label": "Paginile de cereale"
-      }
-    ]
-  },
   "comercial": {
     "title": "Comercial (magazin)",
     "chapters": [
@@ -162,6 +133,60 @@
       {
         "at": 44,
         "label": "Mai rapid: linkul de pe site"
+      }
+    ]
+  },
+  "cereale": {
+    "title": "Cereale",
+    "chapters": [
+      {
+        "at": 4,
+        "label": "Secțiunile tale"
+      },
+      {
+        "at": 9,
+        "label": "Cererile fermierilor"
+      },
+      {
+        "at": 26,
+        "label": "Cele cinci culturi"
+      },
+      {
+        "at": 32,
+        "label": "Parametrii de calitate"
+      },
+      {
+        "at": 41,
+        "label": "Pagina de cereale"
+      }
+    ]
+  },
+  "silozuri": {
+    "title": "Silozuri",
+    "chapters": [
+      {
+        "at": 4,
+        "label": "Secțiunile tale"
+      },
+      {
+        "at": 9,
+        "label": "O bază"
+      },
+      {
+        "at": 22,
+        "label": "Uscarea și linia CF"
+      },
+      {
+        "at": 27,
+        "label": "Locație și contact"
+      },
+      {
+        "at": 31,
+        "label": "Salvezi și publici"
+      },
+      {
+        "at": 41,
+        "label": "Paginile tale"
       }
     ]
   }

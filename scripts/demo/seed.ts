@@ -132,28 +132,16 @@ for (const p of people) {
   })
 }
 
-// Crops: reception limits and GDD bases.
-const quality: Record<string, [number, number, number, number]> = {
-  wheat: [14, 2, 76, 4],
-  maize: [14, 2, 70, 10],
-  sunflower: [9, 3, 38, 6],
-  rapeseed: [9, 2, 62, 5],
-  barley: [14, 2, 62, 4],
+// Crops: GDD bases. The quality parameters are Agrinvest's own (`src/lib/grain-quality.ts`).
+const gddBases: Record<string, number> = {
+  wheat: 4,
+  maize: 10,
+  sunflower: 6,
+  rapeseed: 5,
+  barley: 4,
 }
-for (const [key, [moisture, impurities, hectolitre, gdd]] of Object.entries(quality)) {
-  await demo.change('crops', cropId(key), ['quality', 'gddBase'], {
-    gddBase: gdd,
-    quality: {
-      moisture,
-      impurities,
-      hectolitre,
-      notes: 'Limite demonstrative, după recepția în bază.',
-    },
-  })
-  await demo.changeEn('crops', cropId(key), {
-    quality: { notes: 'Demo limits, as applied at base reception.' },
-  })
-}
+for (const [key, gdd] of Object.entries(gddBases))
+  await demo.change('crops', cropId(key), ['gddBase'], { gddBase: gdd })
 
 // Bases: location, contact, hours, services. Counties and addresses are INVENTED placeholders.
 const placement: Record<string, [string, string]> = {
@@ -172,7 +160,6 @@ const placement: Record<string, [string, string]> = {
   Stolnici: ['Argeș', 'Stolnici'],
   Strejnicu: ['Prahova', 'Strejnicu'],
   Traian: ['Brăila', 'Traian'],
-  'Valea Nucarilor': ['Tulcea', 'Valea Nucarilor'],
   Vedea: ['Giurgiu', 'Vedea'],
 }
 const services = ['reception', 'drying', 'cleaning', 'weighing', 'storage']

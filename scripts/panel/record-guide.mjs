@@ -34,40 +34,85 @@ const chaptersFile = join(root, 'src/lib/panel/guide-videos.json')
 const scenarios = {
   cereale: {
     title: 'Cereale',
-    sub: 'Prețurile de achiziție, cererile fermierilor și paginile de cereale.',
+    sub: 'Cererile fermierilor, pagina de cereale și cele cinci culturi.',
     steps: [
       [
         'chapter',
         'Secțiunile tale',
-        'În stânga: prețurile, cererile, paginile de cereale și bazele.',
+        'În stânga: cererile fermierilor, pagina de cereale și cele cinci culturi.',
       ],
-      ['hoverNav', ['Prețuri de achiziție', 'Cereri', 'Pagini', 'Baze']],
-      ['chapter', 'Prețul zilei', 'Deschide „Prețuri de achiziție”: cel mai nou preț e primul.'],
-      ['nav', 'Prețuri de achiziție'],
-      ['openFirst', ['price', 'status']],
-      ['fill', 'price', '1190'],
-      ['chapter', 'Îl pui pe site', 'Starea „Publicat” îl arată pe site; apoi „Salvează”.'],
-      ['select', 'status', 'Publicat'],
-      ['button', 'Salvează'],
-      ['chapter', 'Un preț nou', 'Pentru o zi nouă: „Adaugă”, cultura, baza, prețul și data.'],
-      ['nav', 'Prețuri de achiziție'],
-      ['hover', 'Adaugă'],
+      ['hoverNav', ['Cereri', 'Pagini', 'Culturi']],
       [
         'chapter',
         'Cererile fermierilor',
-        'La „Cereri”: vânzări de cereale și depozitare. Schimbi starea și salvezi.',
+        'La „Cereri”: vânzări de cereale și depozitare. După apel schimbi starea.',
       ],
       ['nav', 'Cereri'],
       ['openFirst', ['status', 'notes']],
       ['select', 'status', 'Contactat'],
       ['type', 'notes', 'Sunat, revine cu cantitatea.'],
       ['button', 'Salvează'],
-      ['chapter', 'Paginile de cereale', 'La „Pagini” schimbi textul și apeși „Publică pe site”.'],
+      [
+        'chapter',
+        'Cele cinci culturi',
+        'La „Culturi”: orz, grâu, rapiță, floarea-soarelui și porumb, în ordinea recoltei.',
+      ],
+      ['nav', 'Culturi'],
+      ['open', 'Grâu', []],
+      [
+        'chapter',
+        'Parametrii de calitate',
+        'Umiditatea și corpurile străine de bază, apoi ceilalți parametri, rând cu rând.',
+      ],
+      ['scroll', 'Parametri de calitate'],
+      ['scroll', 'Alți parametri'],
+      ['chapter', 'Pagina de cereale', 'La „Pagini” schimbi textul și apeși „Publică pe site”.'],
       ['nav', 'Pagini'],
       ['openFirst', ['summary']],
       ['type', 'summary', ' Actualizat azi.'],
       ['button', 'Salvează ciorna'],
       ['button', 'Publică pe site'],
+    ],
+  },
+  silozuri: {
+    title: 'Silozuri',
+    sub: 'Bazele, capacitatea lor și paginile Depozitare și Uscare.',
+    steps: [
+      [
+        'chapter',
+        'Secțiunile tale',
+        'În stânga: bazele, paginile Depozitare și Uscare și imaginile.',
+      ],
+      ['hoverNav', ['Baze', 'Pagini', 'Media']],
+      ['chapter', 'O bază', 'Deschide „Baze” și caută baza după nume.'],
+      ['nav', 'Baze'],
+      ['search', 'Pogoanele'],
+      ['open', 'Pogoanele', ['dryingCapacity', 'rail']],
+      // The panel reopens the tab last used: start on the first one.
+      ['tab', 'Capacitate și servicii'],
+      [
+        'chapter',
+        'Uscarea și linia CF',
+        'Capacitatea de uscare în tone pe 24 de ore; bifezi „Linie CF” dacă baza încarcă în vagoane.',
+      ],
+      ['fill', 'dryingCapacity', '1000'],
+      ['check', 'rail'],
+      [
+        'chapter',
+        'Locație și contact',
+        'În fila „Locație și contact”: județul, adresa, telefonul și programul.',
+      ],
+      ['tab', 'Locație și contact'],
+      [
+        'chapter',
+        'Salvezi și publici',
+        '„Salvează ciorna” păstrează lucrul; „Publică pe site” îl arată pe hartă.',
+      ],
+      ['button', 'Salvează ciorna'],
+      ['button', 'Publică pe site'],
+      ['chapter', 'Paginile tale', 'La „Pagini”: Depozitare și Uscare, cu textul și întrebările.'],
+      ['nav', 'Pagini'],
+      ['hover', 'Uscare cereale'],
     ],
   },
   comercial: {
@@ -446,6 +491,22 @@ async function record(browser, role) {
       case 'hover':
         await moveTo(page.getByText(a, { exact: true }).first())
         await wait(2200)
+        break
+      case 'scroll': {
+        const target = page.getByText(a, { exact: true }).first()
+        await target.evaluate((el) => el.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+        await wait(900)
+        await moveTo(target)
+        await wait(2400)
+        break
+      }
+      case 'check':
+        await click(page.locator(`#field-${a} input[type="checkbox"], input[name="${a}"]`).first())
+        await wait(1200)
+        break
+      case 'tab':
+        await click(page.locator('.tabs-field__tab-button', { hasText: a }).first())
+        await wait(2400)
         break
       case 'english': {
         await click(page.locator('.localizer button').first())

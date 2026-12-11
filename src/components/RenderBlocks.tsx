@@ -565,6 +565,8 @@ export async function BaseListBlock({
                   county: b.countyCode,
                   capacity: b.capacity ?? null,
                   services: b.services ?? [],
+                  drying: b.dryingCapacity ?? null,
+                  rail: b.rail ?? false,
                   x,
                   y,
                 },

@@ -37,15 +37,26 @@ describe('staff panel departments', () => {
           payload.collections[slug as never] || payload.config.globals.find((g) => g.slug === slug),
         ).toBeTruthy()
     expect(ownersOf('orders')).toEqual(['comercial'])
-    expect(ownersOf('buy-prices')).toEqual(['cereale'])
+    // No department quotes grain buy prices for now (2026-12-11): the admin's only.
+    expect(ownersOf('buy-prices')).toEqual([])
+    expect(ownersOf('bases')).toEqual(['silozuri'])
     expect(ownersOf('diesel-prices')).toEqual(['motorina'])
-    expect(ownersOf('pages')).toEqual(['cereale', 'comercial', 'ifn', 'logistica', 'continut'])
+    expect(ownersOf('pages')).toEqual([
+      'cereale',
+      'silozuri',
+      'comercial',
+      'ifn',
+      'logistica',
+      'continut',
+    ])
   })
 
   it('shows a department only its own sections', () => {
     const shop = { user: as(['comercial']) }
     expect(hiddenUnlessOwner('products')(shop)).toBe(false)
     expect(hiddenUnlessOwner('buy-prices')(shop)).toBe(true)
+    expect(hiddenUnlessOwner('buy-prices')({ user: as(['cereale']) })).toBe(true)
+    expect(hiddenUnlessOwner('buy-prices')({ user: as(['admin']) })).toBe(false)
     expect(hiddenUnlessAdmin(shop)).toBe(true)
     expect(hiddenUnlessOwner('pages')({ user: as(['admin']) })).toBe(false)
     expect(hiddenUnlessOwner('pages')({ user: as([]) })).toBe(true)
@@ -71,7 +82,8 @@ describe('staff panel departments', () => {
 
   it('gives a new page the department of its path', () => {
     expect(defaultDepartment('/')).toBe('continut')
-    expect(defaultDepartment('/depozitare/uscare')).toBe('cereale')
+    expect(defaultDepartment('/cereale')).toBe('cereale')
+    expect(defaultDepartment('/depozitare/uscare')).toBe('silozuri')
     expect(defaultDepartment('/retur')).toBe('comercial')
     expect(defaultDepartment('/livrare')).toBe('logistica')
     expect(defaultDepartment('/finantare')).toBe('ifn')
@@ -217,8 +229,7 @@ describe('staff panel departments', () => {
     expect(await editLinksFor(req(['comercial']), '/magazin')).toEqual([
       { label: 'Editează pagina', href: '/admin/globals/shop-home' },
     ])
-    const prices = await editLinksFor(req(['cereale']), '/en/prices/wheat')
-    expect(prices.map((l) => l.href)).toEqual(['/admin/collections/buy-prices'])
+    expect(await editLinksFor(req(['cereale']), '/en/prices/wheat')).toEqual([])
     expect(await editLinksFor(req(['comercial']), '/en/prices/wheat')).toEqual([])
   })
 })

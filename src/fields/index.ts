@@ -76,10 +76,24 @@ export const faq: ArrayField = {
   // The whole list is per language: each language has its own questions, and saving one
   // language never replaces the other's rows.
   localized: true,
-  labels: { singular: 'Question', plural: 'FAQ' },
+  label: { ro: 'Întrebări frecvente', en: 'FAQ' },
+  labels: {
+    singular: { ro: 'Întrebare', en: 'Question' },
+    plural: { ro: 'Întrebări frecvente', en: 'FAQ' },
+  },
   fields: [
-    { name: 'question', type: 'text', required: true },
-    { name: 'answer', type: 'textarea', required: true },
+    {
+      name: 'question',
+      type: 'text',
+      required: true,
+      label: { ro: 'Întrebare', en: 'Question' },
+    },
+    {
+      name: 'answer',
+      type: 'textarea',
+      required: true,
+      label: { ro: 'Răspuns', en: 'Answer' },
+    },
   ],
 }
 
@@ -87,12 +101,33 @@ export const faq: ArrayField = {
 export const seo: GroupField = {
   name: 'seo',
   type: 'group',
-  admin: { description: 'Title 30–60 characters, description 70–160 (checked by check:seo).' },
+  label: 'SEO',
+  admin: {
+    description: {
+      ro: 'Titlu de 30–60 de caractere, descriere de 70–160 (verificate de check:seo). Gol: se folosesc titlul și rezumatul.',
+      en: 'Title 30–60 characters, description 70–160 (checked by check:seo). Empty: the title and summary are used.',
+    },
+  },
   fields: [
-    { name: 'title', type: 'text', localized: true },
-    { name: 'description', type: 'textarea', localized: true },
-    { name: 'image', type: 'upload', relationTo: 'media' },
-    { name: 'noindex', type: 'checkbox', defaultValue: false },
+    { name: 'title', type: 'text', localized: true, label: { ro: 'Titlu', en: 'Title' } },
+    {
+      name: 'description',
+      type: 'textarea',
+      localized: true,
+      label: { ro: 'Descriere', en: 'Description' },
+    },
+    {
+      name: 'image',
+      type: 'upload',
+      relationTo: 'media',
+      label: { ro: 'Imagine de distribuire', en: 'Share image' },
+    },
+    {
+      name: 'noindex',
+      type: 'checkbox',
+      defaultValue: false,
+      label: { ro: 'Ascunde de motoarele de căutare', en: 'Hide from search engines' },
+    },
   ],
 }
 

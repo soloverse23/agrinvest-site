@@ -59,12 +59,13 @@ const buildPath: CollectionBeforeChangeHook = async ({ data, req, originalDoc })
 
 /**
  * A new page gets the department of its Romanian path's first segment (organisation chart):
- * grain and storage for Cereale, the shop's terms for Comercial, and so on. The legal pages
- * stay the admin's; any other page is Conținut's. The admin can change it in the sidebar.
+ * grain for Cereale, storage and drying for Silozuri, the shop's terms for Comercial, and so on.
+ * The legal pages stay the admin's; any other page is Conținut's. The admin can change it in the
+ * sidebar.
  */
 const departmentBySegment: Record<string, DepartmentRole | null> = {
   cereale: 'cereale',
-  depozitare: 'cereale',
+  depozitare: 'silozuri',
   'termeni-de-vanzare': 'comercial',
   retur: 'comercial',
   reclamatii: 'comercial',

@@ -10,7 +10,6 @@ import { JsonLd } from '@/components/JsonLd'
 import { RenderBlocks } from '@/components/RenderBlocks'
 import { SiteShell } from '@/components/SiteShell'
 import { HomeCompany, HomeFinanceTools } from '@/components/HomeCompany'
-import { HomeLive } from '@/components/HomeLive'
 import { HomeShop } from '@/components/HomeShop'
 import { HomeStories } from '@/components/HomeStories'
 import { marketsUi } from '@/i18n/markets'
@@ -110,8 +109,8 @@ export default async function CmsPage(props: Props) {
         />
       )}
       {page.isHome && heroFirst ? (
-        // Home (Phase 7b): the hero slider, then sections drawn in code: live prices and
-        // updates, the shop, guides and news, financing and tools, the company. The CMS keeps
+        // Home (Phase 7b): the hero slider, then sections drawn in code: the shop, guides
+        // and news, financing and tools, the company. The CMS keeps
         // only the hero.
         <>
           <RenderBlocks
@@ -121,7 +120,6 @@ export default async function CmsPage(props: Props) {
             heroPrices={heroPrices}
           />
           <div className="mt-12 grid gap-20 md:mt-16 md:gap-28">
-            <HomeLive locale={locale} />
             <HomeShop locale={locale} />
             <HomeStories locale={locale} />
             <HomeFinanceTools locale={locale} />

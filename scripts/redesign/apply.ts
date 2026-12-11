@@ -68,18 +68,45 @@ export function withFiguresMap(layout: Block[]): Block[] {
   return at < 0 ? [...layout, block] : [...layout.slice(0, at + 1), block, ...layout.slice(at + 1)]
 }
 
-/** The first draft of the slide words: a slide still showing them gets the current copy. */
-const oldSlideTitles: Record<Locale, string[]> = {
+/**
+ * Earlier slide words, per slide: a slide still showing one of them gets the current copy. The
+ * grain slide's "at the day's price" went on 2026-12-11, when Agrinvest stopped quoting prices.
+ */
+const oldSlideTitles: Record<Locale, string[][]> = {
   ro: [
-    'Vinde cereale la prețul zilei',
-    'Semințe, protecție și nutriție, cu prețul pe ambalaj',
-    'Credit agricol cu rate după recoltă',
+    ['Vinde cereale la prețul zilei', 'Achiziție de cereale la prețul zilei'],
+    ['Semințe, protecție și nutriție, cu prețul pe ambalaj'],
+    ['Credit agricol cu rate după recoltă'],
   ],
   en: [
-    'Sell your grain at today’s price',
-    'Seeds, crop protection and nutrition, priced per pack',
-    'Farm credit repaid after harvest',
+    ['Sell your grain at today’s price', 'Grain purchasing at the day’s price'],
+    ['Seeds, crop protection and nutrition, priced per pack'],
+    ['Farm credit repaid after harvest'],
   ],
+}
+
+/** Earlier menu descriptions (sub-pages), replaced by the current one while unchanged. */
+const oldMenuDescriptions: Record<Locale, Record<string, string>> = {
+  ro: { 'Cumpărăm recolta la prețul zilei': 'Cumpărăm recolta direct de la fermieri' },
+  en: { 'We buy at the day’s price': 'We buy the harvest straight from farmers' },
+}
+
+type MenuChild = { description?: string | null; [k: string]: unknown }
+
+/** The menu with the current sub-page descriptions; the same array when nothing changes. */
+export function withCurrentDescriptions(items: NavItem[], locale: Locale): NavItem[] {
+  let changed = false
+  const next = items.map((item) => {
+    if (!Array.isArray(item.children)) return item
+    const children = (item.children as MenuChild[]).map((c) => {
+      const now = c.description ? oldMenuDescriptions[locale][c.description] : undefined
+      if (!now) return c
+      changed = true
+      return { ...c, description: now }
+    })
+    return { ...item, children }
+  })
+  return changed ? next : items
 }
 
 /** Replaces the first-draft words of a slide; an edited slide is left alone. */
@@ -89,10 +116,17 @@ export function withCurrentCopy(layout: Block[], locale: Locale): Block[] {
     if (b.blockType !== 'hero' || !Array.isArray(b.slides)) return b
     const slides = (b.slides as Block[]).map((s, i) => {
       const copy = heroSlides[locale][i]
-      if (!copy || s.title !== oldSlideTitles[locale][i]) return s
+      if (!copy || !oldSlideTitles[locale][i]?.includes(String(s.title))) return s
       changed = true
       return { ...s, title: copy.title, accent: copy.accent, lead: copy.lead }
     })
+    // The block's own single-hero fields mirror the first slide (unused with slides, but staff
+    // see them in the panel).
+    const first = heroSlides[locale][0]
+    if (first && oldSlideTitles[locale][0]?.includes(String(b.title))) {
+      changed = true
+      return { ...b, title: first.title, accent: first.accent, lead: first.lead, slides }
+    }
     return { ...b, slides }
   })
   return changed ? next : layout
@@ -126,6 +160,18 @@ async function applyMenus(payload: Payload, log: Log) {
         data: { items: navigationItems(locale), cta: siteCta[locale] } as never,
       })
       log(`redesign: menu (${locale}) replaced with the five-item menu`)
+    } else {
+      const items = (nav.items ?? []) as NavItem[]
+      const described = withCurrentDescriptions(items, locale)
+      if (described !== items) {
+        await payload.updateGlobal({
+          slug: 'navigation',
+          locale,
+          context,
+          data: { items: described } as never,
+        })
+        log(`redesign: menu (${locale}) descriptions updated`)
+      }
     }
     const footer = await payload.findGlobal({ slug: 'footer', locale, depth: 0 })
     if (isOldFooter((footer.columns ?? []) as FooterColumn[], locale)) {

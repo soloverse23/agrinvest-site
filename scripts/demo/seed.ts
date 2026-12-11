@@ -64,12 +64,10 @@ for (const ev of ['uncaughtException', 'unhandledRejection'] as const)
     process.exit(1)
   })
 const now = new Date('2026-11-10T09:00:00Z')
-const skip = { context: { skipAlerts: true, skipChildren: true } }
 const rand = rng(2611)
 const day = (d: Date) => d.toISOString()
 const addDays = (d: Date, n: number) => new Date(d.getTime() + n * 86_400_000)
 const step = (x: number, pct: number) => x * (1 + (rand() - 0.5) * 2 * pct)
-const round5 = (x: number) => Math.round(x / 5) * 5
 
 const all = async (collection: string, extra: Record<string, unknown> = {}) =>
   (
@@ -241,185 +239,9 @@ log(`bases: ${bases.length} filled; crops, people updated`)
 }
 
 /* ------------------------------------------------------------------ 3. prices */
-const cropPrices: Record<string, number> = {
-  wheat: 1020,
-  maize: 910,
-  sunflower: 2280,
-  rapeseed: 2350,
-  barley: 860,
-}
-const WEEKS = 26
-const priceBases = [
-  'Pogoanele',
-  'Crețești',
-  'Sărățuica',
-  'Vedea',
-  'Mihăilești',
-  'Fulga',
-  'Grădiștea',
-  'Foltești',
-]
-const baseOffset = new Map(priceBases.map((n) => [n, Math.round((rand() - 0.5) * 12) * 5]))
-let buyRows = 0
-for (const [key, start] of Object.entries(cropPrices)) {
-  let price = start * 0.94
-  for (let w = WEEKS; w >= 0; w--) {
-    price = round5(step(price, 0.012) + (start - price) * 0.04)
-    const validFrom = monday(now, w)
-    const latest = w === 0
-    const noteRo = latest
-      ? 'Preț demonstrativ, doar pentru testare. Marfă conformă cu limitele de recepție.'
-      : undefined
-    const noteEn = latest
-      ? 'Demo price, for testing only. Grain within the reception limits.'
-      : undefined
-    const row = await demo.create(
-      'buy-prices',
-      {
-        crop: cropId(key),
-        price,
-        basis: 'la-baza',
-        validFrom: day(validFrom),
-        status: 'published',
-        source: 'manual',
-        note: noteRo,
-      },
-      { locale: 'ro', ...skip },
-    )
-    if (noteEn) await demo.changeEn('buy-prices', row.id, { note: noteEn })
-    buyRows++
-    if (w <= 7) {
-      for (const name of priceBases) {
-        const base = bases.find((b) => b.name === name)!
-        await demo.create(
-          'buy-prices',
-          {
-            crop: cropId(key),
-            base: base.id,
-            price: round5(price + baseOffset.get(name)! + (rand() - 0.5) * 10),
-            basis: name === 'Vedea' ? 'la-ferma' : 'la-baza',
-            validFrom: day(validFrom),
-            status: 'published',
-            source: 'manual',
-          },
-          { locale: 'ro', ...skip },
-        )
-        buyRows++
-      }
-    }
-  }
-}
-// One draft row per crop, to see how the admin and the public page treat unpublished prices.
-for (const key of Object.keys(cropPrices))
-  await demo.create(
-    'buy-prices',
-    {
-      crop: cropId(key),
-      price: cropPrices[key] + 25,
-      basis: 'la-baza',
-      validFrom: day(addDays(now, 5)),
-      status: 'draft',
-      source: 'manual',
-      note: 'Ciornă: se publică după verificare.',
-    },
-    { locale: 'ro', ...skip },
-  )
-log(`buy-prices: ${buyRows} published rows + ${Object.keys(cropPrices).length} drafts`)
-
-// Diesel: weekly history, newest published row carries counties and minimum.
-{
-  let p = 8.1
-  const served = ['Buzău', 'Brăila', 'Ialomița', 'Prahova', 'Galați', 'Giurgiu'].map(
-    (n) => county(n).id,
-  )
-  for (let w = WEEKS; w >= 0; w--) {
-    p = Math.round(step(p, 0.012) * 100) / 100
-    const latest = w === 0
-    const row = await demo.create(
-      'diesel-prices',
-      {
-        price: p,
-        vat: 'fara-tva',
-        validFrom: day(monday(now, w)),
-        minimumLitres: 1000,
-        counties: served,
-        status: 'published',
-        note: latest
-          ? 'Preț demonstrativ pentru livrare în cisternă, min. 1.000 l. Doar pentru testare.'
-          : undefined,
-      },
-      { locale: 'ro', ...skip },
-    )
-    if (latest)
-      await demo.changeEn('diesel-prices', row.id, {
-        note: 'Demo price for tanker delivery, min. 1,000 l. For testing only.',
-      })
-  }
-  await demo.create(
-    'diesel-prices',
-    { price: 8.55, vat: 'fara-tva', validFrom: day(addDays(now, 5)), status: 'draft' },
-    { locale: 'ro', ...skip },
-  )
-}
-log('diesel-prices: history + a draft')
-
-// EU series (the live API is down): cereals weekly for 53 weeks, fertilisers monthly for 24 months.
-{
-  const series = [
-    { series: 'milling-wheat', markets: ['Constanta / FOB', 'Braila / Ex-works'], base: 215 },
-    { series: 'feed-maize', markets: ['Constanta / FOB', 'Calarasi / Ex-works'], base: 205 },
-    { series: 'feed-barley', markets: ['Constanta / FOB', 'Braila / Ex-works'], base: 190 },
-  ]
-  let n = 0
-  for (const s of series) {
-    for (const [mi, market] of s.markets.entries()) {
-      let p = s.base * (mi ? 0.96 : 1)
-      for (let w = 52; w >= 0; w--) {
-        p = Math.round(step(p, 0.012) * 10) / 10
-        const period = monday(now, w)
-        await demo.create('market-prices', {
-          key: `eu-agrifood|${s.series}|${market}|${day(period).slice(0, 10)}`,
-          source: 'eu-agrifood',
-          series: s.series,
-          market,
-          price: p,
-          currency: 'EUR',
-          unit: 't',
-          period: day(period),
-          fetchedAt: day(now),
-        })
-        n++
-      }
-    }
-  }
-  const fert = [
-    ['urea', 520],
-    ['calcium-ammonium-nitrate-can-27', 380],
-    ['npk-15-15-15', 470],
-    ['dap', 640],
-  ] as const
-  for (const [s, base] of fert)
-    for (const market of ['Romania', 'EU']) {
-      let p = base * (market === 'EU' ? 0.97 : 1)
-      for (let m = 23; m >= 0; m--) {
-        p = Math.round(step(p, 0.02))
-        const period = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - m, 1))
-        await demo.create('market-prices', {
-          key: `eu-fertiliser|${s}|${market}|${day(period).slice(0, 10)}`,
-          source: 'eu-fertiliser',
-          series: s,
-          market,
-          price: p,
-          currency: 'EUR',
-          unit: 't',
-          period: day(period),
-          fetchedAt: day(now),
-        })
-        n++
-      }
-    }
-  log(`market-prices: ${n} demo rows (the real Oil Bulletin rows stay)`)
-}
+// No sample prices (owner, 2026-12-11): Agrinvest quotes none for now, and the market pages
+// show only the real feeds. The crops the demo data below uses:
+const demoCrops = ['wheat', 'maize', 'sunflower', 'rapeseed', 'barley']
 
 /* ------------------------------------------------------------------ 4. shop */
 // Documents: nine small PDFs, shared by product type.
@@ -498,7 +320,7 @@ for (const p of products) {
     data.crops = hit
       ? [cropId(hit[1])]
       : p.productType === 'fertiliser'
-        ? Object.keys(cropPrices).map(cropId)
+        ? demoCrops.map(cropId)
         : [cropId('wheat'), cropId('maize')]
   }
   if (gaps.includes('summary'))
@@ -613,7 +435,7 @@ log(`products: ${products.length} completed, ${live} set live`)
 const news = await all('news-items')
 for (const [i, n] of news.slice(0, 15).entries()) {
   const status = i < 12 ? 'aprobat' : 'ascuns'
-  const c = [cropId(Object.keys(cropPrices)[i % 5])]
+  const c = [cropId(demoCrops[i % 5])]
   await demo.change('news-items', n.id, ['status', 'crops'], {
     status,
     crops: status === 'aprobat' ? c : [],
@@ -864,7 +686,7 @@ log(`subscriptions: ${subs.length}; alerts evaluated: ${JSON.stringify(alerts)}`
     limit: 60,
     depth: 1,
   })
-  const lines = Object.keys(cropPrices).flatMap((key) => {
+  const lines = demoCrops.flatMap((key) => {
     const row = latest.find((r) => r.crop?.id === cropId(key) && !r.base)
     return row
       ? [

@@ -4,6 +4,8 @@ import {
   hasSlides,
   isOldFooter,
   isOldMenu,
+  withCurrentCopy,
+  withCurrentDescriptions,
   withFiguresMap,
   withoutBaseList,
   withPosters,
@@ -113,5 +115,52 @@ describe('apply:redesign', () => {
     ])
     expect(withMap[2]).toEqual({ blockType: 'baseList', showMap: true })
     expect(withFiguresMap(withMap)).toBe(withMap)
+  })
+})
+
+describe('no price promise in the copy (2026-12-11)', () => {
+  it('rewords a grain slide still saying "at the day’s price", once', () => {
+    const layout = [
+      {
+        blockType: 'hero',
+        title: 'Achiziție de cereale la prețul zilei',
+        slides: [
+          { title: 'Achiziție de cereale la prețul zilei', lead: 'Preț pentru fiecare cultură' },
+        ],
+      },
+    ]
+    const next = withCurrentCopy(layout, 'ro')
+    const block = next[0]!
+    expect(block.title).toBe('Achiziție de cereale direct de la fermieri')
+    const slide = (next[0]!.slides as { title: string; lead: string }[])[0]!
+    expect(slide.title).toBe('Achiziție de cereale direct de la fermieri')
+    expect(slide.lead).not.toMatch(/preț/i)
+    expect(withCurrentCopy(next, 'ro')).toBe(next)
+  })
+
+  it('leaves an edited slide alone', () => {
+    const layout = [{ blockType: 'hero', slides: [{ title: 'Titlul scris de echipă' }] }]
+    expect(withCurrentCopy(layout, 'ro')).toBe(layout)
+  })
+
+  it('updates the old menu description only', () => {
+    const items = [
+      {
+        children: [
+          { label: 'Vânzare cereale', description: 'Cumpărăm recolta la prețul zilei' },
+          { label: 'Motorină la fermă', description: 'Livrare și ofertă' },
+        ],
+      },
+    ]
+    const next = withCurrentDescriptions(items, 'ro')
+    expect((next[0]!.children as { description: string }[]).map((c) => c.description)).toEqual([
+      'Cumpărăm recolta direct de la fermieri',
+      'Livrare și ofertă',
+    ])
+    expect(withCurrentDescriptions(next, 'ro')).toBe(next)
+    const en = [{ children: [{ description: 'We buy at the day’s price' }] }]
+    expect(
+      (withCurrentDescriptions(en, 'en')[0]!.children as { description: string }[])[0]!.description,
+    ).toBe('We buy the harvest straight from farmers')
   })
 })

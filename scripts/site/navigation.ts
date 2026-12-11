@@ -134,7 +134,9 @@ function build(locale: Locale): NavEntry[] {
         {
           label: ro ? 'Vânzare cereale' : 'Grain buying',
           href: path.grain,
-          description: ro ? 'Cumpărăm recolta la prețul zilei' : 'We buy at the day’s price',
+          description: ro
+            ? 'Cumpărăm recolta direct de la fermieri'
+            : 'We buy the harvest straight from farmers',
           group: services,
         },
         {

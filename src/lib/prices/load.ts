@@ -48,7 +48,9 @@ export const listBuyPrices = unstable_cache(
       ]
     })
   },
-  ['prices:buy'],
+  // The deploy's commit in the key: migrations write prices outside Next (the demo rows were
+  // removed on 2026-12-11), and Vercel's data cache outlives deploys.
+  ['prices:buy', process.env.VERCEL_GIT_COMMIT_SHA ?? ''],
   { tags: [tags.prices, tags.bases] },
 )
 
@@ -90,7 +92,9 @@ export const listMarketPoints = unstable_cache(
       period: d.period,
     }))
   },
-  ['prices:market'],
+  // The deploy's commit in the key: migrations write prices outside Next (the demo rows were
+  // removed on 2026-12-11), and Vercel's data cache outlives deploys.
+  ['prices:market', process.env.VERCEL_GIT_COMMIT_SHA ?? ''],
   // Jobs revalidate the tag at once; the hour covers writes from outside Next.js (the
   // deploy-time diesel backfill), which cannot reach the cache.
   { tags: [tags.prices], revalidate: 3600 },

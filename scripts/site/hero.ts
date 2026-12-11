@@ -28,9 +28,9 @@ export const heroSlides: Record<Locale, SlideCopy[]> = {
   ro: [
     {
       eyebrow: 'Cereale',
-      title: 'Achiziție de cereale la prețul zilei',
-      accent: 'prețul zilei',
-      lead: 'Preț pentru fiecare cultură, recepție în {{S1}} silozuri și depozite, plata {{C8}}.',
+      title: 'Achiziție de cereale direct de la fermieri',
+      accent: 'direct de la fermieri',
+      lead: 'Orz, grâu, rapiță, floarea-soarelui și porumb, cu recepție în {{S1}} silozuri și depozite și plata {{C8}}.',
       primary: { label: 'Cere ofertă', href: '/cereale#cerere' },
       secondary: { label: 'Vezi prețurile', href: '/preturi' },
       ...media('grain'),
@@ -57,9 +57,9 @@ export const heroSlides: Record<Locale, SlideCopy[]> = {
   en: [
     {
       eyebrow: 'Grain',
-      title: 'Grain purchasing at the day’s price',
-      accent: 'the day’s price',
-      lead: 'A price for each crop, reception at {{S1}} silos and warehouses, paid {{C8}}.',
+      title: 'Grain buying, straight from farmers',
+      accent: 'straight from farmers',
+      lead: 'Barley, wheat, rapeseed, sunflower and maize, received at {{S1}} silos and warehouses, paid {{C8}}.',
       primary: { label: 'Ask for an offer', href: '/en/grain#cerere' },
       secondary: { label: 'See prices', href: '/en/prices' },
       ...media('grain'),

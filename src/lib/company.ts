@@ -44,7 +44,7 @@ const steps: Record<Locale, Step[]> = {
       id: 'sale',
       icon: 'wheat',
       label: 'Vânzare',
-      body: 'Vinzi direct din bază, la prețul zilei.',
+      body: 'Vinzi recolta direct din bază.',
       href: '/cereale',
     },
     {
@@ -88,7 +88,7 @@ const steps: Record<Locale, Step[]> = {
       id: 'sale',
       icon: 'wheat',
       label: 'Sale',
-      body: 'Sell straight from the base at the day’s price.',
+      body: 'Sell your harvest straight from the base.',
       href: '/en/grain',
     },
     {

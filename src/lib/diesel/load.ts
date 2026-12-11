@@ -32,7 +32,7 @@ export const getDieselPrice = unstable_cache(
       note: d.note ?? null,
     }
   },
-  ['diesel:own'],
+  ['diesel:own', process.env.VERCEL_GIT_COMMIT_SHA ?? ''],
   { tags: [tags.diesel, tags.counties] },
 )
 

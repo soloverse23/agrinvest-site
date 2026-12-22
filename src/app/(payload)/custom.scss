@@ -1339,27 +1339,21 @@ html[data-panel='simple'] {
   margin-left: auto;
 }
 
-/* "Previzualizare": the edit screen and the "Ciorne" list. */
-.panel-preview {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.6rem;
-}
-.panel-preview__note {
-  color: var(--panel-muted);
-  font-size: 0.8125rem;
-}
+/* "Previzualizare" in the "Ciorne" list: the same quiet button as on the edit screen. */
 .panel-preview__link {
   flex: none;
-  padding: 0.3rem 0.85rem;
-  border: 1px solid var(--panel-accent);
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--panel-line);
   border-radius: var(--style-radius-s);
-  color: var(--panel-accent);
-  font-weight: 600;
+  background: var(--panel-raised);
+  color: var(--panel-ink);
+  font-size: 0.875rem;
   text-decoration: none;
   &:hover {
-    background: var(--panel-accent-soft);
+    border-color: var(--panel-accent);
+    color: var(--panel-accent);
   }
+}
+.panel-preview {
+  white-space: nowrap;
 }

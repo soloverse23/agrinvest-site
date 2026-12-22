@@ -150,8 +150,8 @@ const faq: { q: L; a: L }[] = [
       en: 'How do I see the page before publishing?',
     },
     a: {
-      ro: 'Salvați mai întâi ciorna, apoi apăsați „Previzualizare” (sus, în ecranul de editare, sau în lista „Ciorne”). Există la pagini, produse de finanțare, întrebări și ghiduri de finanțare. Pagina arată ultima ciornă salvată, doar pentru conturile din panou care pot edita textul.',
-      en: 'Save the draft first, then press “Preview” (top of the edit screen, or in the “Drafts” list). Pages, finance products, questions and finance guides have it. The page shows the last saved draft, and only to a signed-in account that may edit it.',
+      ro: 'Apăsați „Previzualizare” (sus, în ecranul de editare, sau în lista „Ciorne”). În ecranul de editare, modificările se salvează automat ca ciornă înainte să se deschidă pagina. Există la pagini, produse de finanțare, întrebări și ghiduri de finanțare. Pagina arată ultima ciornă salvată, doar pentru conturile din panou care pot edita textul.',
+      en: 'Press “Preview” (top of the edit screen, or in the “Drafts” list). On the edit screen, your changes are saved as a draft before the page opens. Pages, finance products, questions and finance guides have it. The page shows the last saved draft, and only to a signed-in account that may edit it.',
     },
   },
   {

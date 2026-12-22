@@ -7,8 +7,9 @@ import type {
 
 import { isAdminField, publishedOrStaff } from '@/access'
 import { pageBlocks } from '@/blocks'
-import { faq, seo, slug } from '@/fields'
+import { faq, seoTab, slug } from '@/fields'
 import { enrichmentLedger } from '@/fields/shop'
+import { adminForm, departmentAccount } from '@/fields/staff'
 import { localePath, locales, type Locale } from '@/i18n/config'
 import { revalidate, tags } from '@/lib/revalidate'
 import { pingIndexNow } from '@/lib/seo/indexnow'
@@ -117,6 +118,12 @@ const updateChildren: CollectionAfterChangeHook = async ({ doc, previousDoc, req
   return doc
 }
 
+/**
+ * The finance hub draws its sections from code (`FinanceHubPage`): only its title, summary and
+ * SEO reach the site, so a department is not shown the blocks and FAQ there.
+ */
+const financeHubPaths = ['/finantare', '/financing']
+
 export const Pages: CollectionConfig = {
   slug: 'pages',
   labels: { singular: { ro: 'Pagină', en: 'Page' }, plural: { ro: 'Pagini', en: 'Pages' } },
@@ -125,7 +132,7 @@ export const Pages: CollectionConfig = {
     // A department's list shows its own pages; the admin sees them all.
     baseListFilter: ownRowsOnly('pages'),
     useAsTitle: 'title',
-    defaultColumns: ['title', 'path', 'department', '_status', 'updatedAt'],
+    defaultColumns: ['title', 'path', '_status', 'updatedAt'],
     preview: (doc, { locale }) =>
       typeof doc?.path === 'string'
         ? `/next/preview?path=${encodeURIComponent(doc.path)}&locale=${locale}`
@@ -144,26 +151,51 @@ export const Pages: CollectionConfig = {
     afterDelete: [() => revalidate(tags.pages)],
   },
   fields: [
-    { name: 'title', type: 'text', localized: true, required: true },
+    {
+      name: 'title',
+      type: 'text',
+      localized: true,
+      required: true,
+      label: { ro: 'Titlu', en: 'Title' },
+    },
     {
       name: 'summary',
       type: 'textarea',
       localized: true,
+      label: { ro: 'Rezumat', en: 'Summary' },
       admin: {
-        description:
-          'The direct answer this page gives, in 1–3 sentences. Shown near the top and used as the default meta description.',
+        description: {
+          ro: 'Răspunsul paginii în 1–3 propoziții. Apare sus în pagină și în rezultatele de căutare. Codurile dintre acolade se completează automat: nu le modificați.',
+          en: 'The answer this page gives, in 1–3 sentences. Shown near the top and in search results. Codes in braces are filled in automatically: do not change them.',
+        },
       },
     },
     {
       type: 'tabs',
+      admin: {
+        condition: (data, _siblingData, { user }) =>
+          !departmentAccount(user) || !financeHubPaths.includes(data?.path),
+      },
       tabs: [
         {
-          label: 'Content',
+          label: { ro: 'Conținut', en: 'Content' },
           // Per language: the English site is business-led, not a translation of the Romanian.
-          fields: [{ name: 'layout', type: 'blocks', blocks: pageBlocks, localized: true }],
+          fields: [
+            {
+              name: 'layout',
+              type: 'blocks',
+              blocks: pageBlocks,
+              localized: true,
+              label: { ro: 'Secțiunile paginii', en: 'Page sections' },
+              labels: {
+                singular: { ro: 'Secțiune', en: 'Section' },
+                plural: { ro: 'Secțiuni', en: 'Sections' },
+              },
+            },
+          ],
         },
-        { label: 'FAQ', fields: [faq] },
-        { label: 'SEO', fields: [seo] },
+        { label: { ro: 'Întrebări frecvente', en: 'FAQ' }, fields: [faq] },
+        seoTab,
       ],
     },
     // Sidebar
@@ -173,13 +205,15 @@ export const Pages: CollectionConfig = {
       type: 'text',
       localized: true,
       index: true,
+      label: { ro: 'Adresa paginii pe site', en: 'Page address on the site' },
       admin: {
         readOnly: true,
         position: 'sidebar',
-        description: 'Built from the parent and slug.',
+        description: { ro: 'Se completează automat.', en: 'Filled in automatically.' },
       },
     },
-    {
+    // Where the page lives and who edits it: read-only for departments, so not shown to them.
+    adminForm({
       name: 'department',
       type: 'select',
       label: { ro: 'Departament', en: 'Department' },
@@ -193,15 +227,15 @@ export const Pages: CollectionConfig = {
           en: 'The department that edits this page. Empty: the admin only.',
         },
       },
-    },
-    {
+    }),
+    adminForm({
       name: 'isHome',
       type: 'checkbox',
       defaultValue: false,
       access: { update: isAdminField },
       admin: { position: 'sidebar' },
-    },
-    {
+    }),
+    adminForm({
       name: 'parent',
       type: 'relationship',
       relationTo: 'pages',
@@ -209,8 +243,8 @@ export const Pages: CollectionConfig = {
       access: { update: isAdminField },
       admin: { position: 'sidebar', condition: (data) => !data?.isHome },
       filterOptions: ({ id }) => (id ? { id: { not_equals: id } } : true),
-    },
-    {
+    }),
+    adminForm({
       name: 'languages',
       type: 'select',
       hasMany: true,
@@ -223,7 +257,7 @@ export const Pages: CollectionConfig = {
         description:
           'Languages this page is published in. English pages are business-led, not a mirror; a page in one language has no hreflang pair.',
       },
-    },
+    }),
     enrichmentLedger,
   ],
 }

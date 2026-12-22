@@ -2,6 +2,7 @@ import type { CollectionBeforeChangeHook, CollectionConfig } from 'payload'
 
 import { ifnRequest, isIfn } from '@/access'
 import { financeGroup } from '@/fields/finance'
+import { adminForm } from '@/fields/staff'
 import { locales } from '@/i18n/config'
 import { routedPerson } from '@/lib/leads/routing'
 import {
@@ -36,6 +37,7 @@ export const FinanceApplications: CollectionConfig = {
   admin: {
     group: financeGroup,
     useAsTitle: 'reference',
+    listSearchableFields: ['reference', 'name', 'phone', 'company'],
     defaultColumns: [
       'reference',
       'name',
@@ -61,6 +63,7 @@ export const FinanceApplications: CollectionConfig = {
           required: true,
           unique: true,
           index: true,
+          label: label('Numărul cererii', 'Application number'),
           admin: { readOnly: true },
         },
         {
@@ -68,6 +71,7 @@ export const FinanceApplications: CollectionConfig = {
           type: 'select',
           required: true,
           defaultValue: 'new',
+          label: label('Stare', 'Status'),
           options: [
             { value: 'new', label: label('Nouă', 'New') },
             { value: 'contacted', label: label('Contactat', 'Contacted') },
@@ -75,7 +79,12 @@ export const FinanceApplications: CollectionConfig = {
             { value: 'closed', label: label('Închisă', 'Closed') },
           ],
         },
-        { name: 'assignedTo', type: 'relationship', relationTo: 'people' },
+        {
+          name: 'assignedTo',
+          type: 'relationship',
+          relationTo: 'people',
+          label: label('Responsabil', 'Assigned to'),
+        },
       ],
     },
     {
@@ -88,16 +97,16 @@ export const FinanceApplications: CollectionConfig = {
           options: optionsOf(borrowerKinds, borrowerLabels),
           label: label('Forma de organizare', 'Legal form'),
         },
-        { name: 'company', type: 'text' },
+        { name: 'company', type: 'text', label: label('Firmă', 'Company') },
         { name: 'cui', type: 'text', label: 'CUI' },
       ],
     },
     {
       type: 'row',
       fields: [
-        { name: 'name', type: 'text', required: true },
-        { name: 'phone', type: 'text', required: true },
-        { name: 'email', type: 'email', required: true },
+        { name: 'name', type: 'text', required: true, label: label('Nume', 'Name') },
+        { name: 'phone', type: 'text', required: true, label: label('Telefon', 'Phone') },
+        { name: 'email', type: 'email', required: true, label: label('Email', 'Email') },
       ],
     },
     {
@@ -128,23 +137,44 @@ export const FinanceApplications: CollectionConfig = {
     {
       type: 'row',
       fields: [
-        { name: 'county', type: 'relationship', relationTo: 'counties' },
-        { name: 'crops', type: 'relationship', relationTo: 'crops', hasMany: true },
+        {
+          name: 'county',
+          type: 'relationship',
+          relationTo: 'counties',
+          label: label('Județ', 'County'),
+        },
+        {
+          name: 'crops',
+          type: 'relationship',
+          relationTo: 'crops',
+          hasMany: true,
+          label: label('Culturi', 'Crops'),
+        },
         { name: 'area', type: 'number', min: 0, label: label('Suprafața (ha)', 'Area (ha)') },
       ],
     },
-    { name: 'message', type: 'textarea' },
+    { name: 'message', type: 'textarea', label: label('Mesajul solicitantului', 'Message') },
     {
       name: 'consents',
       type: 'group',
+      label: label('Acorduri date de solicitant', 'Consents given'),
       admin: { readOnly: true },
       fields: [
         {
           type: 'row',
           fields: [
-            { name: 'dataProcessing', type: 'checkbox', required: true },
-            { name: 'creditBureau', type: 'checkbox' },
-            { name: 'version', type: 'text' },
+            {
+              name: 'dataProcessing',
+              type: 'checkbox',
+              required: true,
+              label: label('Prelucrarea datelor', 'Data processing'),
+            },
+            {
+              name: 'creditBureau',
+              type: 'checkbox',
+              label: label('Verificare la Biroul de Credit', 'Credit Bureau check'),
+            },
+            adminForm({ name: 'version', type: 'text' }),
           ],
         },
       ],
@@ -152,19 +182,36 @@ export const FinanceApplications: CollectionConfig = {
     {
       name: 'meta',
       type: 'group',
+      label: label('De unde a venit cererea', 'Where the application came from'),
       admin: { readOnly: true },
       fields: [
         {
           type: 'row',
           fields: [
-            { name: 'locale', type: 'select', options: [...locales] },
-            { name: 'sourcePath', type: 'text' },
+            {
+              name: 'locale',
+              type: 'select',
+              options: [...locales],
+              label: label('Limba', 'Language'),
+            },
+            { name: 'sourcePath', type: 'text', label: label('Pagina', 'Page') },
+          ],
+        },
+        // Campaign tags from the link the visitor followed.
+        adminForm({
+          type: 'row',
+          fields: [
             { name: 'utmSource', type: 'text' },
             { name: 'utmCampaign', type: 'text' },
           ],
-        },
+        }),
       ],
     },
-    { name: 'notes', type: 'textarea', admin: { description: 'Internal notes.' } },
+    {
+      name: 'notes',
+      type: 'textarea',
+      label: label('Notițe interne', 'Internal notes'),
+      admin: { description: label('Doar pentru colegi.', 'For colleagues only.') },
+    },
   ],
 }

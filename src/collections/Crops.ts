@@ -3,6 +3,7 @@ import type { CollectionConfig } from 'payload'
 import { isAdminField, publishedOrStaff } from '@/access'
 import { faq, seo, slug } from '@/fields'
 import { enrichmentLedger, hubFields } from '@/fields/shop'
+import { adminForm } from '@/fields/staff'
 import { localeOf } from '@/i18n/config'
 import { cropPath } from '@/i18n/routes'
 import { revalidate, tags } from '@/lib/revalidate'
@@ -52,7 +53,7 @@ export const Crops: CollectionConfig = {
       required: true,
       label: { ro: 'Nume', en: 'Name' },
     },
-    {
+    adminForm({
       name: 'key',
       type: 'text',
       required: true,
@@ -68,7 +69,7 @@ export const Crops: CollectionConfig = {
           en: 'Stable English key for icons, prices and data colours.',
         },
       },
-    },
+    }),
     {
       name: 'isGrain',
       type: 'checkbox',
@@ -201,7 +202,7 @@ export const Crops: CollectionConfig = {
       },
     },
     faq,
-    seo,
+    adminForm(seo),
     {
       name: 'shop',
       type: 'group',

@@ -175,6 +175,23 @@ html[data-panel='simple'] {
   .collection-list__sub-header .pill-version-count {
     display: none !important;
   }
+
+  // Display only, not access control (Phase 9.6). „Renunță la modificări” saves one language
+  // over the newest draft; the slug's unlock and generate buttons offer a change that the
+  // server does not keep for a department.
+  #action-revert-to-published,
+  .slug-field-component__actions {
+    display: none !important;
+  }
+
+  // The dash before the revert button is bare text: shrink it away, keep the status itself.
+  .status__value-wrap:has(> #action-revert-to-published) {
+    font-size: 0;
+
+    > span {
+      font-size: 1rem;
+    }
+  }
 }
 
 /* ---------- Brand ---------- */

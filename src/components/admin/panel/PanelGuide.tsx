@@ -109,8 +109,8 @@ const steps: { title: L; text: L }[] = [
   {
     title: { ro: 'Schimbă textul', en: 'Change the text' },
     text: {
-      ro: 'Titlul și rezumatul sunt sus; textul lung e în „Content”. Câmpurile gri (slug, adresă, limbi) sunt blocate, ca linkurile să nu se schimbe.',
-      en: 'Title and summary are at the top; the long text is under “Content”. Grey fields (slug, address, languages) are locked so links never change.',
+      ro: 'Titlul și rezumatul sunt sus; textul lung al paginii e în „Conținut”. Câmpurile gri, de exemplu adresa paginii, sunt blocate, ca linkurile să nu se schimbe.',
+      en: 'Title and summary are at the top; the long text is under “Content”. Grey fields, such as the page address, are locked so links never change.',
     },
   },
   {
@@ -140,8 +140,8 @@ const faq: { q: L; a: L }[] = [
   {
     q: { ro: 'Am greșit. Cum revin?', en: 'I made a mistake. How do I go back?' },
     a: {
-      ro: 'Deschide fila „Versiuni” a paginii, alege varianta bună și apasă „Readu această versiune”. Dacă n-ai publicat încă, „Renunță la modificări” revine la textul de pe site.',
-      en: 'Open the page’s “Versions” tab, pick the good one and restore it. If you have not published yet, “Revert to published” brings back the live text.',
+      ro: 'Dacă ai salvat doar o ciornă, corectează textul și salvează din nou; pe site nu s-a schimbat nimic. Dacă vrei un text mai vechi, deschide fila „Versiuni” ca să-l vezi și cere administratorului să-l readucă.',
+      en: 'If you have only saved a draft, correct the text and save again; nothing has changed on the site. If you want an older text, open the “Versions” tab to see it and ask the administrator to restore it.',
     },
   },
   {
@@ -215,8 +215,8 @@ const tips: Record<DepartmentRole, L[]> = {
       en: 'New credit applications come first; change the status after each call.',
     },
     {
-      ro: 'Produsele și întrebările trec prin verificarea juridică: verifică în dreapta, la „Review”, starea juridică înainte de publicare.',
-      en: 'Products and questions go through legal review: check the legal status under “Review” before publishing.',
+      ro: 'Produsele și întrebările trec prin verificarea juridică: verifică în dreapta, la „Verificare”, stadiul verificării înainte de publicare.',
+      en: 'Products and questions go through legal review: check the review stage under “Review” before publishing.',
     },
   ],
   logistica: [

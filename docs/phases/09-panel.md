@@ -83,3 +83,28 @@ The admin sees who signed in and who changed what: **Administrare → Jurnal act
 - **Deploy:** three migrations: `20261211_115142_silos_department` (enum values and columns), `20261211_121120_crop_quality` (the parameters table) and `20261211_121121_client_data` (all the data above, after the schema: a new enum value can't be used in the transaction that adds it). Rehearsed twice on a database built from the code on `main` (migrate, seed, seed:demo, apply:panel), then migrate and apply:panel run twice. The crops list cache is now keyed by the deploy's commit, like the bases, so the new values reach the pages.
 - **Videos:** Cereale (requests, the five crops, quality parameters, the grain page) and Silozuri (a base's drying and rail siding, location, publishing, its pages) were recorded on 2026-12-11 in `scripts/panel/record-guide.mjs`. Since the panel reopens the last tab used, a scenario selects its tab first.
 
+## Simpler edit forms (9.6)
+
+Built 2026-12-22. The finance edit screens show a department the texts it writes and the review it signs, not the plumbing. This changes the form and its styles only, never access: hidden values stay in the document and are saved back unchanged. The admin, deploy scripts and tests see every field as before.
+
+- **One helper** (`src/fields/staff.ts`): `adminForm(field)` wraps a field in a row that department accounts do not get. Never put `admin.condition` on a field that holds a value: Payload then drops the column's NOT NULL (a migration) and makes the generated type optional. A row, a `tabs` field or an unnamed tab leaves both as they were.
+- **The slug stays visible**, labelled „Ultima parte a adresei (link)” with the sentence that only the administrator changes it. Payload's slug component renders no description, so the sentence sits on an unnamed group (heading „Link”) around the field: no column, no data change. Payload skips the validation of a hidden field, and that validation is what stops a department's "restore version" from saving without the Romanian address. Do not hide it until restore keeps the address (below).
+- **Finance:** the key, the SEO texts, order, topic, placement and linked-document fields, the calendar and tools switches, the contact person (not shown on the site) and, outside finance products, the state of the figures (only a product page reads it).
+- **Also:** Pages hide their SEO tab, department, home flag, parent and languages; the finance hub page shows only its title and summary (its blocks and FAQ are not rendered). Bases hide the SEO tab; Crops the key and SEO; applications and requests the campaign tags; finance requests the empty base and crop.
+- **Borrower types and guarantees** on finance products show only while they hold something, so staff can still correct what is public. The documents list is always hidden (the page does not show it). Application steps stay visible.
+- **Kept for staff:** sources (shown on the page; a new public fact needs one) and the review stage, date and name (the launch check needs `legal-approved`).
+- **A required value that is missing stays visible** (question topic and credit): Payload does not check a hidden field, so hiding them empty would let a department publish an unfinished question.
+- **Lists:** no slug, parent, department or editorial-brief columns in the finance lists and Pages; the admin can add them back with the column picker. Guides lose Pillar and Brief status by default for Conținut and the admin too.
+- **Editors are told** that `{{…}}` codes are filled in by the site, and that borrower types and guarantees show on the credit page.
+- **Left as before:** SEO on shop products and hubs, and on Conținut's guides, news and market notes.
+- **SEO texts are now the admin's to keep current.** A page with its own SEO title or description keeps showing it in search results after a department changes the visible text.
+- **Two buttons are hidden from department accounts by style only** (`custom.scss`, `html[data-panel='simple']`): „Renunță la modificări” with the dash before it, and the slug's unlock and generate buttons. Payload's slug component ignores field access, so it offered departments a change the server drops. This is not access control: what the server accepts is unchanged.
+- **The guide** no longer recommends restoring or reverting: correct a draft and save again; open „Versiuni” to see an older text and ask the administrator to restore it.
+- **No migration.** `generate:types` changes comments only; no import map change.
+
+### Open: departments have no safe way back (Payload 3.92.1, not changed here)
+
+- **„Versiuni”: a department can open and read a version, but restoring it** („Readu această versiune” or „Readu ca ciornă”) is refused with a "Slug" field error: field access removes the admin-only slug from the restored data. The buttons still show. For the admin it works, in both languages.
+- **„Renunță la modificări”** (the admin still has it) reads the published document in one language and saves it back. Saving starts from the newest draft, so the other language's draft text goes public.
+- **The published version is pruned** after `maxPerDoc` draft saves (20, pages 50).
+- **The recorded videos** in `public/panel/` still show the older forms.

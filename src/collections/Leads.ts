@@ -6,6 +6,7 @@ import {
 } from 'payload'
 
 import { isAdminField } from '@/access'
+import { adminForm } from '@/fields/staff'
 import { locales } from '@/i18n/config'
 import { routedPerson } from '@/lib/leads/routing'
 import { leadTypeOptions } from '@/lib/leads/types'
@@ -124,19 +125,26 @@ export const Leads: CollectionConfig = {
           relationTo: 'counties',
           label: { ro: 'Județ', en: 'County' },
         },
-        {
-          name: 'base',
-          type: 'relationship',
-          relationTo: 'bases',
-          label: { ro: 'Bază', en: 'Base' },
-        },
-        {
-          name: 'crop',
-          type: 'relationship',
-          relationTo: 'crops',
-          label: { ro: 'Cultură', en: 'Crop' },
-          filterOptions: { isGrain: { equals: true } },
-        },
+        // A finance request has no base or crop, unless someone filled one in.
+        adminForm(
+          {
+            name: 'base',
+            type: 'relationship',
+            relationTo: 'bases',
+            label: { ro: 'Bază', en: 'Base' },
+          },
+          (data) => data?.type === 'finantare' && !data.base,
+        ),
+        adminForm(
+          {
+            name: 'crop',
+            type: 'relationship',
+            relationTo: 'crops',
+            label: { ro: 'Cultură', en: 'Crop' },
+            filterOptions: { isGrain: { equals: true } },
+          },
+          (data) => data?.type === 'finantare' && !data.crop,
+        ),
       ],
     },
     {
@@ -222,21 +230,21 @@ export const Leads: CollectionConfig = {
               label: { ro: 'Limba', en: 'Language' },
             },
             { name: 'sourcePath', type: 'text', label: { ro: 'Pagina', en: 'Page' } },
-            {
+            adminForm({
               name: 'consentVersion',
               type: 'text',
               label: { ro: 'Versiunea acordului', en: 'Consent version' },
-            },
+            }),
           ],
         },
-        {
+        adminForm({
           type: 'row',
           fields: [
             { name: 'utmSource', type: 'text' },
             { name: 'utmMedium', type: 'text' },
             { name: 'utmCampaign', type: 'text' },
           ],
-        },
+        }),
       ],
     },
     {

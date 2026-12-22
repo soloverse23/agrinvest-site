@@ -52,7 +52,7 @@ export const legalStatuses = ['draft', 'ifn-reviewed', 'legal-approved'] as cons
 export type LegalStatus = (typeof legalStatuses)[number]
 
 export const legalStatusLabels: Labels<LegalStatus> = {
-  draft: { ro: 'Ciornă', en: 'Draft' },
+  draft: { ro: 'Neverificat', en: 'Not checked' },
   'ifn-reviewed': { ro: 'Verificat de IFN', en: 'Reviewed by the IFN' },
   'legal-approved': { ro: 'Aprobat juridic', en: 'Legally approved' },
 }

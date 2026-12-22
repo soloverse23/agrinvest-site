@@ -245,7 +245,7 @@ export interface Page {
   id: number;
   title: string;
   /**
-   * The direct answer this page gives, in 1–3 sentences. Shown near the top and used as the default meta description.
+   * The answer this page gives, in 1–3 sentences. Shown near the top and in search results. Codes in braces are filled in automatically: do not change them.
    */
   summary?: string | null;
   layout?:
@@ -291,7 +291,7 @@ export interface Page {
   generateSlug?: boolean | null;
   slug: string;
   /**
-   * Built from the parent and slug.
+   * Filled in automatically.
    */
   path?: string | null;
   /**
@@ -1581,6 +1581,8 @@ export interface Order {
   createdAt: string;
 }
 /**
+ * Codes in braces, such as {{F4.money}}, are filled in automatically on the site: please do not change or delete them.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "finance-products".
  */
@@ -1605,7 +1607,7 @@ export interface FinanceProduct {
    */
   order?: number | null;
   /**
-   * Two or three sentences at the top: what it is, who it is for.
+   * Two or three sentences at the top: what it is, who it is for. Codes in braces are filled in automatically: do not change them.
    */
   answer: string;
   fits: {
@@ -1680,7 +1682,7 @@ export interface FinanceProduct {
    */
   showTools?: boolean | null;
   /**
-   * Principal only, round numbers, always labelled as an example.
+   * Principal only, round numbers, always labelled as an example. Some credits have the example switched off, and then it does not show.
    */
   example: {
     title: string;
@@ -1722,7 +1724,13 @@ export interface FinanceProduct {
     };
     [k: string]: unknown;
   };
+  /**
+   * What you tick here shows on the credit page.
+   */
   borrowers?: ('pfa' | 'ii' | 'if' | 'srl' | 'sa' | 'agricultural-company')[] | null;
+  /**
+   * Guarantees are set for each client. What you add here shows on the credit page.
+   */
   guarantees?:
     | {
         kind: 'promissory-note' | 'crops' | 'machinery' | 'apia-subsidies' | 'grain-contracts' | 'mortgage';
@@ -1730,6 +1738,9 @@ export interface FinanceProduct {
         id?: string | null;
       }[]
     | null;
+  /**
+   * This list does not show on the page at the moment.
+   */
   documents?:
     | {
         audience: 'all' | 'individual' | 'company';
@@ -1745,7 +1756,7 @@ export interface FinanceProduct {
       }[]
     | null;
   /**
-   * Only what the IFN allows. JSON-LD states these once the status is confirmed.
+   * Only what the IFN allows to be published. The maximum amount and term go to search engines once the figures are confirmed.
    */
   limits?: {
     amountMin?: number | null;
@@ -1755,6 +1766,9 @@ export interface FinanceProduct {
   advisor?: (number | null) | Person;
   relatedProducts?: (number | FinanceProduct)[] | null;
   relatedGuides?: (number | Guide)[] | null;
+  /**
+   * Where the information comes from; the list shows on the page. Add a source when you write a new public fact (a law, a deadline, a figure).
+   */
   sources?:
     | {
         title: string;
@@ -1772,8 +1786,14 @@ export interface FinanceProduct {
     image?: (number | null) | Media;
     noindex?: boolean | null;
   };
+  /**
+   * Filled in only after the IFN and its lawyer have checked the text.
+   */
   review: {
     legalStatus: 'draft' | 'ifn-reviewed' | 'legal-approved';
+    /**
+     * Only when “Confirmed” are the maximum amount and term in “Published limits” sent to search engines.
+     */
     status: 'to-confirm' | 'conflict' | 'confirmed';
     reviewedAt?: string | null;
     reviewedBy?: string | null;
@@ -1792,7 +1812,7 @@ export interface FinanceProduct {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Guides, Agrinvest news, market notes and finance guides. Pick the section on the right.
+ * Guides, Agrinvest news, market notes and finance guides. Codes in braces, such as {{F4.money}}, are filled in automatically: please do not change them.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "guides".
@@ -1832,6 +1852,9 @@ export interface Guide {
    * Optional. A landscape photo, at least 1600 px wide.
    */
   cover?: (number | null) | Media;
+  /**
+   * Codes in braces, such as {{F4.money}}, are filled in automatically on the site: please do not change or delete them.
+   */
   summary: string;
   body: {
     root: {
@@ -1874,6 +1897,9 @@ export interface Guide {
   shopProducts?: (number | Product)[] | null;
   relatedProducts?: (number | FinanceProduct)[] | null;
   relatedGuides?: (number | Guide)[] | null;
+  /**
+   * Where the information comes from; the list shows on the page. Add a source when you write a new public fact (a law, a deadline, a figure).
+   */
   sources?:
     | {
         title: string;
@@ -1891,6 +1917,9 @@ export interface Guide {
     image?: (number | null) | Media;
     noindex?: boolean | null;
   };
+  /**
+   * Filled in only after the IFN and its lawyer have checked the text.
+   */
   review?: {
     legalStatus: 'draft' | 'ifn-reviewed' | 'legal-approved';
     status: 'to-confirm' | 'conflict' | 'confirmed';
@@ -1930,6 +1959,8 @@ export interface Guide {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Codes in braces, such as {{F4.money}}, are filled in automatically on the site: please do not change or delete them.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "finance-questions".
  */
@@ -1965,11 +1996,11 @@ export interface FinanceQuestion {
   order?: number | null;
   popular?: boolean | null;
   /**
-   * Two or three sentences that answer on their own, even if quoted.
+   * Two or three sentences that answer on their own. Codes in braces are filled in automatically: do not change them.
    */
   answer: string;
   /**
-   * What changes the answer from one farm to another.
+   * What changes the answer from one farm to another. At least two lines.
    */
   factors?:
     | {
@@ -1998,6 +2029,9 @@ export interface FinanceQuestion {
   product: number | FinanceProduct;
   guide?: (number | null) | Guide;
   related?: (number | FinanceQuestion)[] | null;
+  /**
+   * Where the information comes from; the list shows on the page. Add a source when you write a new public fact (a law, a deadline, a figure).
+   */
   sources?:
     | {
         title: string;
@@ -2015,6 +2049,9 @@ export interface FinanceQuestion {
     image?: (number | null) | Media;
     noindex?: boolean | null;
   };
+  /**
+   * Filled in only after the IFN and its lawyer have checked the text.
+   */
   review: {
     legalStatus: 'draft' | 'ifn-reviewed' | 'legal-approved';
     status: 'to-confirm' | 'conflict' | 'confirmed';
@@ -2069,7 +2106,7 @@ export interface FinanceApplication {
     utmCampaign?: string | null;
   };
   /**
-   * Internal notes.
+   * For colleagues only.
    */
   notes?: string | null;
   updatedAt: string;

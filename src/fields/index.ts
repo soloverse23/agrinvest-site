@@ -2,11 +2,13 @@ import {
   slugField,
   type ArrayField,
   type GroupField,
-  type RowField,
   type SelectField,
+  type UnnamedGroupField,
+  type UnnamedTab,
 } from 'payload'
 
 import { isAdminField } from '@/access'
+import { hiddenFromStaff } from '@/fields/staff'
 import { slugify } from '@/lib/slugify'
 
 /** Verification state of a fact, the same three states as `docs/audit/figures-register.md`. */
@@ -32,20 +34,46 @@ export const factStatus = (name = 'status', overrides: Partial<SelectField> = {}
  * Slug without diacritics, generated from `useAsSlug` until an editor changes it. Only the admin
  * changes a saved slug: it is the live URL, and department accounts only edit text.
  */
-export const slug = (useAsSlug = 'title', localized = false): RowField => {
+export const slug = (useAsSlug = 'title', localized = false): UnnamedGroupField => {
   const row = slugField({
     useAsSlug,
     localized,
     slugify: ({ valueToSlugify }) =>
       typeof valueToSlugify === 'string' ? slugify(valueToSlugify) : undefined,
   })
+  // Payload's slug component renders the field's label but no description, so the help text
+  // sits on an unnamed group around it (no column, no change to the data).
+  // No `admin.condition` on either. Payload skips the validation of a hidden field, and the
+  // failed validation is what stops a department's "restore version" from saving this
+  // document without its Romanian address (the field access drops it from the restored data).
   return {
-    ...row,
-    fields: row.fields.map((field) =>
-      field.type === 'text' && field.name === 'slug'
-        ? { ...field, access: { ...field.access, update: isAdminField } }
-        : field,
-    ),
+    type: 'group',
+    // Payload shows a group's description only under a group label.
+    label: { ro: 'Link', en: 'Link' },
+    admin: {
+      position: row.admin?.position,
+      description: {
+        ro: 'Doar administratorul o poate modifica, ca linkurile să nu se schimbe.',
+        en: 'Only the administrator can change it, so links stay the same.',
+      },
+    },
+    fields: [
+      {
+        ...row,
+        fields: row.fields.map((field) =>
+          field.type === 'text' && field.name === 'slug'
+            ? {
+                ...field,
+                label: {
+                  ro: 'Ultima parte a adresei (link)',
+                  en: 'Last part of the address (link)',
+                },
+                access: { ...field.access, update: isAdminField },
+              }
+            : field,
+        ),
+      },
+    ],
   }
 }
 
@@ -129,6 +157,13 @@ export const seo: GroupField = {
       label: { ro: 'Ascunde de motoarele de căutare', en: 'Hide from search engines' },
     },
   ],
+}
+
+/** The SEO tab: search engine texts are the admin's, so department accounts do not see it. */
+export const seoTab: UnnamedTab = {
+  label: 'SEO',
+  admin: { condition: hiddenFromStaff() },
+  fields: [seo],
 }
 
 /**

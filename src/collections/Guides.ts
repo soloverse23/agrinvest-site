@@ -3,8 +3,9 @@ import type { CollectionConfig } from 'payload'
 import { isAdminField, isStaffField, publishedOrStaff } from '@/access'
 import { ToolWidgetBlock } from '@/blocks'
 import { faq, seo, slug } from '@/fields'
-import { fileKey, review, sources } from '@/fields/finance'
+import { factKeyHint, fileKey, review, sources } from '@/fields/finance'
 import { enrichmentLedger } from '@/fields/shop'
+import { adminForm } from '@/fields/staff'
 import { localeOf } from '@/i18n/config'
 import { articlePath, newsArticlePath } from '@/i18n/routes'
 import { pillarByKey, pillarOptions } from '@/lib/articles/pillars'
@@ -45,11 +46,11 @@ export const Guides: CollectionConfig = {
     baseListFilter: ownRowsOnly('guides'),
     group: label('Conținut', 'Content'),
     useAsTitle: 'title',
-    defaultColumns: ['title', 'section', 'pillar', 'brief.status', '_status', 'updatedAt'],
-    listSearchableFields: ['title', 'slug', 'key'],
+    defaultColumns: ['title', 'section', '_status', 'updatedAt'],
+    listSearchableFields: ['title', 'summary'],
     description: label(
-      'Ghiduri, știri Agrinvest, note de piață și ghiduri de finanțare. Alege secțiunea din dreapta.',
-      'Guides, Agrinvest news, market notes and finance guides. Pick the section on the right.',
+      'Ghiduri, știri Agrinvest, note de piață și ghiduri de finanțare. Codurile dintre acolade, de exemplu {{F4.money}}, se completează automat: vă rugăm să nu le modificați.',
+      'Guides, Agrinvest news, market notes and finance guides. Codes in braces, such as {{F4.money}}, are filled in automatically: please do not change them.',
     ),
   },
   labels: {
@@ -87,25 +88,36 @@ export const Guides: CollectionConfig = {
     afterDelete: [() => revalidate(tags.guides)],
   },
   fields: [
-    { name: 'title', type: 'text', localized: true, required: true },
+    {
+      name: 'title',
+      type: 'text',
+      localized: true,
+      required: true,
+      label: label('Titlu', 'Title'),
+    },
     fileKey,
     slug('title', true),
-    {
-      name: 'section',
-      type: 'select',
-      required: true,
-      defaultValue: 'finantare',
-      options: [
-        { value: 'finantare', label: label('Finanțare', 'Financing') },
-        { value: 'pagina-finantare', label: label('Pagină fixă', 'Fixed finance page') },
-        { value: 'stiri', label: label('Știri Agrinvest', 'Agrinvest news') },
-        { value: 'piata', label: label('Nota de piață', 'Market note') },
-        { value: 'ghid', label: label('Ghid pentru fermieri', 'Farmer guide') },
-      ],
-      // The section decides the department that edits the text (departments.ts), so only the admin moves it.
-      access: { update: isAdminField },
-      admin: { position: 'sidebar' },
-    },
+    // Read-only for departments; on a finance text it only adds clutter.
+    adminForm(
+      {
+        name: 'section',
+        type: 'select',
+        required: true,
+        label: label('Secțiune', 'Section'),
+        defaultValue: 'finantare',
+        options: [
+          { value: 'finantare', label: label('Finanțare', 'Financing') },
+          { value: 'pagina-finantare', label: label('Pagină fixă', 'Fixed finance page') },
+          { value: 'stiri', label: label('Știri Agrinvest', 'Agrinvest news') },
+          { value: 'piata', label: label('Nota de piață', 'Market note') },
+          { value: 'ghid', label: label('Ghid pentru fermieri', 'Farmer guide') },
+        ],
+        // The section decides the department that edits the text (departments.ts), so only the admin moves it.
+        access: { update: isAdminField },
+        admin: { position: 'sidebar' },
+      },
+      isFinance,
+    ),
     {
       name: 'pillar',
       type: 'select',
@@ -148,17 +160,33 @@ export const Guides: CollectionConfig = {
       localized: true,
       required: true,
       label: label('Răspuns direct', 'Direct answer'),
+      admin: { description: factKeyHint },
     },
-    { name: 'body', type: 'richText', localized: true, required: true },
+    {
+      name: 'body',
+      type: 'richText',
+      localized: true,
+      required: true,
+      label: label('Textul', 'Text'),
+    },
     {
       name: 'terms',
       type: 'array',
       localized: true,
       label: label('Termeni', 'Terms'),
-      admin: { description: 'Only for the glossary.', condition: isFinance },
+      labels: { singular: label('Termen', 'Term'), plural: label('Termeni', 'Terms') },
+      admin: {
+        description: label('Doar pentru glosar.', 'Only for the glossary.'),
+        condition: isFinance,
+      },
       fields: [
-        { name: 'term', type: 'text', required: true },
-        { name: 'definition', type: 'textarea', required: true },
+        { name: 'term', type: 'text', required: true, label: label('Termen', 'Term') },
+        {
+          name: 'definition',
+          type: 'textarea',
+          required: true,
+          label: label('Explicație', 'Definition'),
+        },
       ],
     },
     faq,
@@ -201,22 +229,30 @@ export const Guides: CollectionConfig = {
       label: label('Produse din magazin', 'Shop products'),
       admin: { condition: isArticle },
     },
-    {
-      name: 'relatedProducts',
-      type: 'relationship',
-      relationTo: 'finance-products',
-      hasMany: true,
-      label: label('Produse de finanțare', 'Finance products'),
-    },
-    {
-      name: 'relatedGuides',
-      type: 'relationship',
-      relationTo: 'guides',
-      hasMany: true,
-      filterOptions: ({ id }) => (id ? { id: { not_equals: id } } : true),
-    },
+    // Links between pages: the admin steers them on finance texts.
+    adminForm(
+      {
+        name: 'relatedProducts',
+        type: 'relationship',
+        relationTo: 'finance-products',
+        hasMany: true,
+        label: label('Produse de finanțare', 'Finance products'),
+      },
+      isFinance,
+    ),
+    adminForm(
+      {
+        name: 'relatedGuides',
+        type: 'relationship',
+        relationTo: 'guides',
+        hasMany: true,
+        label: label('Articole înrudite', 'Related articles'),
+        filterOptions: ({ id }) => (id ? { id: { not_equals: id } } : true),
+      },
+      isFinance,
+    ),
     sources,
-    seo,
+    adminForm(seo, isFinance),
     { ...review, admin: { ...review.admin, condition: isFinance } },
     {
       name: 'brief',

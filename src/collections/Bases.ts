@@ -1,7 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { publishedOrStaff } from '@/access'
-import { coordinates, factStatus, faq, seo, slug } from '@/fields'
+import { coordinates, factStatus, faq, seoTab, slug } from '@/fields'
 import { locales } from '@/i18n/config'
 import { baseUrl } from '@/i18n/routes'
 import { revalidate, tags } from '@/lib/revalidate'
@@ -237,7 +237,7 @@ export const Bases: CollectionConfig = {
           ],
         },
         { label: { ro: 'Întrebări', en: 'FAQ' }, fields: [faq] },
-        { label: 'SEO', fields: [seo] },
+        seoTab,
       ],
     },
     slug('name'),

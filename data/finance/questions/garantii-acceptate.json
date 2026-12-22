@@ -20,29 +20,29 @@
     "ro": {
       "title": "Ce garanții acceptă Agrinvest Credit IFN?",
       "slug": "garantii-acceptate",
-      "answer": "Bilete la ordin, culturi, utilaje agricole, subvenții APIA, contracte de vânzare a cerealelor și ipoteci imobiliare. Ce combinație se cere depinde de produs, de sumă și de analiza fermei.",
+      "answer": "Nu există o listă fixă, valabilă pentru toți. Garanțiile se stabilesc pentru fiecare client, după situația financiară a fermei și capacitatea ei de plată, și pot diferi de la o cerere la alta.",
       "factors": [
         "suma și durata creditului",
         "tipul de credit: producție sau investiții",
         "ce bunuri sunt deja garanție la alt finanțator"
       ],
       "seo": {
-        "title": "Garanții acceptate pentru credit agricol",
-        "description": "Culturi, subvenții APIA, contracte de cereale, utilaje, ipoteci și bilete la ordin: ce garanții acceptă Agrinvest Credit IFN."
+        "title": "Garanții pentru credit agricol",
+        "description": "La Agrinvest Credit IFN, garanțiile se stabilesc pentru fiecare client, după situația financiară a fermei. Vezi ce contează."
       }
     },
     "en": {
       "title": "Which guarantees does Agrinvest Credit IFN accept?",
       "slug": "accepted-guarantees",
-      "answer": "Promissory notes, crops, farm machinery, APIA subsidies, grain sale contracts and real-estate mortgages. Which mix is needed depends on the product, the amount and the farm review.",
+      "answer": "There is no fixed list that applies to everyone. Guarantees are set for each client, based on the farm's financial standing and its ability to repay, and they can differ from one application to another.",
       "factors": [
         "the amount and term",
         "the kind of loan: production or investment",
         "which assets are already pledged to another lender"
       ],
       "seo": {
-        "title": "Guarantees accepted for a farm loan",
-        "description": "Crops, APIA subsidies, grain contracts, machinery, mortgages and promissory notes: the guarantees Agrinvest Credit IFN accepts."
+        "title": "Guarantees for a farm loan",
+        "description": "At Agrinvest Credit IFN, guarantees are set for each client, based on the farm's financial standing. See what matters."
       }
     }
   }

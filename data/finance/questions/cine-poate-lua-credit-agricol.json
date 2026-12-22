@@ -25,7 +25,7 @@
     "ro": {
       "title": "Cine poate lua un credit agricol la Agrinvest Credit IFN?",
       "slug": "cine-poate-lua-credit-agricol",
-      "answer": "Pot cere credit persoanele fizice autorizate, întreprinderile individuale și familiale, societățile comerciale și societățile agricole. Lucrăm mai ales cu fermieri mici și mijlocii, iar fiecare cerere se analizează separat.",
+      "answer": "Lucrăm mai ales cu fermieri mici și mijlocii. Fiecare cerere se analizează separat, după situația financiară a fermei.",
       "factors": [
         "forma de organizare a fermei și de cât timp lucrează",
         "suprafața, culturile sau animalele și cum încasează ferma",
@@ -34,13 +34,13 @@
       ],
       "seo": {
         "title": "Cine poate lua credit agricol la un IFN",
-        "description": "PFA, II, IF, SRL, SA și societăți agricole pot cere credit la Agrinvest Credit IFN. Vezi ce contează în analiza fermei tale."
+        "description": "Agrinvest Credit IFN lucrează mai ales cu fermieri mici și mijlocii. Vezi ce contează când ceri un credit."
       }
     },
     "en": {
       "title": "Who can get a farm loan from Agrinvest Credit IFN?",
       "slug": "who-can-get-a-farm-loan",
-      "answer": "Authorised individuals (PFA), sole and family enterprises, companies and agricultural companies can apply. We work mostly with small and mid-sized farmers, and each application is reviewed on its own.",
+      "answer": "We work mostly with small and mid-sized farmers. Each application is reviewed on its own, based on the farm's financial standing.",
       "factors": [
         "the legal form of the farm and how long it has been trading",
         "the area, crops or livestock, and how the farm is paid",
@@ -49,7 +49,7 @@
       ],
       "seo": {
         "title": "Who can get a farm loan from an IFN in Romania",
-        "description": "PFAs, sole and family enterprises, companies and agricultural companies can apply to Agrinvest Credit IFN. See what the review looks at."
+        "description": "Agrinvest Credit IFN works mostly with small and mid-sized farmers. See what matters when you apply."
       }
     }
   }

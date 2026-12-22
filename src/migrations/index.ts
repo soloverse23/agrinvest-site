@@ -24,6 +24,7 @@ import * as migration_20261211_115142_silos_department from './20261211_115142_s
 import * as migration_20261211_121120_crop_quality from './20261211_121120_crop_quality';
 import * as migration_20261211_121121_client_data from './20261211_121121_client_data';
 import * as migration_20261211_140000_remove_sample_prices from './20261211_140000_remove_sample_prices';
+import * as migration_20261222_110845_finance_show_tools from './20261222_110845_finance_show_tools';
 
 export const migrations = [
   {
@@ -144,7 +145,7 @@ export const migrations = [
   {
     up: migration_20261211_121120_crop_quality.up,
     down: migration_20261211_121120_crop_quality.down,
-    name: '20261211_121120_crop_quality'
+    name: '20261211_121120_crop_quality',
   },
   {
     up: migration_20261211_121121_client_data.up,
@@ -155,5 +156,10 @@ export const migrations = [
     up: migration_20261211_140000_remove_sample_prices.up,
     down: migration_20261211_140000_remove_sample_prices.down,
     name: '20261211_140000_remove_sample_prices',
+  },
+  {
+    up: migration_20261222_110845_finance_show_tools.up,
+    down: migration_20261222_110845_finance_show_tools.down,
+    name: '20261222_110845_finance_show_tools'
   },
 ];

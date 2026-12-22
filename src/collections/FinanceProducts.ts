@@ -116,6 +116,16 @@ export const FinanceProducts: CollectionConfig = {
               admin: { description: 'Off where repayment does not follow the harvests.' },
             },
             {
+              name: 'showTools',
+              type: 'checkbox',
+              defaultValue: true,
+              label: label('Arată instrumentele', 'Show the tools'),
+              admin: {
+                description:
+                  'The worked example, the instalment calendar and the links to the simulator. Off where the page should stay plain.',
+              },
+            },
+            {
               name: 'example',
               type: 'group',
               label: label('Exemplu', 'Worked example'),

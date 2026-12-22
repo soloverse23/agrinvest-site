@@ -152,6 +152,8 @@ function productDocView(doc: Obj, names: Names): Views {
     data: {
       order: doc.order,
       harvestCalendar: doc.harvestCalendar !== false,
+      // Only when off: the hashes of the pages that keep their tools stay as they were.
+      ...(doc.showTools === false ? { showTools: false } : {}),
       borrowers: [...((doc.borrowers ?? []) as string[])].sort(),
     },
     links: {
@@ -183,6 +185,7 @@ function productFileView(file: ProductFile): Views {
     data: {
       order: file.order,
       harvestCalendar: file.harvestCalendar,
+      ...(file.showTools === false ? { showTools: false } : {}),
       borrowers: [...file.borrowers].sort(),
     },
     links: {
@@ -631,6 +634,7 @@ export async function applyFinance(
           data: {
             order: file.order,
             harvestCalendar: file.harvestCalendar,
+            showTools: file.showTools,
             borrowers: file.borrowers,
           },
           links: () => ({

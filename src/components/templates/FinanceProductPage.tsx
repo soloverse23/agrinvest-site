@@ -220,7 +220,9 @@ export async function FinanceProductPage({
     typeof r === 'object' ? [r] : [],
   )
   const sources = product.sources ?? []
-  const example = product.example
+  // Off for a plain page: no worked example, instalment calendar or simulator links.
+  const tools = product.showTools !== false
+  const example = tools ? product.example : null
   const hasGuarantees = (product.guarantees?.length ?? 0) > 0
   const tabs = [
     ...(example?.title ? [{ id: 'exemplu', label: c.tabs.example }] : []),
@@ -266,10 +268,14 @@ export async function FinanceProductPage({
                 {g.consultant}
               </ConsultantButton>
             }
-            secondary={{
-              href: `${financeRoutePath('simulator', locale)}${need ? `?nevoie=${need}` : ''}`,
-              label: c.simulate,
-            }}
+            secondary={
+              tools
+                ? {
+                    href: `${financeRoutePath('simulator', locale)}${need ? `?nevoie=${need}` : ''}`,
+                    label: c.simulate,
+                  }
+                : undefined
+            }
             note={approved ? g.terms : t.reviewNote.body}
           />
         }
@@ -371,7 +377,7 @@ export async function FinanceProductPage({
             <section className="grid gap-3">
               <h3 className="text-h4 font-semibold">{t.repayment}</h3>
               <Prose data={product.repayment} ctx={ctx} />
-              {product.harvestCalendar !== false && (
+              {tools && product.harvestCalendar !== false && (
                 <RepaymentCalendar
                   caption={t.calendar.title}
                   heads={[t.calendar.season, t.calendar.crops, t.calendar.when]}
@@ -417,10 +423,14 @@ export async function FinanceProductPage({
               {g.consultant}
             </ConsultantButton>
           }
-          secondary={{
-            href: `${financeRoutePath('simulator', locale)}${need ? `?nevoie=${need}` : ''}`,
-            label: g.nav.simulator,
-          }}
+          secondary={
+            tools
+              ? {
+                  href: `${financeRoutePath('simulator', locale)}${need ? `?nevoie=${need}` : ''}`,
+                  label: g.nav.simulator,
+                }
+              : undefined
+          }
         />
       </div>
       <FinanceConsultant

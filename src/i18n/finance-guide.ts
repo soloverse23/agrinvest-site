@@ -88,7 +88,7 @@ export const financeGuideUi = {
       related: 'Fermierii care iau acest credit se uită și la',
       bandTitle: 'Vrei să afli ce sumă și ce rate ți se potrivesc?',
       bandBody:
-        'Un consultant îți spune în aceeași zi dacă acest credit se potrivește fermei tale și ce trebuie pregătit.',
+        'Un consultant îți spune dacă acest credit se potrivește fermei tale și ce trebuie pregătit.',
     },
     question: {
       kicker: 'Întrebări despre finanțare',
@@ -221,8 +221,7 @@ export const financeGuideUi = {
       detailsOpen: 'Read the details',
       related: 'Farmers taking this loan also look at',
       bandTitle: 'Want to know which amount and instalments suit you?',
-      bandBody:
-        'A consultant tells you the same day whether this loan suits your farm and what to prepare.',
+      bandBody: 'A consultant tells you whether this loan suits your farm and what to prepare.',
     },
     question: {
       kicker: 'Financing questions',

@@ -26,7 +26,7 @@
     "ro": {
       "title": "Pot lua credit agricol dacă nu am ce pune ipotecă?",
       "slug": "credit-agricol-fara-ipoteca",
-      "answer": "Adesea da, mai ales pentru sezon. Creditul de producție se poate sprijini pe cultura înființată, pe subvenția APIA, pe un contract de vânzare a cerealelor sau pe un bilet la ordin. Pentru sume mari și investiții, de regulă e nevoie și de garanții reale.",
+      "answer": "Se poate, mai ales pentru sezon. Garanțiile se stabilesc pentru fiecare client, după situația financiară a fermei, iar la un credit de producție pot conta și cultura, subvenția APIA sau un contract de vânzare a cerealelor.",
       "factors": [
         "suma față de producția estimată",
         "dacă subvenția sau cultura sunt libere de alte garanții",
@@ -34,14 +34,14 @@
         "dacă se poate folosi un fond de garantare"
       ],
       "seo": {
-        "title": "Credit agricol fără ipotecă: ce garanții merg",
-        "description": "Culturile, subvenția APIA sau un contract de cereale pot garanta un credit de sezon. Când e nevoie totuși de ipotecă."
+        "title": "Credit agricol fără ipotecă: ce contează",
+        "description": "Garanțiile se stabilesc pentru fiecare fermă. La un credit de sezon pot conta cultura, subvenția APIA sau un contract de cereale."
       }
     },
     "en": {
       "title": "Can I get a farm loan with no property to mortgage?",
       "slug": "farm-loan-without-a-mortgage",
-      "answer": "Often yes, especially for the season. A production loan can rest on the planted crop, the APIA subsidy, a grain sale contract or a promissory note. Large amounts and investments usually also need real guarantees.",
+      "answer": "It can be possible, especially for the season. Guarantees are set for each client, based on the farm's financial standing, and for a production loan the crop, the APIA subsidy or a grain sale contract can also count.",
       "factors": [
         "the amount against the expected crop",
         "whether the subsidy or crop are free of other pledges",
@@ -49,8 +49,8 @@
         "whether a guarantee fund can be used"
       ],
       "seo": {
-        "title": "Farm loan without a mortgage in Romania",
-        "description": "Crops, the APIA subsidy or a grain contract can secure a season loan. When a mortgage is still needed."
+        "title": "Farm loan without a mortgage: what matters",
+        "description": "Guarantees are set for each farm. For a season loan the crop, the APIA subsidy or a grain contract can count."
       }
     }
   }

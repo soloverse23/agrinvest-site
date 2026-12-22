@@ -1,6 +1,7 @@
 {
   "key": "utilaje",
   "order": 21,
+  "showTools": false,
   "borrowers": [],
   "advisor": "Agrinvest Credit IFN",
   "relatedProducts": [
@@ -72,7 +73,7 @@
         },
         {
           "title": "Semnezi contractul",
-          "body": "Stabilim împreună suma și graficul ratelor. Garanțiile se stabilesc pentru fiecare fermă în parte."
+          "body": "Stabilim împreună suma și graficul ratelor. Garanțiile se stabilesc pentru fiecare client în parte."
         },
         {
           "title": "Primești banii",
@@ -128,7 +129,7 @@
         },
         {
           "title": "You sign the contract",
-          "body": "Together we set the amount and the instalment schedule. Guarantees are set for each farm individually."
+          "body": "Together we set the amount and the instalment schedule. Guarantees are set for each client individually."
         },
         {
           "title": "You receive the money",

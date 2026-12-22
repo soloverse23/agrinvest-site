@@ -20,7 +20,7 @@
     "ro": {
       "title": "Pot garanta creditul cu cultura înființată?",
       "slug": "cultura-garantie-credit",
-      "answer": "Da, cultura este una dintre garanțiile pe care Agrinvest Credit IFN le acceptă, de regulă la creditul de producție. Ea arată din ce bani se plătește rata după recoltă.",
+      "answer": "Poate conta, de regulă la creditul de producție, dar garanțiile se stabilesc pentru fiecare client în parte. Ea arată din ce bani se plătește rata după recoltă.",
       "factors": [
         "ce cultură, pe ce suprafață și cu ce producție estimată",
         "dacă cultura e asigurată",
@@ -34,7 +34,7 @@
     "en": {
       "title": "Can I secure a loan with my planted crop?",
       "slug": "crop-as-loan-security",
-      "answer": "Yes, the crop is one of the guarantees Agrinvest Credit IFN accepts, usually for a production loan. It shows what money pays the instalment after harvest.",
+      "answer": "It can count, usually for a production loan, but guarantees are set for each client individually. It shows what money pays the instalment after harvest.",
       "factors": [
         "which crop, on what area and with what expected yield",
         "whether the crop is insured",

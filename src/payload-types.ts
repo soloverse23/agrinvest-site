@@ -1676,6 +1676,10 @@ export interface FinanceProduct {
    */
   harvestCalendar?: boolean | null;
   /**
+   * The worked example, the instalment calendar and the links to the simulator. Off where the page should stay plain.
+   */
+  showTools?: boolean | null;
+  /**
    * Principal only, round numbers, always labelled as an example.
    */
   example: {
@@ -3770,6 +3774,7 @@ export interface FinanceProductsSelect<T extends boolean = true> {
   finances?: T;
   repayment?: T;
   harvestCalendar?: T;
+  showTools?: T;
   example?:
     | T
     | {

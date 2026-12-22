@@ -1,0 +1,19 @@
+{
+  "key": "garantii-acceptate",
+  "text": {
+    "ro": {
+      "title": "Ce garanții acceptă Agrinvest Credit IFN?",
+      "slug": "garantii-acceptate",
+      "answer": "Nu există o listă fixă, valabilă pentru toți. Garanțiile se stabilesc pentru fiecare client, după situația financiară a fermei și capacitatea ei de plată, și pot diferi de la o cerere la alta.",
+      "factors": [
+        "suma și durata creditului",
+        "tipul de credit: producție sau investiții",
+        "ce bunuri sunt deja garanție la alt finanțator"
+      ],
+      "seo": {
+        "title": "Garanții pentru credit agricol",
+        "description": "La Agrinvest Credit IFN, garanțiile se stabilesc pentru fiecare client, după situația financiară a fermei. Vedeți ce contează."
+      }
+    }
+  }
+}

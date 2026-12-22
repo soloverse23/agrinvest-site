@@ -49,6 +49,9 @@ npm run migrate
 SEED_ONLY_IF_EMPTY=true npm run seed
 npm run apply:products
 npm run apply:finance
+# New question texts as unpublished drafts for staff, each offered once. Nothing is published,
+# and a failure must not stop the deploy.
+npm run propose:finance-questions || echo "question drafts failed; see the log above"
 npm run apply:tools
 npm run apply:articles
 # Phase 7b menu, footer and home on a live site; after the entry points, which then skip.

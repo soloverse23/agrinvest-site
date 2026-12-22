@@ -1,0 +1,20 @@
+{
+  "key": "credit-cu-alte-datorii",
+  "text": {
+    "ro": {
+      "title": "Pot obține un credit dacă am deja unul la bancă?",
+      "slug": "credit-cu-alte-datorii",
+      "answer": "Da, dacă ferma le poate plăti pe amândouă și dacă garanțiile și contractele existente permit. Finanțatorul vede datoriile în evidențe, de aceea este bine să le declarați pe toate de la început.",
+      "factors": [
+        "ce parte din încasările anuale merge deja spre rate",
+        "ce garanții sunt deja luate de bancă",
+        "când se termină creditele existente",
+        "pentru ce aveți nevoie de noua finanțare"
+      ],
+      "seo": {
+        "title": "Credit agricol când aveți deja un credit",
+        "description": "Puteți avea credit la bancă și la un IFN în același timp. Ce verifică finanțatorul și de ce declarați toate datoriile."
+      }
+    }
+  }
+}

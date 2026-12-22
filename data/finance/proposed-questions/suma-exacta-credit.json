@@ -1,0 +1,20 @@
+{
+  "key": "suma-exacta-credit",
+  "text": {
+    "ro": {
+      "title": "Pot solicita un credit fără să știu suma exactă?",
+      "slug": "credit-fara-suma-exacta",
+      "answer": "Da. Este suficient să ne spuneți o sumă estimativă și pentru ce aveți nevoie de bani; suma se stabilește apoi împreună cu consultantul, după ce analizați ce poate plăti ferma.",
+      "factors": [
+        "costul pe hectar sau oferta pentru investiție",
+        "ce puteți acoperi din bani proprii",
+        "cât poate plăti ferma după recoltă"
+      ],
+      "seo": {
+        "title": "Cerere de credit fără suma exactă",
+        "description": "Nu trebuie să știți suma exactă ca să cereți un credit agricol. Cum se stabilește suma potrivită pentru ferma dumneavoastră."
+      },
+      "practice": "Pentru o campanie, un calcul simplu este costul pe hectar înmulțit cu suprafața. De exemplu, 200 ha la circa 2.000 de lei pe hectar înseamnă în jur de 400.000 de lei. Cifrele sunt ilustrative."
+    }
+  }
+}

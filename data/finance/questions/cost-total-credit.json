@@ -26,7 +26,7 @@
     "ro": {
       "title": "Ce intră în costul unui credit agricol, pe lângă dobândă?",
       "slug": "cost-total-credit-agricol",
-      "answer": "Costul real înseamnă dobânda plus comisioanele, evaluarea garanțiilor, notarul, asigurările și, unde e cazul, costul unui fond de garantare. Comparați ofertele pe aceeași sumă și durată, la costul total, nu doar la dobândă.",
+      "answer": "Costul real este dobânda plus comisioanele, evaluarea garanțiilor, notarul, asigurările și, unde e cazul, costul unui fond de garantare. Compară ofertele pe aceeași sumă și durată, pe total, nu doar pe dobândă.",
       "factors": [
         "ce comisioane cere finanțatorul și când",
         "ce garanții trebuie evaluate sau înscrise",
@@ -35,7 +35,7 @@
       ],
       "seo": {
         "title": "Costul total al unui credit agricol",
-        "description": "Dobânda nu este singurul cost. Ce mai plătiți la un credit agricol și cum puteți compara două oferte la costul total."
+        "description": "Dobânda nu e singurul cost. Ce mai plătești la un credit agricol și cum compari două oferte pe total."
       }
     },
     "en": {

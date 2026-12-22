@@ -1,0 +1,20 @@
+{
+  "key": "credit-dupa-refuz-banca",
+  "text": {
+    "ro": {
+      "title": "Pot obține un credit agricol dacă banca m-a refuzat?",
+      "slug": "credit-dupa-refuz-banca",
+      "answer": "Merită să ne spuneți situația. Agrinvest Credit IFN analizează fiecare fermă separat, pornind de la cum lucrează și cum încasează, nu doar de la un scor. Nu putem promite aprobarea: contează de ce a refuzat banca.",
+      "factors": [
+        "motivul refuzului: istoric, datorii, garanții sau acte",
+        "cât de mult datorează ferma deja",
+        "din ce bani ar plăti ratele după recoltă",
+        "ce garanții poate aduce"
+      ],
+      "seo": {
+        "title": "Credit agricol după refuzul băncii",
+        "description": "V-a refuzat banca? Un IFN agricol analizează altfel ferma. Ce contează, ce nu se schimbă și cum cereți o a doua părere."
+      }
+    }
+  }
+}

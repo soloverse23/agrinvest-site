@@ -1,0 +1,19 @@
+{
+  "key": "plata-cu-cereale",
+  "text": {
+    "ro": {
+      "title": "Pot plăti inputurile cu cereale la recoltă?",
+      "slug": "plata-inputuri-cu-cereale",
+      "answer": "În grupul Agrinvest există fermieri care își achită datoria cu produse agricole, la recoltare. Prețul cerealelor se stabilește în contract, iar condițiile le aflați de la echipa noastră.",
+      "factors": [
+        "prețul cerealelor din contract față de cel din piață",
+        "cu cine semnați: Agrinvest SRL sau Agrinvest Credit IFN",
+        "calitatea și cantitatea pe care le puteți livra"
+      ],
+      "seo": {
+        "title": "Plata inputurilor cu cereale la recoltă",
+        "description": "Cum funcționează plata inputurilor cu cereale la recoltă și ce să verificați în contract înainte de semnare."
+      }
+    }
+  }
+}

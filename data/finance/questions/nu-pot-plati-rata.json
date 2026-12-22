@@ -21,15 +21,15 @@
     "ro": {
       "title": "Ce fac dacă nu pot plăti o rată la creditul agricol?",
       "slug": "nu-pot-plati-rata",
-      "answer": "Vă rugăm să ne sunați înainte de scadență, nu după. Cu cât vorbim mai devreme, cu atât sunt mai multe variante, de la mutarea unei rate la o restructurare. Datoria rămâne, dar se poate căuta un plan realist.",
+      "answer": "Sună-ne înainte de scadență, nu după. Cu cât vorbim mai devreme, cu atât sunt mai multe variante, de la mutarea unei rate la o restructurare. Datoria rămâne, dar se poate căuta un plan realist.",
       "factors": [
         "cât lipsește și de ce: recoltă, preț sau o plată întârziată",
-        "când puteți avea banii",
+        "când poți avea banii",
         "ce alte datorii are ferma"
       ],
       "seo": {
-        "title": "Nu puteți plăti rata la credit? Ce e de făcut",
-        "description": "Ce puteți face dacă nu reușiți să plătiți o rată la creditul fermei: de ce este bine să sunați înainte de scadență și ce variante există."
+        "title": "Nu poți plăti rata la credit? Ce faci",
+        "description": "Ce faci când nu poți plăti o rată la creditul fermei: de ce suni înainte de scadență și ce variante există."
       }
     },
     "en": {

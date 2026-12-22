@@ -124,3 +124,13 @@ export const questionFile = z.strictObject({
   text: z.strictObject({ ro: questionText, en: questionText }),
 })
 export type QuestionFile = z.infer<typeof questionFile>
+
+/**
+ * New text offered to staff as an unpublished draft (`data/finance/proposed-questions`): only
+ * the languages that change. The matching file in `questions` stays the published baseline.
+ */
+export const proposedQuestionFile = z.strictObject({
+  key,
+  text: z.strictObject({ ro: questionText.optional(), en: questionText.optional() }),
+})
+export type ProposedQuestionFile = z.infer<typeof proposedQuestionFile>

@@ -1,0 +1,20 @@
+{
+  "key": "credit-ferma-zootehnica",
+  "text": {
+    "ro": {
+      "title": "Finanțați și ferme zootehnice?",
+      "slug": "credit-ferma-zootehnica",
+      "answer": "Da, Agrinvest Credit IFN finanțează atât ferme vegetale, cât și zootehnice, de la grajduri la dezvoltarea fermei. La zootehnie, ratele se stabilesc după cum încasează ferma, nu neapărat după recolte.",
+      "factors": [
+        "ce doriți să construiți sau să cumpărați",
+        "din ce încasează ferma: lapte, carne sau animale vii",
+        "contractele de vânzare pe care le aveți",
+        "garanțiile: clădiri, teren sau utilaje"
+      ],
+      "seo": {
+        "title": "Credit pentru fermă zootehnică",
+        "description": "Finanțare pentru ferme zootehnice și vegetale: grajduri, dezvoltare, echipamente, cu rate după încasările fermei."
+      }
+    }
+  }
+}

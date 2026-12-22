@@ -1,0 +1,19 @@
+{
+  "key": "recolta-slaba-credit",
+  "text": {
+    "ro": {
+      "title": "Ce se întâmplă cu creditul dacă recolta e slabă?",
+      "slug": "recolta-slaba-credit",
+      "answer": "Datoria rămâne și trebuie plătită, chiar dacă recolta este mai mică. De aceea este bine să calculați rata pe o producție prudentă, să vă asigurați culturile și să ne sunați din timp dacă vedeți că banii nu ajung.",
+      "factors": [
+        "dacă ați asigurat culturile",
+        "cât ați vândut deja pe contract",
+        "ce rezerve sau alte încasări aveți"
+      ],
+      "seo": {
+        "title": "Recoltă slabă și credit agricol",
+        "description": "Ce se întâmplă cu creditul de producție într-un an slab și ce puteți face din timp ca să nu rămâneți descoperit."
+      }
+    }
+  }
+}

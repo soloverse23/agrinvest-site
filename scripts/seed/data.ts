@@ -264,7 +264,7 @@ export const figures: FigureSeed[] = [
     key: 'F9',
     label: { ro: 'Reducerea marjei de dobândă', en: 'Interest margin reduction' },
     value: {
-      ro: 'până la 10% din marja de dobândă, dacă sunt respectate contractul și graficul de rambursare',
+      ro: 'până la 10% din marja de dobândă, dacă respecți contractul și graficul de rambursare',
       en: 'up to 10% of the interest margin, for keeping to the contract and repayment schedule',
     },
     number: 10,

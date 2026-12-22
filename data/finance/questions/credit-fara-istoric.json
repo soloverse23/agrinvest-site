@@ -24,18 +24,18 @@
   ],
   "text": {
     "ro": {
-      "title": "Pot obține credit pentru o fermă nouă sau fără istoric de credit?",
+      "title": "Pot lua credit dacă ferma e nouă sau nu are istoric de credit?",
       "slug": "credit-ferma-noua-fara-istoric",
-      "answer": "Putem discuta situația dumneavoastră. Analiza pornește de la fermă, nu doar de la bilanț: ce lucrați, cât produceți și din ce bani plătiți. Un istoric scurt înseamnă de regulă o sumă mai prudentă sau garanții în plus.",
+      "answer": "Se poate discuta. Analiza pornește de la fermă, nu doar de la bilanț: ce lucrezi, cât produci și din ce bani plătești. Un istoric scurt înseamnă de regulă o sumă mai prudentă sau garanții în plus.",
       "factors": [
-        "de câți ani lucrați pământul, chiar dacă firma este nouă",
+        "de câți ani lucrezi pământul, chiar dacă firma e nouă",
         "suprafața în proprietate sau în arendă",
-        "contractele de vânzare sau subvenția pe care vă puteți baza",
+        "contractele de vânzare sau subvenția pe care te poți baza",
         "garanțiile disponibile"
       ],
       "seo": {
         "title": "Credit agricol pentru fermă nouă",
-        "description": "O fermă nouă sau fără istoric de credit poate cere finanțare. La ce se uită finanțatorul și cum vă puteți crește șansele."
+        "description": "O fermă nouă sau fără istoric de credit poate cere finanțare. Ce se uită finanțatorul și cum îți crești șansele."
       }
     },
     "en": {

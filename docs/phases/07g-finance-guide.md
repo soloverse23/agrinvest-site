@@ -191,3 +191,7 @@ Each sub-phase ends with screenshots at 1366 and 390 px and the checks passing. 
 Owner request: simplify the financing main page, with real photos found by search. The hub is now a title band (photo and four facts), the eight needs as photo tiles, three steps and the closing band. The finder, the question cards and the library cards are gone; Întrebări, Simulator and Bibliotecă stay in the section links.
 
 The nine photos are CC0 or public domain, found through Openverse, cropped into `public/media/finance`, with credit and source in `src/lib/finance/photos.ts`. They are not Agrinvest's own farms, equipment or people, so the owner's own photos should replace them when they arrive (`docs/audit/agrinvest-inputs.md`).
+
+## New question texts go to staff as drafts (2026-12-23)
+
+Deploys do not publish question text. `data/finance/questions` is the published baseline; new text goes in `data/finance/proposed-questions/{key}.json` (only the languages that change). `npm run propose:finance-questions` (`scripts/finance/propose.ts`, run by `prepare-database.sh` after `apply:finance`, not by `seed`) saves it as an unpublished draft when the published text is still the baseline and no draft is waiting. Each text is offered once: the mark is kept in `payload_kv` (`finance-question-draft:{key}`), so a published, edited or discarded draft is never made again. Changing a proposed file offers it again. `apply:finance` leaves a question that carries the proposed text as it is. While a draft waits, later file updates to that question are held.

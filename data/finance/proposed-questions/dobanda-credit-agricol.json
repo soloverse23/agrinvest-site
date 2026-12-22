@@ -1,0 +1,21 @@
+{
+  "key": "dobanda-credit-agricol",
+  "text": {
+    "ro": {
+      "title": "Ce dobândă are un credit agricol la Agrinvest Credit IFN?",
+      "slug": "dobanda-credit-agricol",
+      "answer": "Agrinvest Credit IFN nu publică o dobândă fixă: costul se stabilește după analiza fiecărei ferme, a garanțiilor și a duratei. Îl aflați de la consultant după prima discuție, împreună cu graficul complet.",
+      "factors": [
+        "durata creditului și numărul de rate",
+        "garanțiile aduse",
+        "istoricul și datoriile fermei",
+        "dacă produsul are reguli publice, cum e creditul pe adeverința APIA"
+      ],
+      "seo": {
+        "title": "Dobândă credit agricol la un IFN",
+        "description": "Cum se stabilește dobânda unui credit agricol la Agrinvest Credit IFN și ce să comparați: costul total, nu doar rata."
+      },
+      "practice": "Când comparați oferte, cereți graficul complet și adunați totul: dobânda, comisioanele, evaluarea, asigurările și costul garanțiilor. Detaliile sunt în [costul real al unui credit](/finantare/ghiduri/costul-real-al-creditului)."
+    }
+  }
+}

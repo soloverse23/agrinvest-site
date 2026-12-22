@@ -1,0 +1,19 @@
+{
+  "key": "bani-pe-subventia-apia",
+  "text": {
+    "ro": {
+      "title": "Pot obține finanțare în avans pe baza subvenției APIA?",
+      "slug": "bani-avans-subventia-apia",
+      "answer": "Da, acest lucru este posibil prin finanțarea pe subvenții APIA: subvenția de încasat susține creditul, iar banii vin înainte ca APIA să plătească. Conform limitei anunțate, finanțarea poate ajunge {{F11}}; suma exactă depinde de analiză.",
+      "factors": [
+        "suma calculată pe adeverința APIA",
+        "dacă subvenția este deja garanție la o bancă",
+        "pentru ce folosiți banii"
+      ],
+      "seo": {
+        "title": "Finanțare în avans pe subvenția APIA",
+        "description": "Cum puteți primi bani înainte de plata APIA, pe baza subvenției de încasat, și ce diferă față de creditul pe adeverință."
+      }
+    }
+  }
+}

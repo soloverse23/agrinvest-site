@@ -24,12 +24,12 @@
   ],
   "text": {
     "ro": {
-      "title": "Pot plăti o dobândă mai mică dacă achit la timp?",
+      "title": "Pot plăti mai puțină dobândă dacă plătesc la timp?",
       "slug": "reducere-dobanda-plata-la-timp",
-      "answer": "La creditul de investiții există o reducere: {{F9}}. Ea se aplică marjei, nu dobânzii totale, în condițiile din contract.",
+      "answer": "La creditul de investiții există o reducere: {{F9}}. Se aplică marjei, nu dobânzii totale, în condițiile din contract.",
       "factors": [
-        "dacă aveți creditul de investiții sau alt produs",
-        "dacă plătiți fiecare rată la scadență",
+        "dacă ai creditul de investiții sau alt produs",
+        "dacă plătești fiecare rată la scadență",
         "condițiile scrise în contract"
       ],
       "seo": {

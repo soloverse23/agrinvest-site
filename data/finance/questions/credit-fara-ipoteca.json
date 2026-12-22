@@ -24,13 +24,13 @@
   ],
   "text": {
     "ro": {
-      "title": "Pot obține credit agricol dacă nu am bunuri pe care să le ipotechez?",
+      "title": "Pot lua credit agricol dacă nu am ce pune ipotecă?",
       "slug": "credit-agricol-fara-ipoteca",
-      "answer": "Este posibil, mai ales pentru sezon. Garanțiile se stabilesc pentru fiecare client, după situația financiară a fermei, iar la un credit de producție pot conta și cultura, subvenția APIA sau un contract de vânzare a cerealelor.",
+      "answer": "Se poate, mai ales pentru sezon. Garanțiile se stabilesc pentru fiecare client, după situația financiară a fermei, iar la un credit de producție pot conta și cultura, subvenția APIA sau un contract de vânzare a cerealelor.",
       "factors": [
         "suma față de producția estimată",
         "dacă subvenția sau cultura sunt libere de alte garanții",
-        "dacă aveți un contract de vânzare",
+        "dacă ai un contract de vânzare",
         "dacă se poate folosi un fond de garantare"
       ],
       "seo": {

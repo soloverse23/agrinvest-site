@@ -20,7 +20,7 @@
     "ro": {
       "title": "Finanțați și firmele din industria alimentară?",
       "slug": "credit-industrie-alimentara",
-      "answer": "Da, Agrinvest Credit IFN finanțează producători agroalimentari ({{F12}}). Creditul poate susține activitatea curentă și investițiile, iar graficul urmează încasările firmei, nu recoltele.",
+      "answer": "Da. Agrinvest Credit IFN finanțează producători agroalimentari {{F12}}. Creditul poate susține activitatea curentă și investițiile, iar graficul urmează încasările firmei, nu recoltele.",
       "factors": [
         "sectorul și cât de stabile sunt vânzările",
         "clienții și contractele firmei",

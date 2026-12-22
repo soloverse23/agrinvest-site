@@ -1,0 +1,19 @@
+{
+  "key": "cand-primesc-banii",
+  "text": {
+    "ro": {
+      "title": "Când primesc banii după aprobarea creditului?",
+      "slug": "cand-primesc-banii-credit",
+      "answer": "Banii ajung {{F4.money}}. Înainte de semnare se stabilesc împreună suma, garanțiile și graficul ratelor.",
+      "factors": [
+        "cât durează înscrierea garanțiilor",
+        "dacă banii ajung la dumneavoastră sau direct la furnizor",
+        "ce acte mai sunt de semnat"
+      ],
+      "seo": {
+        "title": "Când primiți banii după aprobare",
+        "description": "Cât durează de la aprobare la bani în cont la un credit agricol Agrinvest Credit IFN și ce poate întârzia plata."
+      }
+    }
+  }
+}

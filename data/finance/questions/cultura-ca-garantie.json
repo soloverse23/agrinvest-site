@@ -20,15 +20,15 @@
     "ro": {
       "title": "Pot garanta creditul cu cultura înființată?",
       "slug": "cultura-garantie-credit",
-      "answer": "Cultura poate conta, de regulă la creditul de producție, dar garanțiile se stabilesc pentru fiecare client în parte. Ea arată din ce bani se plătește rata după recoltă.",
+      "answer": "Poate conta, de regulă la creditul de producție, dar garanțiile se stabilesc pentru fiecare client în parte. Ea arată din ce bani se plătește rata după recoltă.",
       "factors": [
         "ce cultură, pe ce suprafață și cu ce producție estimată",
-        "dacă este asigurată cultura",
-        "dacă recolta este deja promisă altcuiva"
+        "dacă cultura e asigurată",
+        "dacă recolta e deja promisă altcuiva"
       ],
       "seo": {
         "title": "Cultura ca garanție pentru credit",
-        "description": "Cultura înființată poate garanta un credit de producție cu rate după recoltă. Ce contează și ce riscuri aveți."
+        "description": "Cultura înființată poate garanta un credit de producție cu rate după recoltă. Ce contează și ce riscuri ai."
       }
     },
     "en": {

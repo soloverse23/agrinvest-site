@@ -1,0 +1,19 @@
+{
+  "key": "avans-credit-investitii",
+  "text": {
+    "ro": {
+      "title": "Am nevoie de avans pentru un credit de investiții agricole?",
+      "slug": "avans-credit-investitii-agricole",
+      "answer": "Nu există o regulă unică: avansul depinde de analiza fermei și de garanții. O contribuție proprie îi arată finanțatorului că investiția are sens și poate reduce garanțiile cerute.",
+      "factors": [
+        "valoarea investiției față de veniturile fermei",
+        "ce garanții puteți aduce",
+        "dacă aveți un grant AFIR care acoperă o parte"
+      ],
+      "seo": {
+        "title": "Avans la creditul de investiții agricole",
+        "description": "Când aveți nevoie de avans la un credit pentru utilaje, irigații, depozitare sau teren și ce îl poate înlocui."
+      }
+    }
+  }
+}

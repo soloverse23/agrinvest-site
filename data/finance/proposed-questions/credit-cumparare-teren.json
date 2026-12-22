@@ -1,0 +1,19 @@
+{
+  "key": "credit-cumparare-teren",
+  "text": {
+    "ro": {
+      "title": "Pot obține un credit pentru cumpărarea de teren agricol?",
+      "slug": "credit-cumparare-teren-agricol",
+      "answer": "Da, prin creditul pentru teren agricol, acordat pe termen lung. La terenul extravilan, Legea 17/2014 stabilește o ordine a preemptorilor, iar arendașii au drept de preempțiune, de aceea este bine să verificați la notar înainte de semnare.",
+      "factors": [
+        "dacă sunteți arendaș sau vecin pe acel teren",
+        "prețul față de veniturile fermei",
+        "dacă terenul devine garanție"
+      ],
+      "seo": {
+        "title": "Credit pentru cumpărare teren agricol",
+        "description": "Cum finanțați cumpărarea de teren agricol și ce trebuie să știți despre dreptul de preempțiune din Legea 17/2014."
+      }
+    }
+  }
+}

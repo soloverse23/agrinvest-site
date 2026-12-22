@@ -1,0 +1,19 @@
+{
+  "key": "cand-sa-ceri-credit-campanie",
+  "text": {
+    "ro": {
+      "title": "Când ar trebui să solicit creditul pentru campania agricolă?",
+      "slug": "cand-ceri-credit-campanie",
+      "answer": "Este bine să îl cereți înainte de campanie, ca să rămână timp pentru analiză și actele de garanție. Răspunsul vine {{F4.reply}}, dar și pregătirea dosarului complet vă ia câteva zile.",
+      "factors": [
+        "când trebuie să plătiți inputurile",
+        "dacă aveți deja oferta de la furnizor",
+        "ce garanții trebuie înscrise"
+      ],
+      "seo": {
+        "title": "Când solicitați creditul pentru campanie",
+        "description": "Cât de devreme să cereți creditul pentru semințe, îngrășăminte și lucrări, ca banii să ajungă înainte de campanie."
+      }
+    }
+  }
+}

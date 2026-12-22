@@ -1,0 +1,19 @@
+{
+  "key": "fidejusor-risc",
+  "text": {
+    "ro": {
+      "title": "Ce risc îmi asum dacă semnez ca fidejusor la creditul fermei?",
+      "slug": "risc-fidejusor-credit-ferma",
+      "answer": "Ca fidejusor, răspundeți cu averea dumneavoastră dacă ferma nu plătește. Răspunderea rămâne și dacă un fond de garantare plătește banca, iar insolvența firmei nu oprește acțiunile împotriva fidejusorului.",
+      "factors": [
+        "suma pentru care garantați și pe ce durată",
+        "dacă ferma are un plan realist de plată",
+        "ce alte garanții are creditul"
+      ],
+      "seo": {
+        "title": "Riscul fidejusorului la creditul fermei",
+        "description": "Ce înseamnă să semnați ca fidejusor pentru creditul unei ferme: când plătiți și de ce insolvența nu vă protejează."
+      }
+    }
+  }
+}

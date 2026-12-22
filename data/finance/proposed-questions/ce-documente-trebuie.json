@@ -1,0 +1,19 @@
+{
+  "key": "ce-documente-trebuie",
+  "text": {
+    "ro": {
+      "title": "Ce documente sunt necesare pentru un credit agricol?",
+      "slug": "documente-credit-agricol",
+      "answer": "Documentele depind de forma de organizare a fermei și de produs. Nu este nevoie să le adunați de la început: după prima discuție, consultantul vă spune exact ce trebuie pentru cazul dumneavoastră.",
+      "factors": [
+        "forma de organizare: PFA, II, IF sau societate",
+        "tipul de credit și suma",
+        "garanțiile alese"
+      ],
+      "seo": {
+        "title": "Documente pentru credit agricol",
+        "description": "Actele pentru un credit agricol depind de fermă și de produs. Cum aflați lista exactă pentru cazul dumneavoastră."
+      }
+    }
+  }
+}

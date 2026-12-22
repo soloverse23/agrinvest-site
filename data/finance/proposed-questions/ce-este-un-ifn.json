@@ -1,0 +1,20 @@
+{
+  "key": "ce-este-un-ifn",
+  "text": {
+    "ro": {
+      "title": "Ce este un IFN și cum verific dacă este autorizat?",
+      "slug": "ce-este-un-ifn",
+      "answer": "Un IFN este o instituție financiară nebancară: acordă credite, dar nu atrage depozite de la public. IFN-urile sunt înscrise și supravegheate de BNR, iar Agrinvest Credit IFN se poate verifica în registrele BNR după număr și denumire.",
+      "factors": [
+        "numărul din Registrul Special BNR",
+        "denumirea exactă a firmei de pe contract",
+        "toate costurile din oferta scrisă"
+      ],
+      "seo": {
+        "title": "Ce este un IFN și cum îl verificați",
+        "description": "Ce înseamnă instituție financiară nebancară, cine o supraveghează și cum verificați Agrinvest Credit IFN în registrele BNR."
+      },
+      "practice": "Datele de identificare ale Agrinvest Credit IFN sunt pe pagina [Despre Agrinvest Credit IFN](/finantare/despre-ifn)."
+    }
+  }
+}

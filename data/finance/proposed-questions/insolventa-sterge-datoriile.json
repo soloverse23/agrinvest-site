@@ -1,0 +1,19 @@
+{
+  "key": "insolventa-sterge-datoriile",
+  "text": {
+    "ro": {
+      "title": "Insolvența îmi șterge datoriile fermei?",
+      "slug": "insolventa-sterge-datoriile",
+      "answer": "Nu. Procedura servește la plata creditorilor din averea firmei. Un plan de reorganizare poate reduce sau eșalona datorii, dar numai în condițiile votate și confirmate, iar fidejusorii rămân răspunzători.",
+      "factors": [
+        "dacă firma își mai poate plăti datoriile curente",
+        "cine a semnat garanții personale",
+        "dacă mai este posibil un concordat preventiv"
+      ],
+      "seo": {
+        "title": "Insolvența șterge datoriile fermei?",
+        "description": "Ce face și ce nu face insolvența pentru o fermă cu datorii și când este mai bun un concordat preventiv."
+      }
+    }
+  }
+}

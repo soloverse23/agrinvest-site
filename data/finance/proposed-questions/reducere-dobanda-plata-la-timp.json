@@ -1,0 +1,20 @@
+{
+  "key": "reducere-dobanda-plata-la-timp",
+  "text": {
+    "ro": {
+      "title": "Pot plăti o dobândă mai mică dacă achit la timp?",
+      "slug": "reducere-dobanda-plata-la-timp",
+      "answer": "La creditul de investiții există o reducere: {{F9}}. Ea se aplică marjei, nu dobânzii totale, în condițiile din contract.",
+      "factors": [
+        "dacă aveți creditul de investiții sau alt produs",
+        "dacă plătiți fiecare rată la scadență",
+        "condițiile scrise în contract"
+      ],
+      "seo": {
+        "title": "Reducere de dobândă pentru plata la timp",
+        "description": "Cum funcționează reducerea din marja de dobândă la creditul de investiții Agrinvest Credit IFN, pentru plata la timp."
+      },
+      "practice": "O reducere din marjă este proporțională: scade marja, nu întreaga dobândă, și nu cu puncte procentuale întregi. Calculul pas cu pas este în [costul real al unui credit](/finantare/ghiduri/costul-real-al-creditului)."
+    }
+  }
+}

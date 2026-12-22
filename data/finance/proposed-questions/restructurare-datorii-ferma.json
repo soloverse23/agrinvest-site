@@ -1,0 +1,20 @@
+{
+  "key": "restructurare-datorii-ferma",
+  "text": {
+    "ro": {
+      "title": "Ce pot face dacă ferma are datorii greu de plătit?",
+      "slug": "datorii-ferma-ce-poti-face",
+      "answer": "Dacă ferma își poate continua activitatea, se poate căuta o restructurare: rate mai mici pe o perioadă mai lungă și un plan realist. Este bine să discutați cât mai devreme, înainte de scadențe și de orice procedură.",
+      "factors": [
+        "toate datoriile și scadențele lor",
+        "dacă ferma produce încă suficient",
+        "ce garanții și ce active are",
+        "dacă a început deja o executare"
+      ],
+      "seo": {
+        "title": "Restructurarea datoriilor unei ferme",
+        "description": "Ce variante are o fermă cu datorii greu de plătit și de ce contează să vorbiți înainte de scadență."
+      }
+    }
+  }
+}

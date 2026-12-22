@@ -1,0 +1,19 @@
+{
+  "key": "credit-irigatii-sursa-apa",
+  "text": {
+    "ro": {
+      "title": "Ce trebuie să am pregătit pentru un credit de irigații?",
+      "slug": "credit-irigatii-ce-pregatesti",
+      "answer": "În primul rând, trebuie să fie clar de unde vine apa. Proiectul este privit ca un întreg, cu pompe, conducte și pivoți, iar durata pornește de la costul pe hectar și de la cât poate plăti ferma într-un an slab.",
+      "factors": [
+        "sursa de apă și avizele",
+        "suprafața irigată și costul pe hectar",
+        "dacă aveți și un grant AFIR"
+      ],
+      "seo": {
+        "title": "Credit pentru irigații: ce pregătiți",
+        "description": "Sursa de apă, proiectul complet și durata potrivită: ce contează la un credit pentru sistem de irigații."
+      }
+    }
+  }
+}

@@ -20,15 +20,15 @@
     "ro": {
       "title": "Pot combina un credit cu un grant AFIR?",
       "slug": "credit-si-grant-afir",
-      "answer": "Da, cele două se pot combina: grantul acoperă o parte din cheltuielile eligibile, iar creditul poate acoperi cofinanțarea, cheltuielile neeligibile și banii plătiți până la decontare. Cofinanțarea se poate dovedi cu un contract de credit.",
+      "answer": "Da. Grantul acoperă o parte din cheltuielile eligibile, iar creditul poate acoperi cofinanțarea, cheltuielile neeligibile și banii plătiți până la decontare. Cofinanțarea se poate dovedi cu un contract de credit.",
       "factors": [
         "ce acoperă grantul și ce nu",
-        "când depuneți cererea de plată la AFIR",
+        "când depui cererea de plată la AFIR",
         "termenul pentru dovada cofinanțării"
       ],
       "seo": {
-        "title": "Credit și grant AFIR: cum le folosiți împreună",
-        "description": "Cum puteți folosi un credit pentru cofinanțarea unui proiect AFIR și pentru banii plătiți până la decontare."
+        "title": "Credit și grant AFIR: cum le folosești împreună",
+        "description": "Cum folosești un credit pentru cofinanțarea unui proiect AFIR și pentru banii plătiți până la decontare."
       },
       "practice": "Ghidurile DR-14 și DR-12 acceptă extras de cont și/sau contract de credit pentru cofinanțare, în 3 luni pentru achiziții simple și 6 luni pentru achiziții complexe de la notificarea selectării. Mai multe în [credit sau grant AFIR](/finantare/ghiduri/credit-sau-grant-afir)."
     },

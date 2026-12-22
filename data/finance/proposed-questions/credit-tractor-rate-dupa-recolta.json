@@ -1,0 +1,20 @@
+{
+  "key": "credit-tractor-rate-dupa-recolta",
+  "text": {
+    "ro": {
+      "title": "Cum pot finanța un tractor cu rate după recoltă?",
+      "slug": "credit-tractor-rate-dupa-recolta",
+      "answer": "Îl puteți finanța prin creditul pentru utilaje: cumpărați tractorul și îl plătiți în rate legate de recoltele de vară și de toamnă, nu lunar, pe o durată de până la 10 ani. Utilajul vă aparține de la început.",
+      "factors": [
+        "prețul și oferta de la dealer",
+        "câte hectare lucrați cu el într-un an",
+        "cât poate plăti ferma într-un an slab",
+        "dacă este nou sau second-hand"
+      ],
+      "seo": {
+        "title": "Credit pentru tractor cu rate după recoltă",
+        "description": "Cum cumpărați un tractor sau o combină cu rate după recoltă, pe până la 10 ani, prin Agrinvest Credit IFN."
+      }
+    }
+  }
+}

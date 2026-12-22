@@ -1,0 +1,20 @@
+{
+  "key": "credit-agricol-pfa",
+  "text": {
+    "ro": {
+      "title": "Pot obține credit agricol ca PFA sau întreprindere individuală?",
+      "slug": "credit-agricol-pfa",
+      "answer": "Da, persoanele fizice autorizate și întreprinderile individuale și familiale pot cere credit, la fel ca societățile. Creditul se acordă fermei înregistrate, pe CUI-ul ei.",
+      "factors": [
+        "dacă ferma are deja CUI și de când",
+        "ce venituri și ce încasări din agricultură poate prezenta",
+        "dacă subvenția APIA, cultura sau un contract pot susține creditul"
+      ],
+      "seo": {
+        "title": "Credit agricol pentru PFA, II sau IF",
+        "description": "PFA și întreprinderile individuale sau familiale pot obține credit agricol cu rate după recoltă. Ce contează și cum cereți."
+      },
+      "practice": "Dacă lucrați încă fără o formă de organizare, [scrieți-ne](/contact) și vă spunem ce variante aveți înainte de cerere."
+    }
+  }
+}

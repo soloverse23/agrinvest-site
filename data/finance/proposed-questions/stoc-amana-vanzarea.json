@@ -1,0 +1,19 @@
+{
+  "key": "stoc-amana-vanzarea",
+  "text": {
+    "ro": {
+      "title": "Cum pot amâna vânzarea recoltei fără să rămân fără bani?",
+      "slug": "amana-vanzarea-recoltei",
+      "answer": "Puteți face acest lucru prin finanțarea stocurilor: primiți bani pe marfa din depozit, ca să nu fiți obligat să vindeți la recoltă, și rambursați când vindeți. Are sens doar dacă prețul viitor acoperă depozitarea, dobânda și pierderile.",
+      "factors": [
+        "unde este marfa și cum este păstrată",
+        "costul depozitării pe tonă și pe lună",
+        "un preț minim și o dată-limită de vânzare"
+      ],
+      "seo": {
+        "title": "Finanțare pe stocul de cereale",
+        "description": "Cum puteți obține bani pe cerealele din depozit, ca să vindeți mai târziu, și când merită să amânați vânzarea."
+      }
+    }
+  }
+}

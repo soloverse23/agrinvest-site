@@ -8,6 +8,9 @@
  *
  * Unlike products, it creates what is missing. It never sets a review status: a new document is
  * a `draft` for the lawyer, however good the file is.
+ *
+ * Question text proposed to staff (`propose.ts`) is never overwritten: once a question carries
+ * it, the file's older version is not written back.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -27,6 +30,7 @@ import {
   guideFile,
   hubFile,
   productFile,
+  proposedQuestionFile,
   questionFile,
   type GuideFile,
   type HubFile,
@@ -35,8 +39,8 @@ import {
 } from './schema'
 
 const context = { skipChildren: true }
-const locales = ['ro', 'en'] as const
-type Loc = (typeof locales)[number]
+export const locales = ['ro', 'en'] as const
+export type Loc = (typeof locales)[number]
 type Obj = Record<string, unknown>
 type Ledger = { groups?: Record<string, string> }
 type Collection = 'finance-products' | 'guides' | 'finance-questions'
@@ -84,7 +88,7 @@ const md = (markdown: string) => richView(rt(markdown))
 
 // ───────────────────────── reading the files ─────────────────────────
 
-function readDir<S extends z.ZodType>(dir: string, schema: S): z.infer<S>[] {
+export function readDir<S extends z.ZodType>(dir: string, schema: S): z.infer<S>[] {
   if (!existsSync(dir)) return []
   return readdirSync(dir)
     .filter((f) => f.endsWith('.json'))
@@ -247,7 +251,7 @@ function guideFileView(file: GuideFile): Views {
   }
 }
 
-function questionDocView(doc: Obj, names: Names): Views {
+export function questionDocView(doc: Obj, names: Names): Views {
   const seo = (doc.seo ?? {}) as Obj
   const text = (l: Loc) => ({
     title: at(doc.title, l),
@@ -275,11 +279,15 @@ function questionDocView(doc: Obj, names: Names): Views {
   }
 }
 
+type QuestionText = QuestionFile['text'][Loc]
+
+export const questionTextView = (t: QuestionText) => ({
+  ...t,
+  practice: t.practice ? md(t.practice) : undefined,
+})
+
 function questionFileView(file: QuestionFile): Views {
-  const text = (l: Loc) => {
-    const t = file.text[l]
-    return { ...t, practice: t.practice ? md(t.practice) : undefined }
-  }
+  const text = (l: Loc) => questionTextView(file.text[l])
   return {
     'text.ro': text('ro'),
     'text.en': text('en'),
@@ -329,8 +337,7 @@ const guideTextData = (file: GuideFile, l: Loc) => {
   }
 }
 
-const questionTextData = (file: QuestionFile, l: Loc) => {
-  const t = file.text[l]
+export const questionTextData = (t: QuestionText) => {
   return {
     title: t.title,
     slug: t.slug,
@@ -345,7 +352,14 @@ const questionTextData = (file: QuestionFile, l: Loc) => {
 // ───────────────────────── one document ─────────────────────────
 
 /** Keeps a group only when the file may overwrite it. */
-function decide(wanted: Views, current: Views | null, ledger: Ledger, report: DocReport) {
+function decide(
+  wanted: Views,
+  current: Views | null,
+  ledger: Ledger,
+  report: DocReport,
+  /** Per group, the hash of the text proposed to staff: newer than the file, so it stays. */
+  proposed: Record<string, string> = {},
+) {
   const next: Record<string, string> = { ...ledger.groups }
   const write = new Set<string>()
   for (const group of Object.keys(wanted)) {
@@ -356,7 +370,8 @@ function decide(wanted: Views, current: Views | null, ledger: Ledger, report: Do
       continue
     }
     const now = hashOf(current[group])
-    if (now === hash) next[group] = hash
+    // The ledger records the file's version, so this text is never taken for an untouched one.
+    if (now === hash || now === proposed[group]) next[group] = hash
     else if (now === ledger.groups?.[group] || prune(current[group]) === undefined) {
       write.add(group)
       next[group] = hash
@@ -374,6 +389,7 @@ type Spec<F> = {
   data: Obj
   links: () => Obj
   view: (doc: Obj) => Views
+  proposed?: Record<string, string>
   log: (s: string) => void
 }
 
@@ -406,7 +422,8 @@ async function applyDoc<F>(payload: Payload, spec: Spec<F>): Promise<DocReport> 
   const report: DocReport = { key: file.key, created: false, written: [], conflicts: [] }
   const doc = await findByKey(payload, collection, file.key)
   const ledger = (doc?.enrichment ?? {}) as Ledger
-  const { next, write } = decide(wanted, doc ? spec.view(doc) : null, ledger, report)
+  const current = doc ? spec.view(doc) : null
+  const { next, write } = decide(wanted, current, ledger, report, spec.proposed)
   for (const group of report.conflicts)
     spec.log(`  ${file.key}: "${group}" was edited in the admin, left as it is`)
   const changes = write.size > 0 || canon(next) !== canon(ledger.groups ?? {})
@@ -644,6 +661,17 @@ export async function applyFinance(
   const products = readDir(resolve(dir, 'products'), productFile)
   const guides = readDir(resolve(dir, 'guides'), guideFile)
   const questions = readDir(resolve(dir, 'questions'), questionFile)
+  const proposals = new Map(
+    readDir(resolve(dir, 'proposed-questions'), proposedQuestionFile).map((p) => [
+      p.key,
+      Object.fromEntries(
+        locales.flatMap((l) => {
+          const t = p.text[l]
+          return t ? [[`text.${l}`, hashOf(questionTextView(t))]] : []
+        }),
+      ),
+    ]),
+  )
 
   // Two passes: documents first, because relations may point at any of them.
   const place = async (withLinks: boolean) => {
@@ -710,7 +738,7 @@ export async function applyFinance(
           collection: 'finance-questions',
           file,
           wanted: withLinks ? wanted : withoutLinks(wanted),
-          textData: (l) => questionTextData(file, l),
+          textData: (l) => questionTextData(file.text[l]),
           data: { topic: file.topic, order: file.order, popular: file.popular, product },
           links: () => ({
             guide: file.guide ? idsOf([file.guide], known.guides, 'guide')[0] : null,
@@ -718,6 +746,7 @@ export async function applyFinance(
             sources: file.sources,
           }),
           view: (doc) => questionDocView(doc, names),
+          proposed: proposals.get(file.key),
           log,
         }),
       )

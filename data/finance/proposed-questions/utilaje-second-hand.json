@@ -1,0 +1,19 @@
+{
+  "key": "utilaje-second-hand",
+  "text": {
+    "ro": {
+      "title": "Finanțați utilaje agricole second-hand?",
+      "slug": "credit-utilaje-second-hand",
+      "answer": "Se poate discuta, pentru fiecare utilaj în parte. Contează starea, vechimea și prețul lui. La second-hand, creditul este de regulă mai flexibil decât leasingul, unde opțiunile sunt mai puține și avansul mai mare.",
+      "factors": [
+        "vechimea, starea și prețul utilajului",
+        "de la cine cumpărați: dealer, firmă sau persoană, din țară sau din străinătate",
+        "dacă utilajul devine garanție"
+      ],
+      "seo": {
+        "title": "Credit pentru utilaje agricole second-hand",
+        "description": "Finanțare pentru tractoare și combine second-hand: ce contează și de ce creditul e adesea mai flexibil decât leasingul."
+      }
+    }
+  }
+}

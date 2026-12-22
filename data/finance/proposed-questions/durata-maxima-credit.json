@@ -1,0 +1,20 @@
+{
+  "key": "durata-maxima-credit",
+  "text": {
+    "ro": {
+      "title": "Pe ce perioadă pot contracta un credit agricol?",
+      "slug": "durata-credit-agricol",
+      "answer": "Creditul de producție acoperă de regulă un an agricol. Durata poate ajunge însă {{F5.term}}. Perioada potrivită pornește de la cât poate plăti ferma într-un an slab, nu într-unul bun.",
+      "factors": [
+        "ce finanțați: un sezon sau o investiție",
+        "câți ani veți folosi investiția",
+        "cât poate plăti ferma pe an",
+        "garanțiile"
+      ],
+      "seo": {
+        "title": "Pe ce perioadă puteți contracta un credit agricol",
+        "description": "De la un sezon la 10 ani: cât poate dura un credit agricol la Agrinvest Credit IFN și cum alegeți perioada potrivită."
+      }
+    }
+  }
+}

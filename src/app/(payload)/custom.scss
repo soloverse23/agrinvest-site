@@ -1265,3 +1265,101 @@ html[data-panel='simple'] {
     font-weight: 600;
   }
 }
+
+/* ---------- Drafts ---------- */
+.panel-drafts {
+  scroll-margin-top: 5rem;
+  margin-bottom: 2.75rem;
+  padding: 1.5rem 1.75rem;
+  border: 1px solid var(--panel-line);
+  border-radius: 1.25rem;
+  background: var(--panel-raised);
+  h1,
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0;
+    font-size: 1.5rem;
+  }
+  h3 {
+    margin: 1.25rem 0 0.25rem;
+    font-size: 1.05rem;
+  }
+}
+.panel-drafts > div {
+  margin-top: 1.75rem;
+  scroll-margin-top: 5rem;
+}
+.panel-drafts__intro {
+  margin: 0.35rem 0 0.5rem;
+  color: var(--panel-muted);
+}
+.panel-drafts__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.panel-drafts__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--panel-line);
+}
+.panel-drafts__main {
+  display: flex;
+  flex: 1 1 18rem;
+  flex-direction: column;
+  min-width: 0;
+}
+.panel-drafts__title {
+  color: var(--panel-ink);
+  font-weight: 600;
+}
+.panel-drafts__meta {
+  color: var(--panel-muted);
+  font-size: 0.8125rem;
+}
+.panel-drafts__more {
+  margin-top: 1.5rem;
+  summary {
+    cursor: pointer;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+}
+.panel-drafts__pages {
+  display: flex;
+  gap: 1.5rem;
+  margin: 1.5rem 0 0;
+}
+.panel-nav__link .panel-card__count {
+  margin-left: auto;
+}
+
+/* "Previzualizare": the edit screen and the "Ciorne" list. */
+.panel-preview {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+.panel-preview__note {
+  color: var(--panel-muted);
+  font-size: 0.8125rem;
+}
+.panel-preview__link {
+  flex: none;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid var(--panel-accent);
+  border-radius: var(--style-radius-s);
+  color: var(--panel-accent);
+  font-weight: 600;
+  text-decoration: none;
+  &:hover {
+    background: var(--panel-accent-soft);
+  }
+}

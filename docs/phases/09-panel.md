@@ -108,3 +108,10 @@ Built 2026-12-22. The finance edit screens show a department the texts it writes
 - **„Renunță la modificări”** (the admin still has it) reads the published document in one language and saves it back. Saving starts from the newest draft, so the other language's draft text goes public.
 - **The published version is pruned** after `maxPerDoc` draft saves (20, pages 50).
 - **The recorded videos** in `public/panel/` still show the older forms.
+
+## Drafts and preview
+
+- **"Ciorne"** (menu, a block on the first page and `/admin/ciorne`): documents whose newest version is an unpublished draft, in every collection with drafts, limited to what the account may edit (`update` access, `src/lib/panel/access.ts`; reading is wider). Two groups: changes to documents that have a public version, then never published or taken off. Code: `src/lib/panel/drafts.ts`.
+- **Who saved**: the admin sees the name from the activity log. A department sees only "dumneavoastră", "alt cont" or "necunoscut": `ownSave` is the one read of the log made for them, and it returns no name. Only an entry written after the newest version counts, so a save with no log entry (a script, or nothing changed) is "necunoscut".
+- **"Previzualizare"**: pages, finance products, finance questions, finance guides and the page about the IFN. It shows the last saved version. `/next/preview?collection&id&locale` computes the address on the server. Every render checks draft mode, a live staff session and the right to edit that document (`src/lib/preview/draft.ts`); otherwise the published page or a 404 is shown. Drafts never pass through `unstable_cache`.
+- **Not covered**: articles, news and market notes, the simulator and application texts, shop products, categories, brands, active ingredients, crops and bases. Lists, breadcrumbs of other pages, related links and menus on a previewed page show published content.

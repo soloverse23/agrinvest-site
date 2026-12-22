@@ -22,6 +22,7 @@ import {
 
 import { sectionIcon } from '@/lib/panel/nav'
 
+import { DraftsBlock } from './DraftsBlock'
 import { PageFinder } from './PageFinder'
 import { PanelGuide } from './PanelGuide'
 import { SectionIcon } from './PanelIcons'
@@ -159,6 +160,7 @@ export async function PanelDashboard(props: AdminViewServerProps) {
         <p className="panel__notice">{text.noRole[lang]}</p>
       ) : (
         <>
+          <DraftsBlock req={req} lang={lang} />
           <PanelGuide lang={lang} roles={roles} />
           {blocks.map(({ role, sections }) =>
             sections.length === 0 ? null : (

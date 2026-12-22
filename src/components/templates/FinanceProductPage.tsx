@@ -22,6 +22,7 @@ import { FactText, resolveFacts } from '@/components/FactText'
 import { FinanceConsultant } from '@/components/FinanceConsultant'
 import { FinanceNav } from '@/components/FinanceNav'
 import { JsonLd } from '@/components/JsonLd'
+import { PreviewBar } from '@/components/PreviewBar'
 import { Crumbs } from '@/components/PageParts'
 import { Prose } from '@/components/RenderBlocks'
 import { SiteShell } from '@/components/SiteShell'
@@ -37,17 +38,13 @@ import {
 } from '@/i18n/routes'
 import { ui } from '@/i18n/ui'
 import { getFigures, getSeoDefaults, type Figures } from '@/lib/content/globals'
-import {
-  getFinanceProduct,
-  listFinanceProducts,
-  listQuestions,
-  productAlternates,
-} from '@/lib/content/finance'
+import { listFinanceProducts, listQuestions, productAlternates } from '@/lib/content/finance'
 import { calendarRows } from '@/lib/finance/calendar'
 import { byFinanceOrder, groupFor } from '@/lib/finance/groups'
 import { needOfProduct, needs } from '@/lib/finance/needs'
 import { borrowerLabels, guaranteeLabels, type BorrowerKind } from '@/lib/finance/options'
 import { formatDate } from '@/lib/format'
+import { productForView } from '@/lib/preview/finance'
 import { breadcrumbs, loanOrCredit, webPage } from '@/lib/schema'
 import { buildMetadata } from '@/lib/seo/metadata'
 import type { FinanceProduct } from '@/payload-types'
@@ -62,12 +59,12 @@ import type { FinanceProduct } from '@/payload-types'
 const parentOf = (p: FinanceProduct) => (typeof p.parent === 'object' ? p.parent : null)
 
 async function resolve(locale: Locale, slug: string, parentSlug?: string) {
-  const product = await getFinanceProduct(slug, locale)
+  const { doc: product, preview } = await productForView(slug, locale)
   if (!product) return null
   const parent = parentOf(product)
   // A nested page lives only under its parent, and a top-level page only at the top.
   if ((parent?.slug ?? undefined) !== parentSlug) return null
-  return { product, parent }
+  return { product, parent, preview }
 }
 
 export const topProductParams = async (locale: Locale) =>
@@ -85,7 +82,7 @@ export async function financeProductMetadata(
 ): Promise<Metadata> {
   const found = await resolve(locale, slug, parentSlug)
   if (!found) return {}
-  const { product } = found
+  const { product, preview } = found
   const seo = await getSeoDefaults(locale)
   return buildMetadata({
     locale,
@@ -95,7 +92,7 @@ export async function financeProductMetadata(
     siteName: seo.siteName,
     description: product.seo?.description ?? '',
     image: product.seo?.image ?? seo.ogImage,
-    noindex: product.seo?.noindex,
+    noindex: Boolean(preview) || product.seo?.noindex,
     alternates: await productAlternates(product.id),
   })
 }
@@ -150,7 +147,7 @@ export async function FinanceProductPage({
 }) {
   const found = await resolve(locale, slug, parentSlug)
   if (!found) notFound()
-  const { product, parent } = found
+  const { product, parent, preview } = found
   const t = financeUi[locale]
   const g = financeGuideUi[locale]
   const c = g.credit
@@ -233,8 +230,12 @@ export async function FinanceProductPage({
   ]
   const approved = product.review?.legalStatus === 'legal-approved'
 
+  const published = await productAlternates(product.id)
+  // A draft never published, or with a new address, has only the address being shown.
+  const alternates = preview?.draft ? { ...published, [locale]: url } : published
+
   return (
-    <SiteShell locale={locale} alternates={await productAlternates(product.id)}>
+    <SiteShell locale={locale} alternates={alternates}>
       <JsonLd
         data={[
           webPage({
@@ -440,6 +441,7 @@ export async function FinanceProductPage({
         credit={key}
         creditSlug={product.slug as string}
       />
+      {preview && <PreviewBar locale={locale} collection="finance-products" {...preview} />}
     </SiteShell>
   )
 }

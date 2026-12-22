@@ -9,6 +9,7 @@ import { adminForm } from '@/fields/staff'
 import { localeOf } from '@/i18n/config'
 import { articlePath, newsArticlePath } from '@/i18n/routes'
 import { pillarByKey, pillarOptions } from '@/lib/articles/pillars'
+import { canPreview, previewHref } from '@/lib/preview/collections'
 import { revalidate, tags } from '@/lib/revalidate'
 import { pingIndexNow } from '@/lib/seo/indexnow'
 import { slugify } from '@/lib/slugify'
@@ -52,6 +53,9 @@ export const Guides: CollectionConfig = {
       'Ghiduri, știri Agrinvest, note de piață și ghiduri de finanțare. Codurile dintre acolade, de exemplu {{F4.money}}, se completează automat: vă rugăm să nu le modificați.',
       'Guides, Agrinvest news, market notes and finance guides. Codes in braces, such as {{F4.money}}, are filled in automatically: please do not change them.',
     ),
+    preview: (doc, { locale }) =>
+      canPreview('guides', doc) ? previewHref('guides', doc.id, locale) : null,
+    components: { edit: { PreviewButton: '@/components/admin/panel/PreviewLink#PreviewLink' } },
   },
   labels: {
     singular: label('Articol', 'Article'),

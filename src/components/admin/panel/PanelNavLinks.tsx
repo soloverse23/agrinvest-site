@@ -26,10 +26,12 @@ const OPEN_FROM = 1024
 export function PanelNavLinks({
   home,
   guide,
+  drafts,
   groups,
 }: {
   home: NavLink
   guide: NavLink
+  drafts?: NavLink & { count: React.ReactNode }
   groups: NavGroupView[]
 }) {
   const pathname = usePathname()
@@ -57,6 +59,19 @@ export function PanelNavLinks({
             <span>{home.label}</span>
           </Link>
         </li>
+        {drafts && (
+          <li>
+            <Link
+              className={`panel-nav__link${active(drafts.href) ? ' is-active' : ''}`}
+              href={drafts.href}
+              aria-current={active(drafts.href) ? 'page' : undefined}
+            >
+              <SectionIcon name="file" />
+              <span>{drafts.label}</span>
+              {drafts.count}
+            </Link>
+          </li>
+        )}
         <li>
           <Link className="panel-nav__link" href={guide.href}>
             <SectionIcon name="help" />

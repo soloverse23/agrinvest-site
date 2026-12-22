@@ -103,6 +103,8 @@ export default buildConfig({
       views: {
         // The admin's activity log: sign-ins and who changed what (`AuditView`).
         journal: { Component: '@/components/admin/panel/AuditView#AuditView', path: '/jurnal' },
+        // "Ciorne": the unpublished drafts the account may edit (`src/lib/panel/drafts.ts`).
+        drafts: { Component: '@/components/admin/panel/DraftsView#DraftsView', path: '/ciorne' },
         // One screen per department: the page finder and its own sections (Phase 9).
         dashboard: { Component: '@/components/admin/panel/PanelDashboard#PanelDashboard' },
       },

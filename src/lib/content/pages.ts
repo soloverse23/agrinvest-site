@@ -1,6 +1,7 @@
 import { unstable_cache } from 'next/cache'
 
 import { isLocale, localePath, locales, type Locale } from '@/i18n/config'
+import { viewOf } from '@/lib/preview/draft'
 import { tags } from '@/lib/revalidate'
 import type { Page } from '@/payload-types'
 
@@ -60,7 +61,8 @@ export const listPages = unstable_cache(
   { tags: [tags.pages] },
 )
 
-async function findPage(path: string, locale: Locale, draft: boolean): Promise<Page | null> {
+/** Published pages only: a draft is read only by `src/lib/preview/draft.ts`. */
+async function findPage(path: string, locale: Locale): Promise<Page | null> {
   const payload = await payloadClient()
   const { docs } = await payload.find({
     collection: 'pages',
@@ -68,31 +70,53 @@ async function findPage(path: string, locale: Locale, draft: boolean): Promise<P
     locale,
     depth: 2,
     limit: 1,
-    draft,
-    // Drafts are only requested from preview mode, after the staff session is checked.
-    overrideAccess: draft,
+    overrideAccess: false,
   })
   const doc = docs[0]
   return doc && languagesOf(doc).includes(locale) ? doc : null
 }
 
-const findPublishedPage = unstable_cache(
-  (path: string, locale: Locale) => findPage(path, locale, false),
-  [`pages:by-path:${epoch}`],
-  { tags: [tags.pages] },
-)
+const findPublishedPage = unstable_cache(findPage, [`pages:by-path:${epoch}`], {
+  tags: [tags.pages],
+})
 
-/** The page at a locale-relative path (`/depozitare/uscare`), or null. */
+/** A page's public addresses; one never published has only the address being shown. */
+async function alternatesFor(id: number, path: string, locale: Locale): Promise<Alternates> {
+  const summary = (await listPages()).find((p) => p.id === id)
+  return { ...(summary ? alternatesOf(summary) : {}), [locale]: localePath(path, locale) }
+}
+
+/** The published page at a locale-relative path (`/depozitare/uscare`), or null. */
 export async function getPage(
   path: string,
   locale: Locale,
-  draft = false,
 ): Promise<{ page: Page; alternates: Alternates } | null> {
-  const page = draft ? await findPage(path, locale, true) : await findPublishedPage(path, locale)
+  const page = await findPublishedPage(path, locale)
   if (!page) return null
-  const summary = (await listPages()).find((p) => p.id === page.id)
-  const alternates = summary ? alternatesOf(summary) : { [locale]: localePath(path, locale) }
-  return { page, alternates }
+  return { page, alternates: await alternatesFor(page.id, path, locale) }
+}
+
+/**
+ * The page a route shows: for a staff account previewing it, the saved draft; for everyone
+ * else the published page. `preview` is set only in the first case or when such an account
+ * views a page with no pending draft.
+ */
+export async function getPageForView(
+  path: string,
+  locale: Locale,
+): Promise<{
+  page: Page
+  alternates: Alternates
+  preview?: { id: number; draft: boolean }
+} | null> {
+  const { doc, preview } = await viewOf<Page>(
+    'pages',
+    { 'version.path': { equals: path } },
+    locale,
+    () => findPublishedPage(path, locale),
+  )
+  if (!doc || (preview?.draft && !languagesOf(doc).includes(locale))) return null
+  return { page: doc, alternates: await alternatesFor(doc.id, path, locale), preview }
 }
 
 /** Static params for the catch-all route: every published page in every language it has. */

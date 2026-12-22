@@ -15,6 +15,7 @@ import {
   guaranteeLabels,
   optionsOf,
 } from '@/lib/finance/options'
+import { canPreview, previewHref } from '@/lib/preview/collections'
 import { revalidate, tags } from '@/lib/revalidate'
 import { adminOnly, creators, editors, hiddenUnlessOwner } from '@/access/departments'
 
@@ -57,6 +58,9 @@ export const FinanceProducts: CollectionConfig = {
     defaultColumns: ['title', 'review.legalStatus', '_status', 'updatedAt'],
     listSearchableFields: ['title', 'answer'],
     description: factKeyHint,
+    preview: (doc, { locale }) =>
+      canPreview('finance-products', doc) ? previewHref('finance-products', doc.id, locale) : null,
+    components: { edit: { PreviewButton: '@/components/admin/panel/PreviewLink#PreviewLink' } },
   },
   access: {
     read: publishedOrStaff,

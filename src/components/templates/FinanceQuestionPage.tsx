@@ -15,6 +15,7 @@ import { FactText, schemaFaq } from '@/components/FactText'
 import { FinanceConsultant } from '@/components/FinanceConsultant'
 import { FinanceNav } from '@/components/FinanceNav'
 import { JsonLd } from '@/components/JsonLd'
+import { PreviewBar } from '@/components/PreviewBar'
 import { PageTitle } from '@/components/PageParts'
 import { Prose } from '@/components/RenderBlocks'
 import { SiteShell } from '@/components/SiteShell'
@@ -29,16 +30,12 @@ import {
   questionPath,
 } from '@/i18n/routes'
 import { ui } from '@/i18n/ui'
-import {
-  getQuestion,
-  listFinanceProducts,
-  listQuestions,
-  questionAlternates,
-} from '@/lib/content/finance'
+import { listFinanceProducts, listQuestions, questionAlternates } from '@/lib/content/finance'
 import { getFigures, getSeoDefaults } from '@/lib/content/globals'
 import { needOfProduct } from '@/lib/finance/needs'
 import { questionTopicLabels } from '@/lib/finance/topics'
 import { formatDate } from '@/lib/format'
+import { questionForView } from '@/lib/preview/finance'
 import { breadcrumbs, faqPage, webPage } from '@/lib/schema'
 import { buildMetadata } from '@/lib/seo/metadata'
 
@@ -51,7 +48,7 @@ export const questionParams = async (locale: Locale) =>
   (await listQuestions(locale)).map((q) => ({ slug: q.slug }))
 
 export async function questionMetadata(locale: Locale, slug: string): Promise<Metadata> {
-  const q = await getQuestion(slug, locale)
+  const { doc: q, preview } = await questionForView(slug, locale)
   if (!q) return {}
   const seo = await getSeoDefaults(locale)
   return buildMetadata({
@@ -62,13 +59,13 @@ export async function questionMetadata(locale: Locale, slug: string): Promise<Me
     siteName: seo.siteName,
     description: q.seo?.description || q.answer,
     image: q.seo?.image ?? seo.ogImage,
-    noindex: q.seo?.noindex,
+    noindex: Boolean(preview) || q.seo?.noindex,
     alternates: await questionAlternates(q.id),
   })
 }
 
 export async function FinanceQuestionPage({ locale, slug }: { locale: Locale; slug: string }) {
-  const q = await getQuestion(slug, locale)
+  const { doc: q, preview } = await questionForView(slug, locale)
   if (!q) notFound()
   const t = financeUi[locale]
   const g = financeGuideUi[locale]
@@ -100,8 +97,11 @@ export async function FinanceQuestionPage({ locale, slug }: { locale: Locale; sl
   const apply = financeRoutePath('apply', locale)
   const faq = schemaFaq([{ question: q.title, answer: q.answer }], figures)
 
+  const published = await questionAlternates(q.id)
+  const alternates = preview?.draft ? { ...published, [locale]: url } : published
+
   return (
-    <SiteShell locale={locale} alternates={await questionAlternates(q.id)}>
+    <SiteShell locale={locale} alternates={alternates}>
       <JsonLd
         data={[
           webPage({ url, name: q.seo?.title || q.title, locale, dateModified: q.updatedAt }),
@@ -114,7 +114,7 @@ export async function FinanceQuestionPage({ locale, slug }: { locale: Locale; sl
         title={q.title}
         updatedAt={q.updatedAt}
         crumbs={crumbs}
-        kicker={questionTopicLabels[q.topic][locale]}
+        kicker={questionTopicLabels[q.topic]?.[locale]}
       />
       <FinanceNav locale={locale} current="questions" need={need} />
       <div className="mx-auto mt-10 grid max-w-page gap-12 px-4 md:mt-14 md:px-8 lg:grid-cols-12 lg:gap-14">
@@ -216,6 +216,7 @@ export async function FinanceQuestionPage({ locale, slug }: { locale: Locale; sl
         credit={creditKey ?? undefined}
         creditSlug={credit?.slug}
       />
+      {preview && <PreviewBar locale={locale} collection="finance-questions" {...preview} />}
     </SiteShell>
   )
 }

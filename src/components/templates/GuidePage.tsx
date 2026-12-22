@@ -14,6 +14,7 @@ import { schemaFaq } from '@/components/FactText'
 import { FinanceConsultant } from '@/components/FinanceConsultant'
 import { FinanceNav } from '@/components/FinanceNav'
 import { JsonLd } from '@/components/JsonLd'
+import { PreviewBar } from '@/components/PreviewBar'
 import { Faq, PageTitle } from '@/components/PageParts'
 import { headingsOf, Prose } from '@/components/RenderBlocks'
 import { SiteShell } from '@/components/SiteShell'
@@ -29,10 +30,11 @@ import {
 } from '@/i18n/routes'
 import { ui } from '@/i18n/ui'
 import { getFigures, getSeoDefaults } from '@/lib/content/globals'
-import { getGuide, guideAlternates, listGuides, listQuestions } from '@/lib/content/finance'
+import { guideAlternates, listGuides, listQuestions } from '@/lib/content/finance'
 import { needOfProduct } from '@/lib/finance/needs'
 import { formatDate } from '@/lib/format'
 import { article, breadcrumbs, definedTermSet, faqPage } from '@/lib/schema'
+import { guideForView } from '@/lib/preview/finance'
 import { buildMetadata } from '@/lib/seo/metadata'
 import type { Guide, Person } from '@/payload-types'
 
@@ -41,7 +43,7 @@ export const guideParams = async (locale: Locale) =>
   (await listGuides(locale)).map((g) => ({ slug: g.slug }))
 
 export async function guideMetadata(locale: Locale, slug: string): Promise<Metadata> {
-  const guide = await getGuide(slug, locale)
+  const { doc: guide, preview } = await guideForView(slug, locale)
   if (!guide) return {}
   const seo = await getSeoDefaults(locale)
   return buildMetadata({
@@ -52,7 +54,7 @@ export async function guideMetadata(locale: Locale, slug: string): Promise<Metad
     siteName: seo.siteName,
     description: guide.seo?.description || guide.summary,
     image: guide.seo?.image ?? seo.ogImage,
-    noindex: guide.seo?.noindex,
+    noindex: Boolean(preview) || guide.seo?.noindex,
     alternates: await guideAlternates(guide.id),
   })
 }
@@ -62,7 +64,7 @@ const guidesOf = (list: Guide['relatedGuides']) =>
   (list ?? []).flatMap((g) => (typeof g === 'object' ? [g] : []))
 
 export async function GuidePage({ locale, slug }: { locale: Locale; slug: string }) {
-  const guide = await getGuide(slug, locale)
+  const { doc: guide, preview } = await guideForView(slug, locale)
   if (!guide) notFound()
   const t = financeUi[locale]
   const g = financeGuideUi[locale]
@@ -86,8 +88,11 @@ export async function GuidePage({ locale, slug }: { locale: Locale; slug: string
   const faq = schemaFaq(guide.faq, figures)
   const sources = guide.sources ?? []
 
+  const published = await guideAlternates(guide.id)
+  const alternates = preview?.draft ? { ...published, [locale]: url } : published
+
   return (
-    <SiteShell locale={locale} alternates={await guideAlternates(guide.id)}>
+    <SiteShell locale={locale} alternates={alternates}>
       <JsonLd
         data={[
           article({
@@ -217,6 +222,7 @@ export async function GuidePage({ locale, slug }: { locale: Locale; slug: string
         />
       </div>
       <FinanceConsultant locale={locale} sourcePath={url} need={need} />
+      {preview && <PreviewBar locale={locale} collection="guides" {...preview} />}
     </SiteShell>
   )
 }

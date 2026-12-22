@@ -138,6 +138,23 @@ const steps: { title: L; text: L }[] = [
 
 const faq: { q: L; a: L }[] = [
   {
+    q: { ro: 'Unde sunt ciornele mele?', en: 'Where are my drafts?' },
+    a: {
+      ro: 'La „Ciorne”, în meniul din stânga și sus pe prima pagină. Întâi sunt modificările nepublicate la pagini de pe site, apoi ce nu a fost publicat încă.',
+      en: 'Under “Drafts”, in the left menu and near the top of the first page. Unpublished changes to pages on the site come first, then what was never published.',
+    },
+  },
+  {
+    q: {
+      ro: 'Cum văd pagina înainte de publicare?',
+      en: 'How do I see the page before publishing?',
+    },
+    a: {
+      ro: 'Salvați mai întâi ciorna, apoi apăsați „Previzualizare” (sus, în ecranul de editare, sau în lista „Ciorne”). Există la pagini, produse de finanțare, întrebări și ghiduri de finanțare. Pagina arată ultima ciornă salvată, doar pentru conturile din panou care pot edita textul.',
+      en: 'Save the draft first, then press “Preview” (top of the edit screen, or in the “Drafts” list). Pages, finance products, questions and finance guides have it. The page shows the last saved draft, and only to a signed-in account that may edit it.',
+    },
+  },
+  {
     q: { ro: 'Am greșit. Cum revin?', en: 'I made a mistake. How do I go back?' },
     a: {
       ro: 'Dacă ai salvat doar o ciornă, corectează textul și salvează din nou; pe site nu s-a schimbat nimic. Dacă vrei un text mai vechi, deschide fila „Versiuni” ca să-l vezi și cere administratorului să-l readucă.',

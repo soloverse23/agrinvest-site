@@ -11,6 +11,7 @@ import { faq, seoTab, slug } from '@/fields'
 import { enrichmentLedger } from '@/fields/shop'
 import { adminForm, departmentAccount } from '@/fields/staff'
 import { localePath, locales, type Locale } from '@/i18n/config'
+import { canPreview, previewHref } from '@/lib/preview/collections'
 import { revalidate, tags } from '@/lib/revalidate'
 import { pingIndexNow } from '@/lib/seo/indexnow'
 import {
@@ -134,9 +135,8 @@ export const Pages: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'path', '_status', 'updatedAt'],
     preview: (doc, { locale }) =>
-      typeof doc?.path === 'string'
-        ? `/next/preview?path=${encodeURIComponent(doc.path)}&locale=${locale}`
-        : null,
+      canPreview('pages', doc) ? previewHref('pages', doc.id, locale) : null,
+    components: { edit: { PreviewButton: '@/components/admin/panel/PreviewLink#PreviewLink' } },
   },
   access: {
     read: publishedOrStaff,

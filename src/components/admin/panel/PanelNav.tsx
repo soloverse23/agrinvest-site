@@ -1,11 +1,12 @@
 import type { Payload, SanitizedPermissions, TypedUser } from 'payload'
 import type { I18nClient } from '@payloadcms/translations'
-import React from 'react'
+import React, { Suspense } from 'react'
 
 import { adminRequest, departments, sectionsFor } from '@/access/departments'
 import { panelNav, sectionIcon } from '@/lib/panel/nav'
 import { pick, type PanelLang } from '@/lib/panel/sections'
 
+import { DraftsNavCount } from './DraftsNavCount'
 import { PanelNavLinks, type NavGroupView } from './PanelNavLinks'
 
 type Props = {
@@ -18,6 +19,7 @@ type Props = {
 const text = {
   home: { ro: 'Acasă', en: 'Home' },
   guide: { ro: 'Ghidul panoului', en: 'Panel guide' },
+  drafts: { ro: 'Ciorne', en: 'Drafts' },
   technical: { ro: 'Tehnic (administrator)', en: 'Technical (admin)' },
   oversight: { ro: 'Administrare', en: 'Administration' },
   journal: { ro: 'Jurnal activitate', en: 'Activity log' },
@@ -48,6 +50,13 @@ export function PanelNav({ payload, user, i18n }: Props) {
   }
 
   const departmentsShown = sectionsFor(req)
+  // "Ciorne" for an account with at least one section that has drafts.
+  const hasDrafts = departmentsShown.some((role) =>
+    departments[role].sections.some(
+      (slug) =>
+        payload.collections[slug as keyof typeof payload.collections]?.config.versions?.drafts,
+    ),
+  )
   const groups: NavGroupView[] = []
   for (const role of departmentsShown) {
     for (const group of panelNav[role]) {
@@ -100,6 +109,19 @@ export function PanelNav({ payload, user, i18n }: Props) {
     <PanelNavLinks
       home={{ label: text.home[lang], href: adminRoute }}
       guide={{ label: text.guide[lang], href: `${adminRoute}#ghid` }}
+      drafts={
+        hasDrafts
+          ? {
+              label: text.drafts[lang],
+              href: `${adminRoute}/ciorne`,
+              count: (
+                <Suspense fallback={null}>
+                  <DraftsNavCount payload={payload} user={user ?? null} />
+                </Suspense>
+              ),
+            }
+          : undefined
+      }
       groups={groups}
     />
   )

@@ -6,6 +6,7 @@ import { factKeyHint, fileKey, financeGroup, review, sources } from '@/fields/fi
 import { enrichmentLedger } from '@/fields/shop'
 import { adminForm } from '@/fields/staff'
 import { questionTopicLabels, questionTopics } from '@/lib/finance/topics'
+import { canPreview, previewHref } from '@/lib/preview/collections'
 import { revalidate, tags } from '@/lib/revalidate'
 import { adminOnly, creators, editors, hiddenUnlessOwner } from '@/access/departments'
 
@@ -30,6 +31,11 @@ export const FinanceQuestions: CollectionConfig = {
     defaultColumns: ['title', 'product', 'review.legalStatus', '_status', 'updatedAt'],
     listSearchableFields: ['title', 'answer'],
     description: factKeyHint,
+    preview: (doc, { locale }) =>
+      canPreview('finance-questions', doc)
+        ? previewHref('finance-questions', doc.id, locale)
+        : null,
+    components: { edit: { PreviewButton: '@/components/admin/panel/PreviewLink#PreviewLink' } },
   },
   access: {
     read: publishedOrStaff,

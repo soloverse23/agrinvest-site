@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
 import type { Thing, WithContext } from 'schema-dts'
 
@@ -7,6 +6,7 @@ import { schemaFaq } from '@/components/FactText'
 import { CompanyServices, companyTitle } from '@/components/CompanyParts'
 import { Faq, PageTitle } from '@/components/PageParts'
 import { JsonLd } from '@/components/JsonLd'
+import { PreviewBar } from '@/components/PreviewBar'
 import { RenderBlocks } from '@/components/RenderBlocks'
 import { SiteShell } from '@/components/SiteShell'
 import { HomeCompany, HomeFinanceTools } from '@/components/HomeCompany'
@@ -20,7 +20,7 @@ import { marketTicker } from '@/lib/markets/ticker'
 import { isLocale, localePath, type Locale } from '@/i18n/config'
 import { ui } from '@/i18n/ui'
 import { getFigures, getSeoDefaults } from '@/lib/content/globals'
-import { getPage, pageParams, trailOf } from '@/lib/content/pages'
+import { getPageForView, pageParams, trailOf } from '@/lib/content/pages'
 import { buildMetadata } from '@/lib/seo/metadata'
 import { breadcrumbs, faqPage, organization, webPage, website } from '@/lib/schema'
 
@@ -37,16 +37,15 @@ export async function generateStaticParams({ params }: { params: { locale: strin
 async function resolve(props: Props) {
   const { locale, path = [] } = await props.params
   if (!isLocale(locale)) return null
-  const { isEnabled: draft } = await draftMode()
   const pagePath = `/${path.map(decodeURIComponent).join('/')}`
-  const found = await getPage(pagePath, locale, draft)
+  const found = await getPageForView(pagePath, locale)
   return found ? { ...found, locale, pagePath } : null
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const found = await resolve(props)
   if (!found) return {}
-  const { page, alternates, locale } = found
+  const { page, alternates, locale, preview } = found
   const seo = await getSeoDefaults(locale)
   return buildMetadata({
     locale,
@@ -56,7 +55,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     siteName: seo.siteName,
     description: page.seo?.description || page.summary || seo.description,
     image: page.seo?.image ?? seo.ogImage,
-    noindex: page.seo?.noindex,
+    noindex: Boolean(preview) || page.seo?.noindex,
     alternates,
   })
 }
@@ -64,7 +63,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function CmsPage(props: Props) {
   const found = await resolve(props)
   if (!found) notFound()
-  const { page, alternates, locale, pagePath } = found
+  const { page, alternates, locale, pagePath, preview } = found
   const url = localePath(pagePath, locale)
   const crumbs = trailOf(page, locale)
   const heroFirst = page.layout?.[0]?.blockType === 'hero'
@@ -133,6 +132,7 @@ export default async function CmsPage(props: Props) {
         </div>
       )}
       <Faq locale={locale} items={page.faq} />
+      {preview && <PreviewBar locale={locale} collection="pages" {...preview} />}
     </SiteShell>
   )
 }
@@ -143,7 +143,7 @@ async function PageJsonLd({
   url,
   crumbs,
 }: {
-  page: NonNullable<Awaited<ReturnType<typeof getPage>>>['page']
+  page: NonNullable<Awaited<ReturnType<typeof getPageForView>>>['page']
   locale: Locale
   url: string
   crumbs: { name: string; url: string }[]

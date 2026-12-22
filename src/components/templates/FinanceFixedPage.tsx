@@ -6,6 +6,7 @@ import { schemaFaq } from '@/components/FactText'
 import { FinanceConsultant } from '@/components/FinanceConsultant'
 import { FinanceNav } from '@/components/FinanceNav'
 import { JsonLd } from '@/components/JsonLd'
+import { PreviewBar } from '@/components/PreviewBar'
 import { Faq, PageTitle } from '@/components/PageParts'
 import { Prose } from '@/components/RenderBlocks'
 import { SiteShell } from '@/components/SiteShell'
@@ -18,6 +19,7 @@ import { getFinancePage } from '@/lib/content/finance'
 import { getFigures, getSeoDefaults } from '@/lib/content/globals'
 import { formatDate } from '@/lib/format'
 import { breadcrumbs, faqPage, webPage } from '@/lib/schema'
+import { guideForView } from '@/lib/preview/finance'
 import { buildMetadata } from '@/lib/seo/metadata'
 
 /** Fixed pages of the finance section, kept in Guides: about the IFN (the FAQ became questions). */
@@ -36,7 +38,12 @@ export async function financeFixedMetadata(
   route: TextRoute,
   noindex = false,
 ): Promise<Metadata> {
-  const page = await getFinancePage(financeRoutes[route][locale], locale)
+  const slug = financeRoutes[route][locale]
+  // Only "about the IFN" previews: the tools' texts are shown as published.
+  const { doc: page, preview } =
+    route === 'about'
+      ? await guideForView(slug, locale, 'pagina-finantare')
+      : { doc: await getFinancePage(slug, locale), preview: undefined }
   if (!page) return {}
   const seo = await getSeoDefaults(locale)
   return buildMetadata({
@@ -48,12 +55,13 @@ export async function financeFixedMetadata(
     description: page.seo?.description || page.summary,
     image: seo.ogImage,
     alternates: alternatesOf(route),
-    noindex,
+    noindex: Boolean(preview) || noindex,
   })
 }
 
 export async function FinanceFixedPage({ locale, route }: { locale: Locale; route: Route }) {
-  const page = await getFinancePage(financeRoutes[route][locale], locale)
+  const slug = financeRoutes[route][locale]
+  const { doc: page, preview } = await guideForView(slug, locale, 'pagina-finantare')
   if (!page) notFound()
   const t = financeUi[locale]
   const figures = await getFigures(locale)
@@ -113,6 +121,7 @@ export async function FinanceFixedPage({ locale, route }: { locale: Locale; rout
         </div>
       )}
       <FinanceConsultant locale={locale} sourcePath={url} />
+      {preview && <PreviewBar locale={locale} collection="guides" {...preview} />}
     </SiteShell>
   )
 }

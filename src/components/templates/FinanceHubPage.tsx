@@ -9,6 +9,7 @@ import { FinanceConsultant } from '@/components/FinanceConsultant'
 import { FinanceNav } from '@/components/FinanceNav'
 import { JsonLd } from '@/components/JsonLd'
 import { PageTitle } from '@/components/PageParts'
+import { PreviewBar } from '@/components/PreviewBar'
 import { SiteShell } from '@/components/SiteShell'
 import type { Locale } from '@/i18n/config'
 import { financeGuideUi } from '@/i18n/finance-guide'
@@ -16,7 +17,7 @@ import { financePath, financeProductPath, financeRoutePath, sections } from '@/i
 import { ui } from '@/i18n/ui'
 import { listFinanceProducts } from '@/lib/content/finance'
 import { getFigures, getSeoDefaults, type Figures } from '@/lib/content/globals'
-import { getPage } from '@/lib/content/pages'
+import { getPageForView } from '@/lib/content/pages'
 import { needs, otherCredits } from '@/lib/finance/needs'
 import { financeHeroPhoto, needPhotos } from '@/lib/finance/photos'
 import { breadcrumbs, itemList, webPage } from '@/lib/schema'
@@ -32,13 +33,13 @@ import { buildMetadata } from '@/lib/seo/metadata'
 const hubPath = (locale: Locale) => sections.finance[locale]
 
 async function load(locale: Locale) {
-  return getPage(hubPath(locale), locale)
+  return getPageForView(hubPath(locale), locale)
 }
 
 export async function financeHubMetadata(locale: Locale): Promise<Metadata> {
   const found = await load(locale)
   if (!found) return {}
-  const { page, alternates } = found
+  const { page, alternates, preview } = found
   const seo = await getSeoDefaults(locale)
   return buildMetadata({
     locale,
@@ -48,7 +49,7 @@ export async function financeHubMetadata(locale: Locale): Promise<Metadata> {
     siteName: seo.siteName,
     description: page.seo?.description || page.summary || seo.description,
     image: page.seo?.image ?? seo.ogImage,
-    noindex: page.seo?.noindex,
+    noindex: Boolean(preview) || page.seo?.noindex,
     alternates,
   })
 }
@@ -75,7 +76,7 @@ function trustFacts(figures: Figures, locale: Locale) {
 export async function FinanceHubPage({ locale }: { locale: Locale }) {
   const found = await load(locale)
   if (!found) notFound()
-  const { page, alternates } = found
+  const { page, alternates, preview } = found
   const t = financeGuideUi[locale]
   const [figures, products] = await Promise.all([getFigures(locale), listFinanceProducts(locale)])
   const url = financePath(locale)
@@ -191,6 +192,7 @@ export async function FinanceHubPage({ locale }: { locale: Locale }) {
         />
       </div>
       <FinanceConsultant locale={locale} sourcePath={url} />
+      {preview && <PreviewBar locale={locale} collection="pages" {...preview} />}
     </SiteShell>
   )
 }

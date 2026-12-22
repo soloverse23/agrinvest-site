@@ -20,18 +20,18 @@
     "ro": {
       "title": "Cum funcționează ratele după recoltă?",
       "slug": "rate-dupa-recolta",
-      "answer": "Ratele se pun atunci când ferma încasează banii pe recoltă, nu lunar: {{F5.instalments}}. Graficul se stabilește împreună cu tine, după culturile pe care le ai.",
+      "answer": "Ratele sunt programate în perioada în care ferma încasează banii pe recoltă, nu lunar: {{F5.instalments}}. Graficul se stabilește împreună cu dumneavoastră, în funcție de culturile pe care le aveți.",
       "factors": [
-        "ce culturi ai și când le vinzi",
-        "dacă vinzi la recoltă sau stochezi",
+        "ce culturi aveți și când le vindeți",
+        "dacă vindeți la recoltă sau stocați",
         "durata creditului",
-        "dacă ai și alte încasări, cum ar fi subvenția APIA"
+        "dacă aveți și alte încasări, cum ar fi subvenția APIA"
       ],
       "seo": {
         "title": "Credit agricol cu rate după recoltă",
-        "description": "Cum funcționează creditul cu rate după recolta de vară și de toamnă: când plătești, cât și cum se stabilește graficul."
+        "description": "Cum funcționează creditul cu rate după recolta de vară și de toamnă: când plătiți, cât și cum se stabilește graficul."
       },
-      "practice": "| Rata | Culturi | Perioadă |\n| --- | --- | --- |\n| după recolta de vară | orz, grâu, rapiță | iulie–august |\n| după recolta de toamnă | floarea-soarelui, porumb | octombrie–noiembrie |\n\nPoți vedea cum ar cădea ratele pe culturile tale în [simulator](/finantare/simulator)."
+      "practice": "| Rata | Culturi | Perioadă |\n| --- | --- | --- |\n| după recolta de vară | orz, grâu, rapiță | iulie–august |\n| după recolta de toamnă | floarea-soarelui, porumb | octombrie–noiembrie |\n\nPuteți vedea cum ar fi programate ratele în funcție de culturile dumneavoastră în [simulator](/finantare/simulator)."
     },
     "en": {
       "title": "How do instalments after harvest work?",

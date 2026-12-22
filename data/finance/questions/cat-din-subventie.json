@@ -31,15 +31,15 @@
     "ro": {
       "title": "Cât din subvenția APIA pot primi în avans prin credit?",
       "slug": "cat-din-subventie-avans-credit",
-      "answer": "Pe adeverința APIA, de regulă până la 90% din suma calculată. Produsele garantate de FGCR permit plafoane mai mari, calculate pe mai mulți ani de subvenție, iar la finanțarea Agrinvest pe subvenții limita anunțată este {{F11}}.",
+      "answer": "Pe adeverința APIA puteți primi de regulă până la 90% din suma calculată. Produsele garantate de FGCR permit plafoane mai mari, calculate pe mai mulți ani de subvenție, iar finanțarea Agrinvest pe subvenții poate ajunge, conform limitei anunțate, {{F11}}.",
       "factors": [
         "suma de pe adeverință",
         "produsul ales: pe adeverință, cu FGCR sau pe subvenție",
-        "dacă ai încasat deja avansul APIA"
+        "dacă ați încasat deja avansul APIA"
       ],
       "seo": {
-        "title": "Cât din subvenția APIA poți lua în avans",
-        "description": "De la 90% din adeverință la plafoanele FGCR de 3 sau 5 ori subvenția: cât poți lua în avans și de ce depinde."
+        "title": "Cât din subvenția APIA puteți primi în avans",
+        "description": "De la 90% din adeverință la plafoanele FGCR de 3 sau 5 ori subvenția: cât puteți primi în avans și de ce depinde."
       }
     },
     "en": {

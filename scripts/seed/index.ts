@@ -427,30 +427,13 @@ async function seedGlobals(payload: Payload) {
 const payload = await getPayload({ config })
 
 // Deploys seed only an empty database, so they never overwrite what staff have entered. Once
-// cloud storage exists they add the photos: stills go on the pages a single time, while no
-// still is uploaded yet, and products that have no photo get theirs.
+// cloud storage exists, products that have no photo get theirs. A deploy never seeds the pages
+// again: that replaced and published every seeded page whenever the stills were not in Media.
 if (process.env.SEED_ONLY_IF_EMPTY === 'true') {
   const { totalDocs } = await payload.count({ collection: 'pages' })
   if (totalDocs > 0) {
     console.log(`seed: skipped, the database already has ${totalDocs} pages`)
-    if (process.env.SEED_PHOTOS === 'true') {
-      const { totalDocs: stills } = await payload.count({
-        collection: 'media',
-        // `like`: storage may rename a file whose name is already taken.
-        where: { filename: { like: 'harvest-sunflower' } },
-      })
-      if (!stills) {
-        const found = await payload.find({ collection: 'people', pagination: false, depth: 0 })
-        const ids = Object.fromEntries(
-          people.flatMap((p) => {
-            const doc = found.docs.find((d) => d.name === p.name)
-            return doc ? [[p.key, doc.id]] : []
-          }),
-        )
-        await seedPages(payload, { people: ids, media: await seedMedia(payload) })
-      }
-      await attachProductPhotos(payload)
-    }
+    if (process.env.SEED_PHOTOS === 'true') await attachProductPhotos(payload)
     process.exit(0)
   }
 }

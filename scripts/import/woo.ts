@@ -11,6 +11,7 @@ import type { Payload } from 'payload'
 
 import { slugify } from '../../src/lib/slugify'
 import { rt } from '../seed/richtext'
+import { hasPendingDraft } from '../pending-draft'
 import { planProducts, type PlannedProduct } from './woo-plan'
 
 const context = { skipChildren: true }
@@ -129,6 +130,8 @@ export async function attachProductPhotos(payload: Payload) {
       depth: 0,
     })
     if (!docs[0] || docs[0].gallery?.length) continue
+    // Staff may be adding their own photos in a draft.
+    if (await hasPendingDraft(payload, 'products', docs[0].id)) continue
     const gallery = await photoOf(payload, p)
     if (!gallery.length) continue
     await payload.update({

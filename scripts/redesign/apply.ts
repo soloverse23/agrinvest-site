@@ -18,6 +18,7 @@ import type { Payload } from 'payload'
 
 import { canUploadPhotos } from '../import/woo'
 import { keepUrl } from '../finance/corrections'
+import { hasPendingDraft } from '../pending-draft'
 import { homeFaqFor, homeLayout, posterKey } from '../seed/home'
 import { assignCovers, findUploads, stillFocus, uploadCovers, uploadPosters } from '../seed/media'
 import { applyHarvestOrder } from '../site/harvest-order'
@@ -238,6 +239,11 @@ async function applyHome(payload: Payload, media: Record<string, number>, log: L
     if (!page) continue
     const layout = (page.layout ?? []) as Block[]
     if (!hasSlides(layout)) {
+      // This replaces the whole home page: never over an unpublished draft.
+      if (await hasPendingDraft(payload, 'pages', page.id)) {
+        log(`redesign: home (${locale}) NOT rewritten, it has an unpublished draft`)
+        continue
+      }
       await savePage(payload, page, locale, {
         layout: homeLayout(locale, media),
         faq: homeFaqFor(locale),

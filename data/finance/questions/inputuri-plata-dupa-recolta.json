@@ -23,17 +23,17 @@
   ],
   "text": {
     "ro": {
-      "title": "Pot cumpăra inputuri acum și plăti după recoltă?",
+      "title": "Pot cumpăra inputuri acum și să le plătesc după recoltă?",
       "slug": "inputuri-acum-plata-dupa-recolta",
-      "answer": "Da, printr-un credit de producție, dacă cererea este aprobată: cumperi semințe, îngrășăminte și tratamente acum și plătești ratele după recoltă. Comanda și creditul sunt separate, așa că vorbește cu un consultant înainte de comandă.",
+      "answer": "Da, printr-un credit de producție, dacă cererea este aprobată: cumpărați acum semințe, îngrășăminte și tratamente și plătiți ratele după recoltă. Comanda și creditul sunt separate, de aceea vă recomandăm să vorbiți cu un consultant înainte de comandă.",
       "factors": [
-        "ce inputuri cumperi și de la cine",
+        "ce inputuri cumpărați și de la cine",
         "suprafața și culturile",
-        "când vinzi recolta"
+        "când vindeți recolta"
       ],
       "seo": {
         "title": "Inputuri acum, plata după recoltă",
-        "description": "Cum cumperi semințe și îngrășăminte acum și plătești după recoltă, printr-un credit de producție Agrinvest Credit IFN."
+        "description": "Cum cumpărați acum semințe și îngrășăminte și plătiți după recoltă, printr-un credit de producție Agrinvest Credit IFN."
       }
     },
     "en": {

@@ -22,17 +22,17 @@
   ],
   "text": {
     "ro": {
-      "title": "Merită să-mi fac siloz propriu cu credit?",
+      "title": "Merită să îmi construiesc un siloz propriu cu credit?",
       "slug": "credit-siloz-propriu",
-      "answer": "Depinde de cantitate și de cât de des stochezi. Compară rata creditului cu ce plătești pe depozitare la terți. Proiectul se discută cu tot ce ține de el, inclusiv uscătoare.",
+      "answer": "Răspunsul depinde de cantitate și de cât de des stocați. Comparați rata creditului cu ce plătiți pentru depozitare la terți. Proiectul se discută cu tot ce ține de el, inclusiv uscătoarele.",
       "factors": [
-        "câte tone stochezi pe an și cât timp",
-        "cât plătești azi pe depozitare",
+        "câte tone stocați pe an și cât timp",
+        "cât plătiți acum pentru depozitare",
         "stadiul autorizațiilor și terenul"
       ],
       "seo": {
         "title": "Credit pentru siloz sau depozit propriu",
-        "description": "Când merită un siloz propriu finanțat cu credit și cum compari cu depozitarea la terți."
+        "description": "Când merită un siloz propriu finanțat prin credit și cum îl comparați cu depozitarea la terți."
       }
     },
     "en": {

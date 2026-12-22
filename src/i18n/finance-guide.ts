@@ -93,28 +93,29 @@ export const financeGuideUi = {
     question: {
       kicker: 'Întrebări despre finanțare',
       short: 'Răspunsul pe scurt',
-      factors: 'Ce decide la tine',
+      factors: 'Ce contează în cazul dumneavoastră',
       factorsLead: 'Condițiile diferă de la o fermă la alta. Acestea schimbă răspunsul:',
       practice: 'Ce înseamnă în practică',
       credit: 'Creditul potrivit',
-      creditCta: 'Vezi creditul',
+      creditCta: 'Vedeți creditul',
       guide: 'Pe larg, în bibliotecă',
       related: 'Întrebări înrudite',
-      bandTitle: 'Vrei un răspuns pentru ferma ta?',
+      bandTitle: 'Doriți un răspuns pentru ferma dumneavoastră?',
       bandBody:
-        'Răspunsul exact depinde de fermă. Un consultant te sună, te ascultă și îți spune ce se poate în cazul tău.',
+        'Răspunsul exact depinde de fermă. Un consultant vă sună, vă ascultă și vă spune ce se poate în cazul dumneavoastră.',
     },
     questions: {
       title: 'Întrebări despre credit agricol',
       summary:
         'Răspunsuri scurte la ce întreabă fermierii despre creditul agricol: cine poate lua, cât costă, garanții, rate după recoltă, APIA și investiții.',
       seoTitle: 'Întrebări despre credit agricol, cu răspunsuri',
-      search: 'Caută o întrebare',
+      search: 'Căutați o întrebare',
       searchPlaceholder: 'de exemplu: PFA, garanții, tractor',
-      empty: 'Nicio întrebare nu se potrivește. Întreabă direct un consultant.',
+      empty: 'Nicio întrebare nu se potrivește. Întrebați direct un consultant.',
       count: (n: number) => `${n} întrebări`,
-      missing: 'Nu găsești întrebarea ta?',
-      missingBody: 'Întreabă direct un consultant: te sună și îți răspunde pentru ferma ta.',
+      missing: 'Nu găsiți întrebarea dumneavoastră?',
+      missingBody:
+        'Întrebați direct un consultant: vă sună și vă răspunde pentru ferma dumneavoastră.',
     },
     library: {
       title: 'Bibliotecă de finanțare agricolă',

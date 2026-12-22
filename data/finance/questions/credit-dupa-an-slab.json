@@ -19,9 +19,9 @@
   ],
   "text": {
     "ro": {
-      "title": "Pot primi credit după un an agricol slab?",
+      "title": "Pot obține un credit după un an agricol slab?",
       "slug": "credit-dupa-an-slab",
-      "answer": "Da, se poate discuta. Un an de secetă arată altfel decât o fermă în declin, așa că explicația contează. Analiza se uită și la datorii, la cash-flow și la planul pentru anul următor.",
+      "answer": "Da, se poate discuta. Un an de secetă arată altfel decât o fermă în declin, de aceea explicația contează. Analiza ia în calcul și datoriile, cash-flow-ul și planul pentru anul următor.",
       "factors": [
         "ce a cauzat anul slab: secetă, preț sau probleme ale fermei",
         "datoriile rămase după acel an",
@@ -30,7 +30,7 @@
       ],
       "seo": {
         "title": "Credit agricol după un an slab",
-        "description": "Un an secetos nu închide automat ușa la finanțare. Ce se uită finanțatorul și ce să pregătești înainte de cerere."
+        "description": "Un an secetos nu închide automat ușa finanțării. La ce se uită finanțatorul și ce să pregătiți înainte de cerere."
       }
     },
     "en": {

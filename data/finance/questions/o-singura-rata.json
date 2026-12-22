@@ -19,10 +19,10 @@
     "ro": {
       "title": "Pot plăti creditul de campanie într-o singură rată?",
       "slug": "credit-o-singura-rata",
-      "answer": "Da, dacă ai o singură recoltă principală și asta se stabilește la semnare. Numărul maxim este de două rate pe an, după recolta de vară și după cea de toamnă.",
+      "answer": "Da, dacă aveți o singură recoltă principală și dacă acest lucru este stabilit la semnare. Numărul maxim este de două rate pe an, după recolta de vară și după cea de toamnă.",
       "factors": [
-        "dacă ai culturi de vară, de toamnă sau ambele",
-        "când vrei să vinzi recolta",
+        "dacă aveți culturi de vară, de toamnă sau ambele",
+        "când doriți să vindeți recolta",
         "suma față de încasarea așteptată"
       ],
       "seo": {

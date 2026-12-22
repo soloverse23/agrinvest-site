@@ -17,16 +17,16 @@
   ],
   "text": {
     "ro": {
-      "title": "Mă obligă o cerere de credit la ceva?",
+      "title": "Mă obligă la ceva o cerere de credit?",
       "slug": "cererea-de-credit-obligatii",
-      "answer": "Nu. Cererea sau o discuție cu un consultant doar pornesc analiza. Nu înseamnă că ai primit creditul și nu te obligă să-l iei: decizia vine după analiză, iar contractul îl semnezi doar dacă vrei.",
+      "answer": "Nu. O cerere sau o discuție cu un consultant doar pornește analiza. Nu înseamnă că ați primit creditul și nu vă obligă să îl luați: decizia vine după analiză, iar contractul îl semnați numai dacă doriți.",
       "factors": [
-        "ce date trimiți la început",
-        "dacă accepți o verificare la Biroul de Credit, cerută doar după discuție"
+        "ce date trimiteți la început",
+        "dacă acceptați o verificare la Biroul de Credit, cerută doar după discuție"
       ],
       "seo": {
-        "title": "Te obligă cererea de credit la ceva?",
-        "description": "Trimiterea unei cereri de credit agricol nu te obligă la nimic. Ce se întâmplă după și când semnezi."
+        "title": "Vă obligă cererea de credit la ceva?",
+        "description": "Trimiterea unei cereri de credit agricol nu vă obligă la nimic. Ce se întâmplă după aceea și când semnați."
       }
     },
     "en": {

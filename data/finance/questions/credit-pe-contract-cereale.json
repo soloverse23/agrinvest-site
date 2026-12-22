@@ -23,17 +23,17 @@
   ],
   "text": {
     "ro": {
-      "title": "Cât pot primi pe un contract de vânzare a cerealelor?",
+      "title": "Ce sumă pot obține pe un contract de vânzare a cerealelor?",
       "slug": "credit-pe-contract-cereale",
-      "answer": "Un contract de vânzare pentru recolta viitoare poate garanta un credit, iar limita anunțată este {{F10}}. Suma exactă depinde de analiză, iar creditul se plătește din banii încasați la livrare.",
+      "answer": "Un contract de vânzare pentru recolta viitoare poate garanta un credit, iar, conform limitei anunțate, suma poate ajunge {{F10}}. Suma exactă depinde de analiză, iar creditul se rambursează din banii încasați la livrare.",
       "factors": [
-        "valoarea și cumpărătorul din contract",
-        "cât din producția estimată e deja vândut",
-        "ce penalități are contractul dacă nu livrezi"
+        "valoarea contractului și cumpărătorul",
+        "ce parte din producția estimată este deja vândută",
+        "ce penalități prevede contractul dacă nu livrați"
       ],
       "seo": {
-        "title": "Cât primești pe un contract de vânzare cereale",
-        "description": "Cum iei bani înainte de livrare pe baza unui contract de vânzare a cerealelor și cât poți primi."
+        "title": "Cât primiți pe un contract de vânzare de cereale",
+        "description": "Cum puteți primi bani înainte de livrare, pe baza unui contract de vânzare a cerealelor, și cât puteți obține."
       }
     },
     "en": {

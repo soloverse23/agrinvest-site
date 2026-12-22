@@ -20,15 +20,15 @@
     "ro": {
       "title": "Pot avea rate lunare la un credit agricol?",
       "slug": "rate-lunare-credit-agricol",
-      "answer": "De regulă ratele sunt legate de recolte, ca să plătești după ce încasezi. Unde ferma încasează altfel, de exemplu la zootehnie sau în industria alimentară, graficul urmează încasările ei și poate fi lunar.",
+      "answer": "De regulă, ratele sunt legate de recolte, ca să plătiți după ce încasați. Unde ferma încasează altfel, de exemplu în zootehnie sau în industria alimentară, graficul urmează încasările ei și poate fi lunar.",
       "factors": [
         "din ce încasează ferma și cât de des",
         "tipul de credit",
-        "ce îți convine în anii slabi"
+        "ce vi se potrivește în anii slabi"
       ],
       "seo": {
         "title": "Credit agricol: rate lunare sau după recoltă",
-        "description": "Creditul agricol are de regulă rate după recoltă. Când se poate stabili un grafic lunar și ce alegi."
+        "description": "Creditul agricol are de regulă rate după recoltă. Când se poate stabili un grafic lunar și ce puteți alege."
       }
     },
     "en": {

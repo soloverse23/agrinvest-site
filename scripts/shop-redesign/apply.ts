@@ -11,6 +11,7 @@
  */
 import type { Payload } from 'payload'
 
+import { hasPendingDraft } from '../pending-draft'
 import { categories as seedCategories } from '../seed/data'
 
 type Log = (s: string) => void
@@ -34,17 +35,24 @@ export async function applyCategoryIcons(payload: Payload, log: Log = console.lo
     depth: 0,
     pagination: false,
     draft: true,
-    select: { slug: true, icon: true },
+    select: { slug: true, icon: true, _status: true },
   })
   const updates = iconUpdates(docs)
-  for (const [id, icon] of updates)
+  for (const [id, icon] of updates) {
+    if (await hasPendingDraft(payload, 'categories', id)) {
+      log(`category icons: category ${id} NOT updated, it has an unpublished draft`)
+      continue
+    }
     await payload.update({
       collection: 'categories',
       id,
       locale: 'ro',
       data: { icon: icon as never },
       context: { skipChildren: true },
+      // A category that was never published stays a draft.
+      draft: docs.find((d) => d.id === id)?._status === 'draft',
     })
+  }
   log(`category icons: ${updates.length ? `${updates.length} set` : 'nothing to do'}`)
 }
 

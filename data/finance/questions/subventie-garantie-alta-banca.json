@@ -23,17 +23,17 @@
   ],
   "text": {
     "ro": {
-      "title": "Pot lua finanțare dacă subvenția e deja garanție la o bancă?",
+      "title": "Pot obține finanțare dacă subvenția este deja garanție la o bancă?",
       "slug": "subventie-garantie-alta-banca",
-      "answer": "Spune-ne din start. Aceeași sumă de la APIA nu poate garanta două credite, așa că discutăm alte garanții sau partea din subvenție rămasă liberă.",
+      "answer": "Vă rugăm să ne spuneți acest lucru de la început. Aceeași sumă de la APIA nu poate garanta două credite, așa că discutăm alte garanții sau partea din subvenție rămasă liberă.",
       "factors": [
-        "cât din subvenție e deja cesionat",
+        "cât din subvenție este deja cesionat",
         "ce alte garanții are ferma",
         "când se termină creditul de la bancă"
       ],
       "seo": {
         "title": "Subvenție APIA deja garanție la bancă",
-        "description": "Dacă subvenția APIA garantează deja un credit la bancă, ce variante ai pentru o nouă finanțare."
+        "description": "Dacă subvenția APIA garantează deja un credit la bancă, ce variante aveți pentru o nouă finanțare."
       }
     },
     "en": {

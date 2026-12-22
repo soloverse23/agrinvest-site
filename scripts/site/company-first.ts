@@ -8,6 +8,7 @@
  */
 import type { Payload } from 'payload'
 
+import { hasPendingDraft } from '../pending-draft'
 import { navigationItems, type Locale } from './navigation'
 
 type Row = { link?: { href?: string | null; label?: string | null } | null }
@@ -127,6 +128,10 @@ export async function moveCompanyFirst(payload: Payload, log: (s: string) => voi
     const doc = found.docs[0]
     const seo = doc?.seo
     if (doc && doc.title === old.title && (!seo?.title || seo.title === old.seoTitle)) {
+      if (await hasPendingDraft(payload, 'pages', doc.id)) {
+        log(`pages: ${old.title} NOT renamed, it has an unpublished draft (${locale})`)
+        continue
+      }
       await payload.update({
         collection: 'pages',
         id: doc.id,

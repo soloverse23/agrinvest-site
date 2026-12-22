@@ -9,6 +9,7 @@ import { resolve } from 'node:path'
 
 import type { Payload } from 'payload'
 
+import { hasPendingDraft } from '../pending-draft'
 import { rt } from '../seed/richtext'
 
 type Side = {
@@ -64,6 +65,10 @@ export async function applyPages(payload: Payload, log: (s: string) => void) {
     const existing = found.docs[0]
     if (existing) {
       if (page.ro.notice || !isDraft(existing.layout)) continue
+      if (await hasPendingDraft(payload, 'pages', existing.id)) {
+        log(`pages: "${page.ro.slug}" NOT replaced, it has an unpublished draft in the admin`)
+        continue
+      }
       for (const locale of ['ro', 'en'] as const) {
         await payload.update({
           collection: 'pages',

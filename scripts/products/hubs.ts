@@ -13,6 +13,7 @@ import { resolve } from 'node:path'
 import type { Payload } from 'payload'
 
 import { slugify } from '../../src/lib/slugify'
+import { hasPendingDraft } from '../pending-draft'
 import { categories as seededCategories } from '../seed/data'
 import { rt } from '../seed/richtext'
 import { hubFiles, type HubKind } from './schema'
@@ -277,6 +278,15 @@ export async function applyHubs(
       }
       reports.push(report)
       if (!changed) continue
+      if (await hasPendingDraft(payload, collection, doc.id)) {
+        if (report.written.length)
+          log(
+            `  held ${kind}/${report.id} · ${report.written.join(', ')}: unpublished draft in the ` +
+              'admin, nothing written. Publish or discard it, then deploy again',
+          )
+        report.written = []
+        continue
+      }
       const draft = doc._status === 'draft'
       if (Object.keys(write.ro).length)
         await payload.update({

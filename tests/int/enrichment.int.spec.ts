@@ -263,4 +263,28 @@ describe('enrichment apply step', () => {
     })
     expect(second.missing).toEqual(['zz-enrich-missing'])
   })
+
+  it('writes nothing to a product with an unpublished draft', async () => {
+    const update = (data: object, draft: boolean) =>
+      payload.update({
+        collection: 'products',
+        id: productId,
+        locale: 'ro',
+        data: data as never,
+        draft,
+        context: { skipChildren: true },
+      })
+    const live = (locale: 'ro' | 'en') =>
+      payload.findByID({ collection: 'products', id: productId, locale, depth: 0 })
+    await update({ _status: 'published' }, false)
+    await update({ name: 'ZZ Enrich în lucru' }, true)
+    const before = await live('en')
+    const changed = file()
+    changed.text.en.summary = 'A newer summary.'
+    const report = await run(changed)
+    expect(report.products.find((p) => p.slug === slug)!.written).toEqual([])
+    expect(await live('en')).toMatchObject({ _status: 'published', summary: before.summary })
+    expect(await read('ro')).toMatchObject({ _status: 'draft', name: 'ZZ Enrich în lucru' })
+    expect((await read('en')).summary).toBe(before.summary)
+  })
 })

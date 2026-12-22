@@ -15,6 +15,7 @@ import { resolve } from 'node:path'
 import type { Payload } from 'payload'
 import type { z } from 'zod'
 
+import { hasPendingDraft } from '../pending-draft'
 import { canon, hashOf, prune } from '../products/view'
 import { contentFor } from '../seed/content'
 import { contentEn } from '../seed/content-en'
@@ -40,7 +41,14 @@ type Obj = Record<string, unknown>
 type Ledger = { groups?: Record<string, string> }
 type Collection = 'finance-products' | 'guides' | 'finance-questions'
 
-export type DocReport = { key: string; created: boolean; written: string[]; conflicts: string[] }
+export type DocReport = {
+  key: string
+  created: boolean
+  written: string[]
+  conflicts: string[]
+  /** Nothing written: the published document has an unpublished draft. */
+  held?: true
+}
 export type FinanceReport = {
   products: DocReport[]
   guides: DocReport[]
@@ -381,6 +389,18 @@ async function findByKey(payload: Payload, collection: Collection, key: string) 
   return (docs[0] as unknown as Obj | undefined) ?? null
 }
 
+/** Leaves a document with a pending draft alone, ledger included, so a later deploy catches up. */
+function hold(report: DocReport, log: (s: string) => void) {
+  if (report.written.length)
+    log(
+      `  ${report.key}: NOT updated (${report.written.join(', ')}), it has an unpublished draft in ` +
+        'the admin. The public page stays as it is. Publish or discard the draft, then deploy again',
+    )
+  report.written = []
+  report.held = true
+  return report
+}
+
 async function applyDoc<F>(payload: Payload, spec: Spec<F>): Promise<DocReport> {
   const { collection, file, wanted } = spec
   const report: DocReport = { key: file.key, created: false, written: [], conflicts: [] }
@@ -389,6 +409,9 @@ async function applyDoc<F>(payload: Payload, spec: Spec<F>): Promise<DocReport> 
   const { next, write } = decide(wanted, doc ? spec.view(doc) : null, ledger, report)
   for (const group of report.conflicts)
     spec.log(`  ${file.key}: "${group}" was edited in the admin, left as it is`)
+  const changes = write.size > 0 || canon(next) !== canon(ledger.groups ?? {})
+  if (doc && changes && (await hasPendingDraft(payload, collection, doc.id as number)))
+    return hold(report, spec.log)
 
   const id =
     (doc?.id as number | undefined) ??
@@ -498,6 +521,11 @@ async function applyHub(
   const { next, write } = decide(hubFileView(file), hubDocView(doc), ledger, report)
   for (const group of report.conflicts)
     log(`  hub: "${group}" was edited in the admin, left as it is`)
+  const changes = write.size > 0 || canon(next) !== canon(stored.groups ?? {})
+  if (changes && (await hasPendingDraft(payload, 'pages', doc.id as number)))
+    return hold(report, log)
+  // A page that was never published: the file goes into its draft.
+  const draft = doc._status === 'draft'
   for (const l of locales) {
     if (!write.has(`text.${l}`)) continue
     const t = file.text[l]
@@ -514,6 +542,7 @@ async function applyHub(
         seo: t.seo,
       } as never,
       context,
+      draft,
     })
   }
   if (canon(next) !== canon(stored.groups ?? {}))
@@ -526,6 +555,7 @@ async function applyHub(
         ...keepUrl(at(doc.path, 'ro'), at(doc.slug, 'ro')),
       } as never,
       context,
+      draft,
     })
   return report
 }
@@ -709,6 +739,7 @@ export async function applyFinance(
       ...r,
       written: [...new Set([...r.written, ...b[i].written])],
       conflicts: [...new Set([...r.conflicts, ...b[i].conflicts])],
+      ...(b[i].held ? { held: b[i].held } : {}),
     }))
   const report = {
     products: merge(first.products, second.products),
@@ -717,6 +748,9 @@ export async function applyFinance(
     hub,
   }
   const count = (list: DocReport[]) => list.filter((r) => r.written.length).length
+  const held = [...report.products, ...report.guides, ...report.questions, ...(hub ? [hub] : [])]
+  const waiting = held.filter((r) => r.held).map((r) => r.key)
+  if (waiting.length) log(`finance: held back by unpublished drafts: ${waiting.join(', ')}`)
   log(
     `finance: ${products.length} products (${count(report.products)} written), ` +
       `${guides.length} guides (${count(report.guides)} written), ` +

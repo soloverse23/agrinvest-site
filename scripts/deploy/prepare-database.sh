@@ -5,6 +5,42 @@
 # environment, so no credentials leave it.
 # Exports stay inside this script: the build itself keeps the pooled DATABASE_URL.
 set -e
+
+# Database guard, before any database command: a preview build must never touch production.
+# PRODUCTION_DB_ID is the Neon endpoint id of production (ep-name-123456), not a secret.
+# Never print a connection string or a host here.
+stop() {
+  echo "database check failed: $1" >&2
+  exit 1
+}
+if [ "$VERCEL_ENV" = "preview" ]; then
+  [ -n "$PRODUCTION_DB_ID" ] || stop "PRODUCTION_DB_ID is not set for preview builds"
+  # A mistyped value would match nothing and let a preview through.
+  case "$PRODUCTION_DB_ID" in
+    *[!a-z0-9-]* | *-pooler) stop "PRODUCTION_DB_ID must be only the endpoint id, like ep-name-123456" ;;
+    ep-?*) ;;
+    *) stop "PRODUCTION_DB_ID must be only the endpoint id, like ep-name-123456" ;;
+  esac
+  [ -n "$DATABASE_URL_UNPOOLED" ] || stop "DATABASE_URL_UNPOOLED is not set"
+  case "$DATABASE_URL" in
+    *"$PRODUCTION_DB_ID"*) stop "DATABASE_URL of this preview points to the production database" ;;
+  esac
+  case "$DATABASE_URL_UNPOOLED" in
+    *"$PRODUCTION_DB_ID"*) stop "DATABASE_URL_UNPOOLED of this preview points to the production database" ;;
+  esac
+  echo "database check: preview uses its own database"
+elif [ "$VERCEL_ENV" = "production" ] && [ -n "$PRODUCTION_DB_ID" ]; then
+  case "$DATABASE_URL" in
+    *"$PRODUCTION_DB_ID"*) ;;
+    *) stop "DATABASE_URL of production does not point to the production database" ;;
+  esac
+  case "$DATABASE_URL_UNPOOLED" in
+    *"$PRODUCTION_DB_ID"*) ;;
+    *) stop "DATABASE_URL_UNPOOLED of production does not point to the production database" ;;
+  esac
+  echo "database check: production uses the production database"
+fi
+
 export NODE_ENV=production
 export DATABASE_URL="${DATABASE_URL_UNPOOLED:-$DATABASE_URL}"
 # Photos need cloud storage: Vercel's own disk is read-only.

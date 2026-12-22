@@ -25,6 +25,7 @@ import type { Payload } from 'payload'
 
 import { slugify } from '../../src/lib/slugify'
 import { planProducts } from '../import/woo-plan'
+import { hasPendingDraft } from '../pending-draft'
 import { rt } from '../seed/richtext'
 import { applyHubs, loadHubFiles, type HubReport } from './hubs'
 import { applyPages } from './pages'
@@ -396,6 +397,14 @@ async function applyProduct(
     report.unchanged = false
   }
   if (report.unchanged) return report
+  if (await hasPendingDraft(payload, 'products', doc.id)) {
+    if (report.written.length)
+      log(
+        `  held ${file.slug} · ${report.written.join(', ')}: unpublished draft in the admin, ` +
+          'nothing written. Publish or discard it, then deploy again',
+      )
+    return { ...report, written: [] }
+  }
 
   const draft = doc._status === 'draft'
   if (Object.keys(write.ro).length)

@@ -979,14 +979,16 @@ test.describe('Inner pages are tidied (Phase 7d)', () => {
   test('each question has its own page, and the old FAQ redirects to them', async ({ page }) => {
     await page.goto('/finantare/intrebari-frecvente', { waitUntil: 'networkidle' })
     await expect(page).toHaveURL(/\/finantare\/intrebari$/)
-    await page.getByLabel('Caută o întrebare').fill('pfa')
+    await page.getByLabel('Căutați o întrebare').fill('pfa')
     await expect(page.getByRole('link', { name: /ca PFA/ })).toBeVisible()
     await expect(page.getByRole('link', { name: /IFN sau bancă/ })).toBeHidden()
     await page.getByRole('link', { name: /ca PFA/ }).click()
     await expect(page.locator('h1')).toContainText('PFA')
     await expect(page.getByText('Răspunsul pe scurt')).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Ce decide la tine' })).toBeVisible()
-    await expect(page.getByRole('link', { name: 'Vezi creditul' })).toHaveAttribute(
+    await expect(
+      page.getByRole('heading', { name: 'Ce contează în cazul dumneavoastră' }),
+    ).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Vedeți creditul' })).toHaveAttribute(
       'href',
       '/finantare/credit-productie',
     )

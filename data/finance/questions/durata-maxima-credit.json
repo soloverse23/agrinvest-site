@@ -23,18 +23,18 @@
   ],
   "text": {
     "ro": {
-      "title": "Pe ce perioadă pot lua un credit agricol?",
+      "title": "Pe ce perioadă pot contracta un credit agricol?",
       "slug": "durata-credit-agricol",
-      "answer": "Creditul de producție acoperă de regulă un an agricol, iar creditele de investiții merg {{F5.term}}. Durata potrivită pornește de la cât poate plăti ferma într-un an slab, nu în unul bun.",
+      "answer": "Creditul de producție acoperă de regulă un an agricol. Durata poate ajunge însă {{F5.term}}. Perioada potrivită pornește de la cât poate plăti ferma într-un an slab, nu într-unul bun.",
       "factors": [
-        "ce finanțezi: un sezon sau o investiție",
-        "câți ani îți folosește investiția",
+        "ce finanțați: un sezon sau o investiție",
+        "câți ani veți folosi investiția",
         "cât poate plăti ferma pe an",
         "garanțiile"
       ],
       "seo": {
-        "title": "Pe cât timp poți lua un credit agricol",
-        "description": "De la un sezon la 10 ani: cât poate dura un credit agricol la Agrinvest Credit IFN și cum alegi durata potrivită."
+        "title": "Pe ce perioadă puteți contracta un credit agricol",
+        "description": "De la un sezon la 10 ani: cât poate dura un credit agricol la Agrinvest Credit IFN și cum alegeți perioada potrivită."
       }
     },
     "en": {

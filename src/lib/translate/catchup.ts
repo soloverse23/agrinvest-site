@@ -9,7 +9,7 @@ import type { CollectionSlug, Payload } from 'payload'
 import { unitsOf, valueOf } from './fields'
 import { signature } from './pieces'
 import { createJob, jobsOf, readState, refOf, updateJob } from './store'
-import type { Entry } from './types'
+import { isMark, type Entry } from './types'
 
 type Obj = Record<string, unknown>
 
@@ -51,13 +51,16 @@ async function find(payload: Payload): Promise<Found[]> {
         })
       ).docs.map((v) => v.version as Obj)
       const history = [...versions, state.published!]
-      const queued = new Set(
-        (await jobsOf(payload, collection, id)).flatMap((j) => j.entries.map((e) => e.path)),
+      // Left alone: what already waits, and Romanian that is itself a translation of the English.
+      const skipped = new Set(
+        (await jobsOf(payload, collection, id)).flatMap((j) =>
+          j.entries.filter((e) => !isMark(e) || j.source === 'en').map((e) => e.path),
+        ),
       )
       const entries: Entry[] = []
       const marks: string[] = []
       for (const unit of unitsOf(config.fields, state.published)) {
-        if (queued.has(unit.path)) continue
+        if (skipped.has(unit.path)) continue
         const at = (doc: Obj, l: 'ro' | 'en') => valueOf(doc, unit, l) ?? null
         const sig = (doc: Obj, l: 'ro' | 'en') => signature(unit.field, at(doc, l))
         // The last version in which the English changed: the Romanian it was written for.
@@ -115,9 +118,15 @@ export async function catchupRun(payload: Payload, user: number, code: string) {
   if (!found.length || !sameCode(code, codeOf(payload, user, found))) return null
   for (const item of found) {
     const job = (await jobsOf(payload, item.collection, item.id)).find((j) => j.source === 'ro')
+    // A field found here may have a mark: its new entry takes the mark's place and keeps it.
+    const fresh = new Set(item.entries.map((e) => e.path))
+    const marked = new Set(job?.entries.filter(isMark).map((e) => e.path))
     if (job)
       await updateJob(payload, job.id, {
-        entries: [...job.entries, ...item.entries],
+        entries: [
+          ...job.entries.filter((e) => !fresh.has(e.path)),
+          ...item.entries.map((e) => (marked.has(e.path) ? { ...e, machine: true as const } : e)),
+        ],
         status: 'open',
         attempts: 0,
         reason: null,

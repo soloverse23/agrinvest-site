@@ -14,7 +14,17 @@ export type Entry = {
   old: unknown
   /** Signature of the other language's published text when queued: a later change is a person's. */
   target: string
+  /** The other language held a published translation of this field. */
+  machine?: true
 }
+
+/**
+ * No work, only memory: the other language's text of this field came from a translation, so a
+ * change of it alone is a correction and makes no job back.
+ */
+export type Mark = { path: string; machine: true }
+
+export const isMark = (row: Entry | Mark): row is Mark => !('target' in row)
 
 export type JobStatus = 'open' | 'published' | 'failed'
 
@@ -26,7 +36,7 @@ export type Job = {
   docId: number
   source: Locale
   status: JobStatus
-  entries: Entry[]
+  entries: (Entry | Mark)[]
   /** Results that did not pass the check. */
   attempts: number
   reason?: string | null

@@ -340,11 +340,11 @@ describe('when a job is made', () => {
     expect(await allJobs()).toEqual([])
   })
 
-  it('the published row goes with the next publish by a person; a new change reopens it', async () => {
+  it('the published row is not touched by a publish without a change; a new change reopens it', async () => {
     const id = await question()
     await publish(id, 'ro', { answer: 'Până la 7 ani.' })
     ok(await send(await offerFor(id), { 'answer#0': 'Up to 7 years.' }))
-    expect(await summary(id)).toEqual(['ro published '])
+    expect(await summary(id)).toEqual(['ro published answer'])
     expect(await offers()).toEqual([])
     const day = await publishedOn(id)
     expect(await statusLine(payload, 'finance-questions', id, 'ro')).toBe(
@@ -361,19 +361,102 @@ describe('when a job is made', () => {
       current: 'Up to 7 years.',
     })
     ok(await send(await offerFor(id), { 'answer#0': 'Up to 8 years.' }))
+    const rows = await jobsOf(id)
     await publish(id, 'ro')
+    expect(await jobsOf(id)).toStrictEqual(rows)
+    expect(await statusLine(payload, 'finance-questions', id, 'en')).toContain('automatically')
+    // A person writes both languages: nothing is a translation any more, and the row goes.
+    await saveDraft(id, 'en', { answer: 'Up to 9 years.' })
+    await publish(id, 'ro', { answer: 'Până la 9 ani.' })
     expect(await allJobs()).toEqual([])
     expect(await statusLine(payload, 'finance-questions', id, 'en')).toBeNull()
   })
 
-  // As specified: a hand publish in one language is translated to the other, a correction too.
-  it('a correction of a published translation queues the way back', async () => {
+  /** RO published by a person, its EN by the system. */
+  async function translated(extra: Doc = {}) {
     const id = await question()
-    await publish(id, 'ro', { answer: 'Până la 7 ani.' })
-    ok(await send(await offerFor(id), { 'answer#0': 'Up to 7 years.' }))
+    await publish(id, 'ro', { answer: 'Până la 7 ani.', ...extra })
+    ok(await send(await offerFor(id)))
+    return id
+  }
+
+  it('a correction of a published translation makes no job back, nor does a second one', async () => {
+    const id = await translated()
+    const ro = (await read(id)).answer.ro
+    const rows = await jobsOf(id)
+    for (const answer of ['Up to 7 years, corrected.', 'Up to 7 years, corrected again.']) {
+      await publish(id, 'en', { answer })
+      expect((await read(id)).answer).toStrictEqual({ ro, en: answer })
+      expect(await jobsOf(id)).toStrictEqual(rows)
+      expect(await offers()).toEqual([])
+    }
+  })
+
+  it('a later Romanian change asks only its piece and keeps the corrected English', async () => {
+    const id = await question()
+    const rows = (...texts: string[]) => texts.map((text) => ({ text }))
+    await publish(id, 'ro', { factors: rows('unu', 'doi') })
+    ok(await send(await offerFor(id)))
+    await publish(id, 'en', { factors: rows('one', 'two, corrected') })
+    await publish(id, 'ro', { factors: rows('trei', 'doi') })
+    const offer = await offerFor(id)
+    expect(offer).toMatchObject({ from: 'ro', to: 'en' })
+    expect(offer.pieces).toEqual([expect.objectContaining({ source: 'trei', current: 'one' })])
+    ok(await send(offer, { [offer.pieces[0].id]: 'three' }))
+    expect(factors(await read(id), 'en')).toEqual(['three', 'two, corrected'])
+    expect(await summary(id)).toEqual(['ro published factors'])
+  })
+
+  it('the mark of a field survives new jobs, failures and other publishes', async () => {
+    const id = await translated()
+    await publish(id, 'ro', { title: 'Alt titlu' })
+    expect(await summary(id)).toEqual(['ro open answer title'])
+    expect((await offerFor(id)).pieces.map((p) => p.id)).toEqual(['title#0'])
+    await send(await offerFor(id), {})
+    await send(await offerFor(id), {})
+    await publish(id, 'en', { answer: 'Up to 7 years, corrected.' })
+    expect(await summary(id)).toEqual(['ro failed answer title'])
+    // The failed field is written by hand: only the mark is left, and nothing has failed.
+    await publish(id, 'en', { title: 'Other title' })
+    expect(await summary(id)).toEqual(['ro open answer'])
+    expect(await statusLine(payload, 'finance-questions', id, 'en')).toBeNull()
+  })
+
+  it('a translation closed by hand stays marked if the field had one before', async () => {
+    const id = await translated()
+    await publish(id, 'ro', { answer: 'Până la 8 ani.' })
+    await publish(id, 'en', { answer: 'Up to 8 years, by hand.' })
+    expect(await summary(id)).toEqual(['ro open answer'])
+    expect(await offers()).toEqual([])
+    await publish(id, 'en', { answer: 'Up to 8 years, corrected.' })
+    expect(await offers()).toEqual([])
+  })
+
+  it('English the system never published still makes a job back', async () => {
+    const id = await translated()
+    await publish(id, 'en', { title: 'Hand title' })
+    expect(await summary(id)).toEqual(['en open title', 'ro published answer'])
+    expect(await offerFor(id)).toMatchObject({ from: 'en', to: 'ro' })
+  })
+
+  it('a row written without marks works as before', async () => {
+    const id = await translated()
+    await payload.update({
+      collection: 'translation-jobs',
+      where: { docId: { equals: id } },
+      data: { entries: [] },
+    })
     await publish(id, 'en', { answer: 'Up to 7 years, corrected.' })
     expect(await summary(id)).toEqual(['en open answer'])
-    expect((await read(id)).answer.ro).toBe('Până la 7 ani.')
+  })
+
+  it('a correction of translated Romanian makes no job back to English', async () => {
+    const id = await question()
+    await publish(id, 'en', { answer: 'Up to 7 years.' })
+    ok(await send(await offerFor(id), { 'answer#0': 'Până la 7 ani.' }))
+    await publish(id, 'ro', { answer: 'Până la 7 ani, corectat.' })
+    expect(await summary(id)).toEqual(['en published answer'])
+    expect(await offers()).toEqual([])
   })
 
   it('a second publish replaces the job and keeps the oldest text; the late result is refused', async () => {
@@ -647,7 +730,7 @@ describe('publishing the translation', () => {
     })) as unknown as Doc
     expect(open.answer).toBe(translation)
     // No job back from this publish: the row has nothing left to translate.
-    expect(await summary(id)).toEqual([`${from} published `])
+    expect(await summary(id)).toEqual([`${from} published answer`])
     expect((await allJobs()).length).toBe(1)
   })
 
@@ -968,6 +1051,23 @@ describe('catch-up', () => {
     const jobs = (await allJobs()).length
     expect((await run(confirm)).status).toBe(409)
     expect((await allJobs()).length).toBe(jobs)
+
+    // A mark is no queued work: a Romanian change the hooks missed is found, and stays marked.
+    ok(await send(offer!))
+    // Romanian that the system translated from English is not queued back to English.
+    await publish(id, 'en', { title: 'Old credit, renamed' }, '/finance-products')
+    ok(await send((await offers()).find((o) => o.documentId === id && o.from === 'en')!))
+    expect(((await run()).body.plan as Doc[]).filter((p) => p.id === id)).toEqual([])
+    vi.stubEnv('TRANSLATE_TOKEN', '')
+    await publish(id, 'ro', { answer: 'Până la 9 ani.' }, '/finance-products')
+    vi.stubEnv('TRANSLATE_TOKEN', token)
+    const later = await run()
+    expect((later.body.plan as Doc[]).find((p) => p.id === id)).toMatchObject({
+      fields: ['answer'],
+    })
+    ok(await run(new URL(later.body.confirm as string).search))
+    const [queued] = (await jobsOf(id, 'finance-products')).filter((j) => j.source === 'ro')
+    expect(queued.entries).toEqual([expect.objectContaining({ path: 'answer', machine: true })])
   }, 240_000)
 
   it('no deploy step or schedule calls it', () => {

@@ -22,7 +22,7 @@ import { TagError } from './lexical'
 import { slugLookup, translateLink } from './links'
 import { buildValue, planPieces, signature, type Planned } from './pieces'
 import { findJobs, lockDocument, readState, updateJob, type State } from './store'
-import { otherLocale, type Entry, type Job, type Locale } from './types'
+import { isMark, otherLocale, type Entry, type Job, type Locale, type Mark } from './types'
 import { differs, hashOf } from './value'
 
 type Obj = Record<string, unknown>
@@ -57,6 +57,7 @@ export function liveEntries(fields: readonly Field[], published: unknown, job: J
   const units = new Map(unitsOf(fields, published).map((u) => [u.path, u]))
   const to = otherLocale(job.source)
   return job.entries.flatMap((entry) => {
+    if (isMark(entry)) return []
     const unit = units.get(entry.path)
     if (!unit) return []
     const source = valueOf(published, unit, job.source) ?? null
@@ -293,8 +294,12 @@ async function apply(
   if (problems.length) return notPassed(payload, job, problems, tx())
 
   const log = await publish(payload, job, to, values, tx)
-  // The row stays, without entries, until a person publishes the document again.
-  const closed = { entries: [], status: 'published' as const, attempts: 0, reason: null }
+  // The row stays, with a mark for every field translated by now: see `Mark`.
+  const done = new Set(work.map((w) => w.entry.path))
+  const marks: Mark[] = job.entries
+    .filter((e) => e.machine || done.has(e.path))
+    .map((e) => ({ path: e.path, machine: true }))
+  const closed = { entries: marks, status: 'published' as const, attempts: 0, reason: null }
   await updateJob(payload, job.id, closed, tx())
   return { outcome: { status: 200, body: { ok: true, status: 'published' } }, log }
 }

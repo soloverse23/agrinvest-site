@@ -10,13 +10,14 @@ import type {
   CollectionConfig,
   PayloadRequest,
 } from 'payload'
+import { isDeepStrictEqual } from 'node:util'
 
 import { staffRequest } from '@/access'
 
 import { translationContext, translationEnabled } from './config'
 import { planPublish } from './plan'
 import { createJob, deleteJobs, jobsOf, readState, refOf, updateJob } from './store'
-import { locales, type Job } from './types'
+import { isMark, locales, type Job } from './types'
 
 type Obj = Record<string, unknown>
 
@@ -78,9 +79,14 @@ const afterChange =
           if (job) await deleteJobs(req.payload, [job.id])
           continue
         }
-        // A newer text opens a failed or published job again.
-        const status = !plan.touched[source] && job?.status === 'failed' ? 'failed' : 'open'
-        const fresh = plan.touched[source] ? { attempts: 0, reason: null } : {}
+        // Nothing new for this row: its date stays that of the automatic publish.
+        if (job && !plan.touched[source] && isDeepStrictEqual(entries, job.entries)) continue
+        // A newer text opens a failed or published job again; so does a row left with marks only,
+        // which has nothing that failed and no publish of this date.
+        const idle = entries.every(isMark)
+        const status =
+          !idle && !plan.touched[source] && job?.status === 'failed' ? 'failed' : 'open'
+        const fresh = idle || plan.touched[source] ? { attempts: 0, reason: null } : {}
         if (job) await updateJob(req.payload, job.id, { entries, status, ...fresh })
         else
           await createJob(req.payload, {

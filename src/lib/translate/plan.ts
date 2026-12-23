@@ -6,10 +6,10 @@ import type { Field } from 'payload'
 
 import { unitsOf, valueOf } from './fields'
 import { signature } from './pieces'
-import { locales, otherLocale, type Entry, type Locale } from './types'
+import { isMark, locales, otherLocale, type Entry, type Locale, type Mark } from './types'
 
 export type Planning = {
-  entries: Record<Locale, Entry[]>
+  entries: Record<Locale, (Entry | Mark)[]>
   /** True where the publish added or changed something to translate. */
   touched: Record<Locale, boolean>
 }
@@ -18,7 +18,7 @@ export function planPublish(
   fields: readonly Field[],
   before: unknown,
   after: unknown,
-  open: Partial<Record<Locale, Entry[]>>,
+  open: Partial<Record<Locale, (Entry | Mark)[]>>,
 ): Planning {
   const maps = {
     ro: new Map((open.ro ?? []).map((e) => [e.path, e])),
@@ -43,14 +43,20 @@ export function planPublish(
     if (!source) continue
     const target = otherLocale(source)
     // This language was waiting for a translation, or holds one: a person has now written it.
-    if (maps[target].delete(path)) continue
-    const known = maps[source].get(path)
-    const old = known ? known.old : value(before, source)
-    if (signature(unit.field, old) === now(source)) maps[source].delete(path)
-    else {
-      maps[source].set(path, { path, old, target: now(target) })
-      touched[source] = true
+    const held = maps[target].get(path)
+    if (held) {
+      if (held.machine) maps[target].set(path, { path, machine: true })
+      else maps[target].delete(path)
+      continue
     }
+    const known = maps[source].get(path)
+    const old = known && !isMark(known) ? known.old : value(before, source)
+    const mark = known?.machine ? ({ machine: true } as const) : null
+    if (signature(unit.field, old) !== now(source)) {
+      maps[source].set(path, { path, old, target: now(target), ...mark })
+      touched[source] = true
+    } else if (mark) maps[source].set(path, { path, ...mark })
+    else maps[source].delete(path)
   }
   return { entries: { ro: [...maps.ro.values()], en: [...maps.en.values()] }, touched }
 }

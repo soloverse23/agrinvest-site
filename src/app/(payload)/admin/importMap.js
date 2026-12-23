@@ -25,6 +25,7 @@ import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0
 import { SlugField as SlugField_2b8867833a34864a02ddf429b0728a40 } from '@payloadcms/next/client'
 import { PreviewLink as PreviewLink_c15ae4c021b9333f33118d39ff4f1864 } from '@/components/admin/panel/PreviewLink'
 import { QualityRowLabel as QualityRowLabel_06b5a7ebf6102ebd1bc955c9b9cef1e5 } from '@/components/admin/QualityRowLabel'
+import { TranslationStatus as TranslationStatus_6790449f288ffb965ff9b34c551c4b5e } from '@/components/admin/translate/TranslationStatus'
 import { FigureRowLabel as FigureRowLabel_5ffea4585d089deae32e3e8b29011478 } from '@/components/admin/FigureRowLabel'
 import { PanelIcon as PanelIcon_ad172532fb07ae9bb052f65f1db6a87c } from '@/components/admin/panel/Brand'
 import { PanelLogo as PanelLogo_ad172532fb07ae9bb052f65f1db6a87c } from '@/components/admin/panel/Brand'
@@ -67,6 +68,7 @@ export const importMap = {
   "@payloadcms/next/client#SlugField": SlugField_2b8867833a34864a02ddf429b0728a40,
   "@/components/admin/panel/PreviewLink#PreviewLink": PreviewLink_c15ae4c021b9333f33118d39ff4f1864,
   "@/components/admin/QualityRowLabel#QualityRowLabel": QualityRowLabel_06b5a7ebf6102ebd1bc955c9b9cef1e5,
+  "@/components/admin/translate/TranslationStatus#TranslationStatus": TranslationStatus_6790449f288ffb965ff9b34c551c4b5e,
   "@/components/admin/FigureRowLabel#FigureRowLabel": FigureRowLabel_5ffea4585d089deae32e3e8b29011478,
   "@/components/admin/panel/Brand#PanelIcon": PanelIcon_ad172532fb07ae9bb052f65f1db6a87c,
   "@/components/admin/panel/Brand#PanelLogo": PanelLogo_ad172532fb07ae9bb052f65f1db6a87c,

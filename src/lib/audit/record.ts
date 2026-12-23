@@ -19,7 +19,8 @@ import { diff, type Change } from './diff'
 /**
  * The activity log's writers (see `src/collections/AuditLog.ts`). Only work done by a staff
  * account is logged: visitors' forms, the hourly news job and the deploy scripts run without a
- * `users` account and stay out. A failed log write never fails the save it describes.
+ * `users` account and stay out. The one exception is the automatic translation, which writes its
+ * own row (`src/lib/translate/jobs.ts`). A failed log write never fails the save it describes.
  */
 
 type Entry = {
@@ -65,7 +66,7 @@ const clientOf = (req: PayloadRequest) => ({
   agent: header(req, 'user-agent')?.slice(0, 300),
 })
 
-async function write(payload: Payload, data: Entry, req?: PayloadRequest) {
+export async function write(payload: Payload, data: Entry, req?: PayloadRequest) {
   try {
     await payload.create({
       collection: 'audit-log',
@@ -80,7 +81,10 @@ async function write(payload: Payload, data: Entry, req?: PayloadRequest) {
   }
 }
 
-const titleOf = (config: { admin?: { useAsTitle?: string } }, doc: Record<string, unknown>) => {
+export const titleOf = (
+  config: { admin?: { useAsTitle?: string } },
+  doc: Record<string, unknown>,
+) => {
   const field = config.admin?.useAsTitle
   const value = field ? doc[field] : undefined
   if (typeof value === 'string' && value) return value.slice(0, 200)

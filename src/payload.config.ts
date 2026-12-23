@@ -41,6 +41,7 @@ import { PriceHistory } from './collections/PriceHistory'
 import { Products } from './collections/Products'
 import { Subscriptions } from './collections/Subscriptions'
 import { Targets } from './collections/Targets'
+import { TranslationJobs } from './collections/TranslationJobs'
 import { Users } from './collections/Users'
 import { hiddenUnlessAdmin } from './access/departments'
 import { panelFindEndpoint } from './lib/panel/find'
@@ -57,6 +58,7 @@ import { defaultLocale } from './i18n/config'
 import { jobTasks } from './lib/jobs/tasks'
 import { vercelBlob } from './lib/storage/blob'
 import { withAudit, withAuditGlobal } from './lib/audit/record'
+import { withTranslation } from './lib/translate'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -150,7 +152,11 @@ export default buildConfig({
     Users,
     AuditLog,
     // Every staff change is written to the activity log (`src/lib/audit/record.ts`).
-  ].map(withAudit),
+  ]
+    .map(withAudit)
+    // Translation drafts for the finance texts; their job list is not staff activity.
+    .map(withTranslation)
+    .concat(TranslationJobs),
   // Background tasks, started by the cron route (`src/app/api/cron/[task]/route.ts`).
   jobs: {
     tasks: jobTasks,

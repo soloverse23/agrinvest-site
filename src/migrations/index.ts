@@ -25,6 +25,7 @@ import * as migration_20261211_121120_crop_quality from './20261211_121120_crop_
 import * as migration_20261211_121121_client_data from './20261211_121121_client_data';
 import * as migration_20261211_140000_remove_sample_prices from './20261211_140000_remove_sample_prices';
 import * as migration_20261222_110845_finance_show_tools from './20261222_110845_finance_show_tools';
+import * as migration_20261223_095114_translation_jobs from './20261223_095114_translation_jobs';
 
 export const migrations = [
   {
@@ -160,6 +161,11 @@ export const migrations = [
   {
     up: migration_20261222_110845_finance_show_tools.up,
     down: migration_20261222_110845_finance_show_tools.down,
-    name: '20261222_110845_finance_show_tools'
+    name: '20261222_110845_finance_show_tools',
+  },
+  {
+    up: migration_20261223_095114_translation_jobs.up,
+    down: migration_20261223_095114_translation_jobs.down,
+    name: '20261223_095114_translation_jobs'
   },
 ];

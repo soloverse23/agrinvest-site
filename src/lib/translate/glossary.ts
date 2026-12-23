@@ -1,6 +1,7 @@
 /**
- * Terms the service must use. Each pair is taken from text already on the site in both
- * languages (`data/finance`, mostly the glossary guide). A new term is added only the same way.
+ * Terms the service must use. Most pairs are taken from text already on the site in both
+ * languages (`data/finance`, mostly the glossary guide); `extravilan` and the loan instalment
+ * were added by hand. A new term needs the same text or a person's decision.
  */
 import type { Locale } from './types'
 
@@ -37,6 +38,9 @@ export const glossary: Term[] = [
   { ro: 'grafic de rambursare', en: 'repayment schedule' },
   { ro: 'perioadă de grație', en: 'grace period' },
   { ro: 'plată la recoltă', en: 'payment at harvest' },
+  { ro: 'extravilan', en: 'outside built-up areas (extravilan)' },
+  { ro: 'rata la credit', en: 'loan instalment' },
+  { ro: 'rata creditului', en: 'loan instalment' },
 ]
 
 const word = (term: string) =>

@@ -39,10 +39,40 @@ const months: Record<Locale, string[]> = {
   ],
 }
 
+/** A month's name in full or short, as a source for the patterns below. */
+const anyMonth = (l: Locale) => `(?<![\\p{L}])(?:${months[l].join('|')})`
+
+/** After `mai`, these make it "more": `mai mulți`, `mai mare`, `mai puțin`. */
+const moreNotMay = [
+  'mult(?:ă|e)?|mulți|puțin(?:ă|i|e)?',
+  'mare|mari|mic(?:ă|i)?|bun(?:ă|i|e)?|bine|devreme|apoi|degrabă|ales',
+  'târzi(?:u|e|i)|repede|rapid(?:ă|e)?|rapizi|încet|scurt(?:ă|i|e)?|lung(?:ă|i)?',
+  'ușor|ușoară|ușori|ușoare|greu|grea|grei|grele|vechi|veche|nou(?:ă)?|noi',
+  'scăzut(?:ă|e)?|scăzuți|ridicat(?:ă|e)?|ridicați|înalt(?:ă|e)?|înalți|jos|joasă|joși|joase',
+  'ieftin(?:ă|i|e)?|scump(?:ă|i|e)?|simplu|simplă|simpli|simple|sigur(?:ă|i|e)?',
+  'important(?:ă|e)?|importanți|aproape|departe|exact|clar|avantajos|avantajoasă',
+].join('|')
+
 /** `mai` also means "more" and `May` is a verb: they count only where they read as the month. */
 const ambiguousMay: Record<Locale, RegExp> = {
-  ro: /(?<![\p{L}])(?:(?<=\d\s)|(?<=(?:în|luna|până în|din) ))mai(?![\p{L}])|(?<![\p{L}])mai(?=\s(?:19|20)\d\d)/giu,
-  en: /(?<![\p{L}])(?:(?<=\d(?:st|nd|rd|th)?\s)|(?<=(?:[Ii]n|[Bb]y|[Uu]ntil|[Ff]rom|[Oo]f|[Ss]ince|[Bb]efore|[Aa]fter|and) ))May(?![\p{L}])|(?<![\p{L}])May(?=\s\d)/gu,
+  ro: new RegExp(
+    `(?<![\\p{L}])(?:` +
+      [
+        `(?:(?<=\\d\\s)|(?<=(?:în|luna|până în|din) )|(?<=${anyMonth('ro')} și )|(?<=${anyMonth('ro')}\\s?[-–]\\s?))mai(?![\\p{L}])`,
+        `mai(?=\\s(?:19|20)\\d\\d|\\s?[-–]\\s?${anyMonth('ro')}(?![\\p{L}]))`,
+      ].join('|') +
+      `)(?!\\s+(?:${moreNotMay})(?![\\p{L}]))`,
+    'giu',
+  ),
+  en: new RegExp(
+    `(?<![\\p{L}])(?:` +
+      [
+        `(?:(?<=\\d(?:st|nd|rd|th)?\\s)|(?<=(?:[Ii]n|[Bb]y|[Uu]ntil|[Ff]rom|[Oo]f|[Ss]ince|[Bb]efore|[Aa]fter|and) )|(?<=${anyMonth('en')}\\s?[-–]\\s?))May(?![\\p{L}])`,
+        `May(?=\\s\\d|\\s?[-–]\\s?${anyMonth('en')}(?![\\p{L}]))`,
+      ].join('|') +
+      `)`,
+    'gu',
+  ),
 }
 
 const tagPattern = /<\/?\d+\/?>/g
@@ -56,7 +86,9 @@ const same = (a: string[], b: string[]) =>
 function monthTokens(text: string, locale: Locale): { rest: string; tokens: string[] } {
   const tokens: string[] = []
   let rest = text
-  months[locale].forEach((names, i) => {
+  // May first: it can depend on the month written before it (`aprilie și mai`).
+  for (const i of [4, 0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 11]) {
+    const names = months[locale][i]
     const pattern =
       i === 4
         ? ambiguousMay[locale]
@@ -65,7 +97,7 @@ function monthTokens(text: string, locale: Locale): { rest: string; tokens: stri
       tokens.push(`month:${i + 1}`)
       return ' '
     })
-  })
+  }
   return { rest, tokens }
 }
 

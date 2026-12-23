@@ -598,6 +598,18 @@ describe('what is sent and saved', () => {
     expect((await offerFor(id)).glossary).toEqual([{ ro: 'gaj', en: 'pledge' }])
   })
 
+  it('the loan and land terms come with the job', async () => {
+    const id = await question()
+    await publish(id, 'ro', {
+      answer: 'Teren extravilan: rata la credit sau rata creditului.',
+    })
+    expect((await offerFor(id)).glossary).toEqual([
+      { ro: 'extravilan', en: 'outside built-up areas (extravilan)' },
+      { ro: 'rata la credit', en: 'loan instalment' },
+      { ro: 'rata creditului', en: 'loan instalment' },
+    ])
+  })
+
   it.each(['ro', 'en'])(
     "a person's %s draft stays a draft; the job is taken up once it is published",
     async (lang) => {
@@ -936,6 +948,37 @@ describe('the check', () => {
   })
 })
 
+describe('the word "mai"', () => {
+  it.each([
+    ['Se recuperează în mai mulți ani.', 'It is recovered over several years.'],
+    ['Banii vin din mai multe surse.', 'The money comes from several sources.'],
+    ['Răspundem în mai puțin de 30 de zile.', 'We answer in less than 30 days.'],
+    ['Din 5 mai mari, unul.', 'Of 5 larger ones, one.'],
+    ['Se vede în mai bine de 2 ani.', 'It shows after over 2 years.'],
+  ])('is no month in "%s"', (ro, en) => {
+    expect(checkPiece(ro, en, 'ro', 'en')).toEqual([])
+    expect(checkPiece(en, ro, 'en', 'ro')).toEqual([])
+  })
+
+  it.each([
+    ['Plata se face în mai.', 'Payment is made in May.'],
+    ['Plata se face în mai și iunie.', 'Payment is made in May and June.'],
+    ['Plata începe din mai 2027.', 'Payment starts from May 2027.'],
+    ['Termenul este 15 mai.', 'The deadline is 15 May.'],
+    ['Valabil până în mai.', 'Valid until May.'],
+    ['Se plătește în aprilie și mai.', 'It is paid in April and May.'],
+    ['Perioada: mai-iunie.', 'Period: May-June.'],
+    ['Perioada: aprilie-mai.', 'Period: April-May.'],
+  ])('is the month in "%s"', (ro, en) => {
+    expect(checkPiece(ro, en, 'ro', 'en')).toEqual([])
+    expect(checkPiece(en, ro, 'en', 'ro')).toEqual([])
+    for (const wrong of ['March', 'spring']) {
+      expect(checkPiece(ro, en.replace('May', wrong), 'ro', 'en')).toContain('numbers')
+      expect(checkPiece(en.replace('May', wrong), ro, 'en', 'ro')).toContain('numbers')
+    }
+  })
+})
+
 describe('access', () => {
   it('without a token: 404, no rows, no status line', async () => {
     const id = await question()
@@ -987,13 +1030,19 @@ describe('catch-up', () => {
     return { status: res.status, body: (await res.json()) as Doc }
   }
 
-  it('lists what is stale, creates it on confirmation, and nothing the second time', async () => {
+  /** A credit page published in both languages. */
+  async function credit() {
     const n = ++serial
     const created = await payload.create({
       collection: 'finance-products',
       locale: 'ro',
       draft: true,
-      data: { title: 'Credit vechi', key: `zz-tr-c${n}`, slug: `zz-tr-credit-${n}` } as never,
+      data: {
+        title: 'Credit vechi',
+        key: `zz-tr-c${n}`,
+        slug: `zz-tr-credit-${n}`,
+        generateSlug: false,
+      } as never,
     })
     const id = created.id as number
     made.push({ collection: 'finance-products', id })
@@ -1014,7 +1063,150 @@ describe('catch-up', () => {
         data: { ...data, _status: 'published' } as never,
       })
     await write('ro', long('Până la 5 ani.'))
-    await write('en', { ...long('Up to 5 years.'), title: 'Old credit', slug: `zz-tr-old-${n}` })
+    await write('en', {
+      ...long('Up to 5 years.'),
+      title: 'Old credit',
+      slug: `zz-tr-old-${n}`,
+      generateSlug: false,
+    })
+    return { id, write }
+  }
+
+  /** Two results that do not pass end the job. */
+  async function fail(id: number, from: 'ro' | 'en') {
+    const offer = (await offers()).find((o) => o.documentId === id && o.from === from)!
+    await send(offer, {})
+    expect((await send(offer, {})).body.jobStatus).toBe('failed')
+  }
+
+  /** A publish that the hooks do not see. */
+  async function unseen(write: () => Promise<unknown>) {
+    vi.stubEnv('TRANSLATE_TOKEN', '')
+    await write()
+    vi.stubEnv('TRANSLATE_TOKEN', token)
+  }
+
+  type Plan = { status: number; body: Doc }
+  const itemsOf = (res: Plan, id: number) =>
+    (res.body.plan as Doc[]).filter(
+      (p) => p.id === id && String(p.collection).startsWith('finance-'),
+    )
+  const confirmOf = (res: Plan) => new URL(res.body.confirm as string).search
+
+  it('failed jobs of both collections and both languages are listed and opened again', async () => {
+    const cases: {
+      collection: 'finance-products' | 'finance-questions'
+      id: number
+      from: 'ro' | 'en'
+      to: string
+    }[] = []
+    for (const collection of ['finance-products', 'finance-questions'] as const)
+      for (const from of ['ro', 'en'] as const) {
+        const id = collection === 'finance-products' ? (await credit()).id : await question()
+        const answer = from === 'ro' ? 'Până la 7 ani.' : 'Up to 7 years.'
+        await publish(id, from, { answer }, `/${collection}`)
+        await fail(id, from)
+        cases.push({ collection, id, from, to: from === 'ro' ? 'en' : 'ro' })
+      }
+    const draft = cases[3]
+    await saveDraft(draft.id, 'ro', { answer: 'Ciornă.' })
+    const rows = await allJobs()
+
+    expect((await run('', null)).status).toBe(403)
+    expect((await run('', 'ifn')).status).toBe(403)
+    const plan = await run()
+    for (const { collection, id, from, to } of cases)
+      expect(
+        (plan.body.plan as Doc[]).filter((p) => p.collection === collection && p.id === id),
+      ).toEqual([
+        {
+          collection,
+          id,
+          title: expect.any(String),
+          from,
+          to,
+          fields: ['answer'],
+          failedBefore: true,
+          reason: 'missing-piece',
+        },
+      ])
+    expect((await run(confirmOf(plan), 'ifn')).status).toBe(403)
+    expect(await allJobs()).toStrictEqual(rows)
+    const stored = () => Promise.all(cases.map((c) => stateOf(c.id, c.collection)))
+    const before = await stored()
+    expect((await run(confirmOf(plan))).status).toBe(200)
+    expect(await stored()).toStrictEqual(before)
+
+    for (const { collection, id, from } of cases) {
+      const [job, ...more] = await jobsOf(id, collection)
+      expect(more).toEqual([])
+      expect(job).toMatchObject({ source: from, status: 'open', attempts: 0, reason: null })
+      expect(job.entries).toEqual(rows.find((r) => r.id === job.id)!.entries)
+      expect(itemsOf(await run(), id).filter((p) => p.collection === collection)).toEqual([])
+    }
+    expect((await run(confirmOf(plan))).status).toBe(409)
+
+    // The waiting draft holds its job back, as for any open one.
+    expect((await offers()).filter((o) => o.documentId === draft.id && o.from === 'en')).toEqual([])
+    await publish(draft.id, 'ro', { answer: 'Până la 5 ani.' })
+    const open = await offers()
+    for (const { collection, id, from } of cases) {
+      const offer = open.find((o) => o.collection === collection && o.documentId === id)!
+      expect(offer.from).toBe(from)
+      ok(await send(offer))
+    }
+  }, 240_000)
+
+  it('a failed job without remaining work, or of a hidden document, is not listed', async () => {
+    const written = await question()
+    const hidden = await question()
+    for (const id of [written, hidden]) {
+      await publish(id, 'ro', { answer: 'Până la 7 ani.' })
+      await fail(id, 'ro')
+    }
+    await unseen(() => publish(written, 'en', { answer: 'Up to 7 years.' }))
+    await unseen(async () => ok(await rest('PATCH', `${q}/${hidden}`, { _status: 'draft' })))
+    expect(await summary(written)).toEqual(['ro failed answer'])
+    expect(await summary(hidden)).toEqual(['ro failed answer'])
+    const plan = await run()
+    expect(itemsOf(plan, written)).toEqual([])
+    expect(itemsOf(plan, hidden)).toEqual([])
+  })
+
+  it('failed and new fields of one document share its row; a changed plan is refused', async () => {
+    const { id, write } = await credit()
+    await publish(id, 'ro', { answer: 'Până la 7 ani.' }, '/finance-products')
+    await fail(id, 'ro')
+    await unseen(() => write('ro', { fits: rt('b') }))
+    const plan = await run()
+    expect(itemsOf(plan, id)).toEqual([
+      expect.objectContaining({
+        from: 'ro',
+        to: 'en',
+        fields: ['answer', 'fits'],
+        failedBefore: true,
+        reason: 'missing-piece',
+      }),
+    ])
+
+    await unseen(() => write('ro', { answer: 'Până la 8 ani.' }))
+    const changed = await run(confirmOf(plan))
+    expect(changed.status).toBe(409)
+    expect(itemsOf(changed, id)).toEqual(itemsOf(plan, id))
+    expect(await summary(id, 'finance-products')).toEqual(['ro failed answer'])
+
+    expect((await run(confirmOf(changed))).status).toBe(200)
+    expect(await summary(id, 'finance-products')).toEqual(['ro open answer fits'])
+    expect((await jobsOf(id, 'finance-products'))[0]).toMatchObject({ attempts: 0, reason: null })
+    expect(itemsOf(await run(), id)).toEqual([])
+    expect((await run(confirmOf(changed))).status).toBe(409)
+    const offer = await offerFor(id)
+    expect(offer.pieces.map((p) => p.source).join(' ')).toContain('Până la 8 ani.')
+    ok(await send(offer))
+  }, 240_000)
+
+  it('lists what is stale, creates it on confirmation, and nothing the second time', async () => {
+    const { id, write } = await credit()
     await write('ro', { answer: 'Până la 7 ani.' })
 
     expect((await run('', null)).status).toBe(403)
@@ -1023,11 +1215,19 @@ describe('catch-up', () => {
     expect(plan.status).toBe(200)
     const mine = (plan.body.plan as Doc[]).filter((p) => p.id === id)
     expect(plan.body.note).toEqual({
-      ro: 'Dacă deschideți adresa din «confirm», aceste texte se traduc în engleză și se publică direct pe site, fără altă confirmare.',
-      en: 'If you open the address in "confirm", these texts are translated into English and published on the site directly, without another confirmation.',
+      ro: 'Dacă deschideți adresa din «confirm», aceste texte se traduc automat și se publică direct pe site, fără altă confirmare.',
+      en: 'If you open the address in "confirm", these texts are translated automatically and published on the site directly, without another confirmation.',
     })
     expect(mine).toEqual([
-      { collection: 'finance-products', id, title: 'Credit vechi', fields: ['answer'] },
+      {
+        collection: 'finance-products',
+        id,
+        title: 'Credit vechi',
+        from: 'ro',
+        to: 'en',
+        fields: ['answer'],
+        failedBefore: false,
+      },
     ])
     expect(await allJobs()).toEqual([])
     expect((await run('?confirm=0000')).status).toBe(409)

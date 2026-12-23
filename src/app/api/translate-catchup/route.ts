@@ -7,14 +7,14 @@ import { translationEnabled } from '@/lib/translate/config'
 
 /**
  * For an administrator signed in to the panel, in the browser; no script or deploy step calls
- * it. Opening it lists the jobs that would be created and gives a confirm address; opening that
- * one creates them, if nothing changed meanwhile.
+ * it. Opening it lists the jobs that would be created or, after a failure, opened again, and gives
+ * a confirm address; opening that one does it, if nothing changed meanwhile.
  */
 export const maxDuration = 60
 
 const note = {
-  ro: 'Dacă deschideți adresa din «confirm», aceste texte se traduc în engleză și se publică direct pe site, fără altă confirmare.',
-  en: 'If you open the address in "confirm", these texts are translated into English and published on the site directly, without another confirmation.',
+  ro: 'Dacă deschideți adresa din «confirm», aceste texte se traduc automat și se publică direct pe site, fără altă confirmare.',
+  en: 'If you open the address in "confirm", these texts are translated automatically and published on the site directly, without another confirmation.',
 }
 
 const answer = (body: unknown, status = 200) =>
